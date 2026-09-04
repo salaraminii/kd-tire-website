@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useMemo,
   useState,
 } from "react";
@@ -113,6 +114,9 @@ const text = {
 
     selectedProducts:
       "محصول انتخاب شده",
+
+    commonSizesOnly:
+      "فقط سایز مشترک بین همه مدل‌های انتخاب‌شده",
   },
 
   en: {
@@ -169,6 +173,9 @@ const text = {
 
     selectedProducts:
       "Selected Products",
+
+    commonSizesOnly:
+      "Only sizes shared by all selected models",
   },
 
   ar: {
@@ -225,6 +232,9 @@ const text = {
 
     selectedProducts:
       "المنتجات المحددة",
+
+    commonSizesOnly:
+      "فقط المقاسات المشتركة بين جميع النماذج المحددة",
   },
 };
 
@@ -250,28 +260,57 @@ export default function ProductCompare({
     text[locale];
 
   const sizes =
-    useMemo(
-      () =>
-        Array.from(
-          new Set(
-            patterns.flatMap(
-              (pattern) =>
-                pattern.variants.map(
-                  (variant) =>
-                    variant.baseSize
-                )
+    useMemo(() => {
+      if (patterns.length === 0) {
+        return [];
+      }
+
+      const sizeSets =
+        patterns.map(
+          (pattern) =>
+            new Set(
+              pattern.variants.map(
+                (variant) =>
+                  variant.baseSize
+              )
             )
+        );
+
+      const firstSizes =
+        Array.from(
+          sizeSets[0]
+        );
+
+      return firstSizes
+        .filter((size) =>
+          sizeSets.every(
+            (set) =>
+              set.has(size)
           )
-        ).sort(naturalSort),
-      [patterns]
-    );
+        )
+        .sort(naturalSort);
+    }, [patterns]);
 
   const [
     selectedSize,
     setSelectedSize,
-  ] = useState(
-    sizes[0] || "all"
-  );
+  ] = useState("all");
+
+  useEffect(() => {
+    if (
+      selectedSize !== "all" &&
+      !sizes.includes(
+        selectedSize
+      )
+    ) {
+      setSelectedSize(
+        "all"
+      );
+    }
+  }, [
+    selectedSize,
+    sizes,
+  ]);
 
   function matchingVariants(
     pattern: ComparePattern
@@ -315,6 +354,10 @@ export default function ProductCompare({
 
           <label className="text-xs font-black">
             {t.selectSize}
+
+            <span className="mt-1 block text-[10px] font-medium leading-5 text-[#52606D]">
+              {t.commonSizesOnly}
+            </span>
 
             <select
               value={selectedSize}
