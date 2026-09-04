@@ -290,12 +290,12 @@ export default function ProductCompare({
   }
 
   return (
-    <section className="bg-[#F7F4EE] py-8 md:py-10">
+    <section className="bg-[#F7F4EE] py-4 md:py-5">
 
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
         {/* COMPACT PAGE INTRO */}
-        <div className="grid gap-5 rounded-[24px] border border-black/5 bg-white p-5 shadow-[0_12px_40px_rgba(14,27,42,0.05)] md:p-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
+        <div className="grid gap-4 rounded-[22px] border border-black/5 bg-white p-4 shadow-[0_10px_34px_rgba(14,27,42,0.05)] md:p-5 lg:grid-cols-[minmax(0,1fr)_270px] lg:items-end">
 
           <div className="max-w-3xl">
 
@@ -303,11 +303,11 @@ export default function ProductCompare({
               KD TIRE
             </p>
 
-            <h1 className="mt-2 text-3xl font-black leading-tight md:text-4xl">
+            <h1 className="mt-1.5 text-[30px] font-black leading-tight md:text-[36px]">
               {t.title}
             </h1>
 
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#52606D] md:text-base">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#52606D] md:text-[15px]">
               {t.description}
             </p>
 
@@ -324,7 +324,7 @@ export default function ProductCompare({
                 )
               }
               dir="ltr"
-              className="mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-4 py-3 text-sm font-black text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10"
+              className="mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-4 py-2.5 text-sm font-black text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10"
             >
               <option value="all">
                 {t.allSizes}
@@ -344,7 +344,7 @@ export default function ProductCompare({
         </div>
 
         {/* SELECTED COUNT / ACTION */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-black/5 bg-white px-4 py-3 shadow-sm">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-black/5 bg-white px-4 py-2.5 shadow-sm">
 
           <p className="text-sm font-black">
             <span className="text-[#F28C28]">
@@ -375,7 +375,7 @@ export default function ProductCompare({
 
         {/* COMPACT PRODUCT SUMMARY CARDS */}
         <div
-          className={`mt-4 grid gap-4 ${
+          className={`mt-3 grid gap-4 ${
             patterns.length === 2
               ? "lg:grid-cols-2"
               : "lg:grid-cols-3"
@@ -390,19 +390,19 @@ export default function ProductCompare({
 
               <div className="grid sm:grid-cols-[190px_minmax(0,1fr)] lg:grid-cols-1">
 
-                <div className="relative h-[190px] bg-gradient-to-b from-[#1A2A38] to-[#0D161E] lg:h-[205px]">
+                <div className="relative h-[175px] bg-gradient-to-b from-[#1A2A38] to-[#0D161E] lg:h-[190px]">
 
                   <Image
                     src={pattern.image}
                     alt={pattern.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 35vw, 30vw"
-                    className="object-contain p-5"
+                    className="object-contain p-[18px]"
                   />
 
                 </div>
 
-                <div className="p-4">
+                <div className="p-[14px]">
 
                   <div className="flex items-start justify-between gap-3">
 
@@ -485,7 +485,7 @@ export default function ProductCompare({
         </div>
 
         {/* TECHNICAL COMPARISON */}
-        <div className="mt-5">
+        <div className="mt-4">
 
           <div
             className={`grid gap-4 ${
@@ -538,7 +538,7 @@ export default function ProductCompare({
                       {variants.map((variant) => (
                         <div
                           key={variant.slug}
-                          className="rounded-[16px] border border-[#0E1B2A]/8 bg-[#F7F4EE] p-3.5"
+                          className="rounded-[16px] border border-[#0E1B2A]/8 bg-[#F7F4EE] p-[14px]"
                         >
 
                           <div className="flex items-start justify-between gap-3">

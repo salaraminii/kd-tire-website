@@ -218,7 +218,7 @@ export default async function ComparePage({
 
       <Header />
 
-      <section className="border-b border-white/10 bg-[#0E1B2A] pb-5 pt-[100px] text-white">
+      <section className="border-b border-white/10 bg-[#0E1B2A] pb-3 pt-[86px] text-white">
 
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
