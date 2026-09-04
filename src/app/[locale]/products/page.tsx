@@ -312,7 +312,7 @@ export default async function ProductsPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-14 pt-28 text-white md:pb-16 md:pt-32">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-10 pt-24 text-white md:pb-12 md:pt-28">
 
         <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
 
@@ -327,25 +327,25 @@ export default async function ProductsPage({
             ← {t.back}
           </Link>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+          <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
 
             <div>
               <p className="text-sm font-black tracking-[0.15em] text-[#F28C28]">
                 {t.eyebrow}
               </p>
 
-              <h1 className="mt-3 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+              <h1 className="mt-2 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-[56px]">
                 {t.title}
               </h1>
 
-              <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+              <p className="mt-3 max-w-3xl text-base leading-7 text-white/75 md:text-[17px] md:leading-7">
                 {t.description}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5">
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
                 <p className="text-2xl font-black text-[#F28C28]">
                   {tirePatterns.length}
                 </p>
@@ -354,7 +354,7 @@ export default async function ProductsPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
                 <p className="text-2xl font-black text-[#F28C28]">
                   {totalVariants}
                 </p>
@@ -363,7 +363,7 @@ export default async function ProductsPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
                 <p className="text-2xl font-black text-[#F28C28]">
                   {totalBrands}
                 </p>
@@ -372,7 +372,7 @@ export default async function ProductsPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
                 <p className="text-2xl font-black text-[#F28C28]">
                   {totalSizes}
                 </p>

@@ -210,7 +210,7 @@ export default async function BrandsPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-14 pt-28 text-white md:pb-16 md:pt-32">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-10 pt-24 text-white md:pb-12 md:pt-28">
 
         <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
 
@@ -225,10 +225,10 @@ export default async function BrandsPage({
             ← {t.back}
           </Link>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-end">
+          <div className="mt-4 grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-end">
 
-            <div className="grid grid-cols-3 gap-3 lg:grid-cols-1">
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+            <div className="grid grid-cols-3 gap-2.5 rounded-[20px] border border-white/10 bg-white/[0.03] p-3">
+              <div className="rounded-xl bg-white/[0.04] px-4 py-3">
                 <p className="text-2xl font-black text-[#F28C28]">
                   {brandData.length}
                 </p>
@@ -237,7 +237,7 @@ export default async function BrandsPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+              <div className="rounded-xl bg-white/[0.04] px-4 py-3">
                 <p className="text-2xl font-black text-[#F28C28]">
                   {totalPatterns}
                 </p>
@@ -246,7 +246,7 @@ export default async function BrandsPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+              <div className="rounded-xl bg-white/[0.04] px-4 py-3">
                 <p className="text-2xl font-black text-[#F28C28]">
                   {totalVariants}
                 </p>
@@ -261,11 +261,11 @@ export default async function BrandsPage({
                 {t.eyebrow}
               </p>
 
-              <h1 className="mt-3 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+              <h1 className="mt-2 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-[56px]">
                 {t.title}
               </h1>
 
-              <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+              <p className="mt-3 max-w-3xl text-base leading-7 text-white/75 md:text-[17px] md:leading-7">
                 {t.description}
               </p>
             </div>
@@ -276,7 +276,7 @@ export default async function BrandsPage({
       </section>
 
       {/* BRANDS */}
-      <section className="py-16 md:py-20">
+      <section className="py-10 md:py-12">
 
         <div className="mx-auto max-w-7xl px-6">
 
@@ -291,7 +291,7 @@ export default async function BrandsPage({
 
                   <Link
                     href={`/${currentLocale}/brands/${brand.slug}`}
-                    className="relative block h-[320px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
+                    className="relative block h-[280px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
                   >
 
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_65%)]" />
@@ -302,23 +302,23 @@ export default async function BrandsPage({
                         alt={`${brand.brand} truck tires`}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-contain p-10 transition duration-500 group-hover:scale-110"
+                        className="object-contain p-8 transition duration-500 group-hover:scale-110"
                       />
                     )}
 
                   </Link>
 
-                  <div className="p-7">
+                  <div className="p-6">
 
                     <p className="text-xs font-black tracking-[0.18em] text-[#14757A]">
                       TRUCK TIRE BRAND
                     </p>
 
-                    <h2 className="mt-2 text-4xl font-black">
+                    <h2 className="mt-2 text-3xl font-black">
                       {brand.brand}
                     </h2>
 
-                    <div className="mt-7 grid grid-cols-3 gap-3">
+                    <div className="mt-5 grid grid-cols-3 gap-2.5">
 
                       <div className="rounded-xl bg-[#F7F4EE] p-4 text-center">
 
