@@ -1011,12 +1011,12 @@ export default function ProductCatalog({
     "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-3 py-2 text-sm font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   return (
-    <section className="bg-[#F7F4EE] py-5 md:py-6">
+    <section className="bg-[#F7F4EE] py-4 md:py-5">
 
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
         {/* MOBILE / TABLET CATALOG BAR */}
-        <div className="mb-4 flex items-center justify-between gap-3 xl:hidden">
+        <div className="mb-3 flex items-center justify-between gap-3 xl:hidden">
 
           <div className="rounded-xl bg-white px-4 py-2.5 shadow-sm">
             <span className="text-lg font-black text-[#0E1B2A]">
@@ -1243,7 +1243,7 @@ export default function ProductCatalog({
             }`}
           >
 
-            <div className="sticky top-[92px] rounded-[22px] border border-black/5 bg-white p-3.5 shadow-[0_14px_42px_rgba(14,27,42,0.06)]">
+            <div className="sticky top-[88px] rounded-[22px] border border-black/5 bg-white p-3.5 shadow-[0_14px_42px_rgba(14,27,42,0.06)]">
 
               <FilterPanel
                 t={t}
@@ -1544,25 +1544,25 @@ function FilterPanel({
   return (
     <>
       {!hideTitle && (
-        <div className="mb-3.5 flex items-center justify-between gap-3">
+        <div className="mb-3 flex items-center justify-between gap-3 rounded-xl bg-[#F7F4EE] px-3 py-2.5">
 
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#14757A]">
+          <div className="min-w-0">
+            <p className="text-[9px] font-black uppercase tracking-[0.14em] text-[#14757A]">
               KD TIRE
             </p>
 
-            <h3 className="mt-1 text-base font-black leading-tight">
+            <h3 className="mt-0.5 truncate text-sm font-black leading-tight">
               {t.filters}
             </h3>
           </div>
 
-          <div className="rounded-xl bg-[#F7F4EE] px-2.5 py-2 text-center">
-            <p className="text-lg font-black leading-none">
+          <div className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 shadow-sm">
+            <span className="text-base font-black leading-none text-[#0E1B2A]">
               {resultCount}
-            </p>
-            <p className="mt-1 text-[10px] font-bold leading-tight text-[#52606D]">
+            </span>
+            <span className="max-w-[58px] text-[9px] font-bold leading-tight text-[#52606D]">
               {t.results}
-            </p>
+            </span>
           </div>
 
         </div>
