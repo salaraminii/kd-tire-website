@@ -547,10 +547,10 @@ export default function ProductCompare({
               return (
                 <section
                   key={pattern.slug}
-                  className="rounded-[22px] border border-black/5 bg-white p-4 shadow-sm"
+                  className="self-start overflow-hidden rounded-[22px] border border-black/5 bg-white shadow-sm"
                 >
 
-                  <div className="flex items-center justify-between gap-3 border-b border-black/5 pb-3">
+                  <div className="flex items-center justify-between gap-3 border-b border-black/5 px-4 py-3">
 
                     <div>
 
@@ -572,51 +572,51 @@ export default function ProductCompare({
                   </div>
 
                   {variants.length === 0 ? (
-                    <div className="py-8 text-center text-sm text-[#52606D]">
+                    <div className="px-4 py-8 text-center text-sm text-[#52606D]">
                       {t.noVariant}
                     </div>
                   ) : (
-                    <div className="mt-3 space-y-3">
+                    <div className="divide-y divide-black/5">
 
                       {variants.map((variant) => (
                         <div
                           key={variant.slug}
-                          className="rounded-[16px] border border-[#0E1B2A]/8 bg-[#F7F4EE] p-[14px]"
+                          className="px-4 py-3.5"
                         >
 
-                          <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center justify-between gap-3">
 
                             <p
                               dir="ltr"
-                              className="text-left text-base font-black"
+                              className="text-left text-[15px] font-black text-[#0E1B2A]"
                             >
                               {variant.size}
                             </p>
 
-                            <span className="rounded-lg bg-white px-2 py-1 text-[10px] font-black text-[#14757A]">
+                            <span className="rounded-lg bg-[#E9F7F6] px-2 py-1 text-[10px] font-black text-[#14757A]">
                               {variant.pr}
                             </span>
 
                           </div>
 
-                          <div className="mt-3 grid gap-2 border-t border-black/5 pt-3">
+                          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
 
-                            <TechnicalRow
+                            <CompactTechnicalItem
                               label={t.load}
                               value={variant.loadIndex}
                             />
 
-                            <TechnicalRow
+                            <CompactTechnicalItem
                               label={t.speed}
                               value={variant.speedRating}
                             />
 
-                            <TechnicalRow
+                            <CompactTechnicalItem
                               label={t.rim}
                               value={variant.rim}
                             />
 
-                            <TechnicalRow
+                            <CompactTechnicalItem
                               label={t.tread}
                               value={
                                 variant.treadDepthMm !==
@@ -626,7 +626,7 @@ export default function ProductCompare({
                               }
                             />
 
-                            <TechnicalRow
+                            <CompactTechnicalItem
                               label={t.width}
                               value={
                                 variant.sectionWidthMm !==
@@ -636,7 +636,7 @@ export default function ProductCompare({
                               }
                             />
 
-                            <TechnicalRow
+                            <CompactTechnicalItem
                               label={t.diameter}
                               value={
                                 variant.overallDiameterMm !==
@@ -686,6 +686,32 @@ function InfoRow({
       <strong className="max-w-[70%] text-end text-[12px] leading-5">
         {value}
       </strong>
+
+    </div>
+  );
+}
+
+
+function CompactTechnicalItem({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | null;
+}) {
+  return (
+    <div className="min-w-0">
+
+      <p className="text-[9px] font-bold leading-4 text-[#52606D]">
+        {label}
+      </p>
+
+      <p
+        dir="ltr"
+        className="mt-0.5 truncate text-left text-[12px] font-black text-[#0E1B2A]"
+      >
+        {value || "—"}
+      </p>
 
     </div>
   );
