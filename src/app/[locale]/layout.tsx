@@ -153,8 +153,19 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const direction = currentLocale === "en" ? "ltr" : "rtl";
 
+  const documentLanguageScript = `
+    document.documentElement.lang = ${JSON.stringify(currentLocale)};
+    document.documentElement.dir = ${JSON.stringify(direction)};
+  `;
+
   return (
     <NextIntlClientProvider messages={messages}>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: documentLanguageScript,
+        }}
+      />
+
       <div
         dir={direction}
         lang={currentLocale}

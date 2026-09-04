@@ -972,7 +972,7 @@ export default function ProductCatalog({
               </h2>
             </div>
 
-            <div className="rounded-xl bg-[#F7F4EE] px-4 py-2 text-xs font-bold text-[#6F7782]">
+            <div className="rounded-xl bg-[#F7F4EE] px-4 py-2 text-xs font-bold text-[#52606D]">
 
               <span className="text-lg font-black text-[#0E1B2A]">
                 {
@@ -1301,7 +1301,7 @@ export default function ProductCatalog({
 
                 <div>
 
-                  <p className="mb-2 text-xs font-black text-[#6F7782]">
+                  <p className="mb-2 text-xs font-black text-[#52606D]">
                     {
                       t.activeFilters
                     }
@@ -1456,7 +1456,7 @@ export default function ProductCatalog({
 
                       <div className="mt-4 rounded-2xl bg-[#F7F4EE] p-4">
 
-                        <p className="text-xs font-bold text-[#6F7782]">
+                        <p className="text-xs font-bold text-[#52606D]">
                           {
                             t.applicationLabel
                           }
@@ -1472,7 +1472,7 @@ export default function ProductCatalog({
 
                       <div className="mt-5">
 
-                        <p className="text-xs font-bold text-[#6F7782]">
+                        <p className="text-xs font-bold text-[#52606D]">
                           {t.sizes}
                         </p>
 
@@ -1500,7 +1500,7 @@ export default function ProductCatalog({
 
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-black/5 pt-4 text-sm text-[#6F7782]">
+                      <div className="mt-4 flex items-center justify-between border-t border-black/5 pt-4 text-sm text-[#52606D]">
 
                         <span>
                           <strong className="text-[#0E1B2A]">
@@ -1525,6 +1525,7 @@ export default function ProductCatalog({
 
                       <Link
                         href={`/${locale}/products/${pattern.slug}`}
+                        aria-label={`${t.specifications}: ${pattern.brand} ${pattern.model}`}
                         className="mt-5 flex min-h-[50px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-sm font-black text-white"
                       >
                         {
@@ -1547,7 +1548,7 @@ export default function ProductCatalog({
               {t.noResults}
             </h3>
 
-            <p className="mt-3 text-[#6F7782]">
+            <p className="mt-3 text-[#52606D]">
               {
                 t.noResultsText
               }
