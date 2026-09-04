@@ -151,14 +151,16 @@ export async function generateMetadata({
 
   const t = content[currentLocale];
 
+  const title =
+    currentLocale === "fa"
+      ? "فروش عمده لاستیک کامیون | KD Tire"
+      : currentLocale === "ar"
+        ? "بيع إطارات الشاحنات بالجملة | KD Tire"
+        : "Wholesale Truck Tire Supply | KD Tire";
+
   return {
     title: {
-      absolute:
-      currentLocale === "fa"
-        ? "فروش عمده لاستیک کامیون | KD Tire"
-        : currentLocale === "ar"
-          ? "بيع إطارات الشاحنات بالجملة | KD Tire"
-          : "Wholesale Truck Tire Supply | KD Tire"
+      absolute: title,
     },
 
     description: t.intro,
@@ -172,6 +174,41 @@ export async function generateMetadata({
         ar: "/ar/wholesale",
         "x-default": "/en/wholesale",
       },
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: "KD Tire",
+      title: title,
+      description: t.intro,
+      url: `/${currentLocale}/wholesale`,
+      locale:
+        currentLocale === "fa"
+          ? "fa_IR"
+          : currentLocale === "ar"
+            ? "ar"
+            : "en_US",
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
+      images: [
+        {
+          url: "/images/hero/kd-tire-hero-bright.png",
+          width: 1200,
+          height: 630,
+          alt: "KD Tire wholesale truck tire supply",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: title,
+      description: t.intro,
+      images: ["/images/hero/kd-tire-hero-bright.png"],
     },
   };
 }

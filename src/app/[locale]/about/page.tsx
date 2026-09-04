@@ -119,14 +119,16 @@ export async function generateMetadata({
 
   const t = content[currentLocale];
 
+  const title =
+    currentLocale === "fa"
+      ? "درباره KD Tire | تأمین عمده لاستیک کامیون"
+      : currentLocale === "ar"
+        ? "عن KD Tire | توريد إطارات الشاحنات"
+        : "About KD Tire | Wholesale Truck Tire Supply";
+
   return {
     title: {
-      absolute:
-      currentLocale === "fa"
-        ? "درباره KD Tire | تأمین عمده لاستیک کامیون"
-        : currentLocale === "ar"
-          ? "عن KD Tire | توريد إطارات الشاحنات"
-          : "About KD Tire | Wholesale Truck Tire Supply"
+      absolute: title,
     },
 
     description: t.intro,
@@ -140,6 +142,41 @@ export async function generateMetadata({
         ar: "/ar/about",
         "x-default": "/en/about",
       },
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: "KD Tire",
+      title: title,
+      description: t.intro,
+      url: `/${currentLocale}/about`,
+      locale:
+        currentLocale === "fa"
+          ? "fa_IR"
+          : currentLocale === "ar"
+            ? "ar"
+            : "en_US",
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
+      images: [
+        {
+          url: "/images/hero/kd-tire-hero-bright.png",
+          width: 1200,
+          height: 630,
+          alt: "KD Tire wholesale truck tire supply",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: title,
+      description: t.intro,
+      images: ["/images/hero/kd-tire-hero-bright.png"],
     },
   };
 }
