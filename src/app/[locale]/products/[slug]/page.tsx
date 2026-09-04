@@ -865,7 +865,7 @@ export default async function ProductPatternPage({
                 </a>
 
                 <a
-                  href="#overview"
+                  href="#variants"
                   className="inline-flex min-h-[58px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-7 text-center text-sm font-black text-white transition hover:border-white/30 hover:bg-white/10"
                 >
                   {t.viewSpecs}
@@ -957,11 +957,8 @@ export default async function ProductPatternPage({
 
       </section>
 
-      {/* VARIANTS — DIRECTLY UNDER HERO */}
-      <section
-        id="variants"
-        className="scroll-mt-28 bg-[#F7F4EE] py-5 md:py-7"
-      >
+      {/* VARIANTS */}
+      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-14 md:py-16">
 
         <div className="mx-auto max-w-7xl px-6">
 
