@@ -581,7 +581,7 @@ export default function ProductCompare({
                       {variants.map((variant) => (
                         <div
                           key={variant.slug}
-                          className="px-4 py-3.5"
+                          className="px-4 py-3"
                         >
 
                           <div className="flex items-center justify-between gap-3">
@@ -599,52 +599,64 @@ export default function ProductCompare({
 
                           </div>
 
-                          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+                          <div className="mt-3 overflow-hidden rounded-xl border border-[#0E1B2A]/8 bg-[#F7F4EE]">
 
-                            <CompactTechnicalItem
-                              label={t.load}
-                              value={variant.loadIndex}
-                            />
+                            <div className="grid grid-cols-2 divide-x divide-[#0E1B2A]/8">
 
-                            <CompactTechnicalItem
-                              label={t.speed}
-                              value={variant.speedRating}
-                            />
+                              <div className="space-y-0 divide-y divide-[#0E1B2A]/8">
 
-                            <CompactTechnicalItem
-                              label={t.rim}
-                              value={variant.rim}
-                            />
+                                <CompactTechnicalRow
+                                  label={t.load}
+                                  value={variant.loadIndex}
+                                />
 
-                            <CompactTechnicalItem
-                              label={t.tread}
-                              value={
-                                variant.treadDepthMm !==
-                                null
-                                  ? `${variant.treadDepthMm} mm`
-                                  : null
-                              }
-                            />
+                                <CompactTechnicalRow
+                                  label={t.speed}
+                                  value={variant.speedRating}
+                                />
 
-                            <CompactTechnicalItem
-                              label={t.width}
-                              value={
-                                variant.sectionWidthMm !==
-                                null
-                                  ? `${variant.sectionWidthMm} mm`
-                                  : null
-                              }
-                            />
+                                <CompactTechnicalRow
+                                  label={t.rim}
+                                  value={variant.rim}
+                                />
 
-                            <CompactTechnicalItem
-                              label={t.diameter}
-                              value={
-                                variant.overallDiameterMm !==
-                                null
-                                  ? `${variant.overallDiameterMm} mm`
-                                  : null
-                              }
-                            />
+                              </div>
+
+                              <div className="space-y-0 divide-y divide-[#0E1B2A]/8">
+
+                                <CompactTechnicalRow
+                                  label={t.tread}
+                                  value={
+                                    variant.treadDepthMm !==
+                                    null
+                                      ? `${variant.treadDepthMm} mm`
+                                      : null
+                                  }
+                                />
+
+                                <CompactTechnicalRow
+                                  label={t.width}
+                                  value={
+                                    variant.sectionWidthMm !==
+                                    null
+                                      ? `${variant.sectionWidthMm} mm`
+                                      : null
+                                  }
+                                />
+
+                                <CompactTechnicalRow
+                                  label={t.diameter}
+                                  value={
+                                    variant.overallDiameterMm !==
+                                    null
+                                      ? `${variant.overallDiameterMm} mm`
+                                      : null
+                                  }
+                                />
+
+                              </div>
+
+                            </div>
 
                           </div>
 
@@ -692,7 +704,7 @@ function InfoRow({
 }
 
 
-function CompactTechnicalItem({
+function CompactTechnicalRow({
   label,
   value,
 }: {
@@ -700,22 +712,23 @@ function CompactTechnicalItem({
   value: string | null;
 }) {
   return (
-    <div className="min-w-0">
+    <div className="flex min-h-[42px] items-center justify-between gap-3 px-3 py-2">
 
-      <p className="text-[9px] font-bold leading-4 text-[#52606D]">
+      <span className="text-[9px] font-bold leading-4 text-[#52606D]">
         {label}
-      </p>
+      </span>
 
-      <p
+      <strong
         dir="ltr"
-        className="mt-0.5 truncate text-left text-[12px] font-black text-[#0E1B2A]"
+        className="text-right text-[11px] font-black text-[#0E1B2A]"
       >
         {value || "—"}
-      </p>
+      </strong>
 
     </div>
   );
 }
+
 
 function TechnicalRow({
   label,
