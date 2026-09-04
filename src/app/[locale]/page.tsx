@@ -174,7 +174,7 @@ export default async function Home({
       <section className="relative min-h-[780px] overflow-hidden bg-[#0E1B2A] text-white">
 
         <Image
-          src="/images/hero/kd-tire-hero.png"
+          src="/images/hero/kd-tire-hero-bright.png"
           alt="KD Tire wholesale truck tire supply"
           fill
           priority
@@ -182,11 +182,11 @@ export default async function Home({
           className="object-cover object-[34%_center] md:object-left"
         />
 
-        <div className="absolute inset-0 bg-[#0E1B2A]/28" />
+        <div className="absolute inset-0 bg-[#0E1B2A]/10" />
 
-        <div className="absolute inset-0 bg-gradient-to-l from-[#0E1B2A]/98 via-[#0E1B2A]/78 to-[#0E1B2A]/10" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#0E1B2A]/92 via-[#0E1B2A]/52 to-transparent" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E1B2A]/65 via-transparent to-[#0E1B2A]/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0E1B2A]/35 via-transparent to-[#0E1B2A]/5" />
 
         <div className="relative z-10 mx-auto flex min-h-[780px] max-w-7xl items-center px-6 pb-16 pt-32">
 
