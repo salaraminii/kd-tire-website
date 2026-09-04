@@ -929,336 +929,203 @@ export default function ProductVariantSelector({
 
       </div>
 
-      {/* SELECTED */}
-      <div className="mt-12 grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+      {/* SELECTED VARIANT + RFQ — MERGED */}
+      <div className="mt-7 overflow-hidden rounded-[26px] border border-black/5 bg-white shadow-[0_16px_45px_rgba(14,27,42,0.07)]">
 
-        <div>
+        <div className="flex flex-col gap-3 border-b border-black/5 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
 
-          <p className="text-sm font-black text-[#14757A]">
-            {
-              t.selectedTitle
-            }
-          </p>
+          <div>
+            <p className="text-[11px] font-black tracking-[0.08em] text-[#14757A]">
+              KD TIRE
+            </p>
 
-          <div className="mt-6 overflow-hidden rounded-[26px] border border-black/5 bg-white shadow-sm">
+            <h3 className="mt-1 text-xl font-black md:text-2xl">
+              {t.selectedTitle}
+            </h3>
+          </div>
 
-            {rows.map(
-              (row) => (
-                <div
-                  key={
-                    row.label
-                  }
-                  className="grid grid-cols-[0.9fr_1.1fr] gap-5 border-b border-black/5 px-6 py-5 last:border-b-0"
-                >
+          <div
+            className="flex flex-wrap gap-2"
+            dir="ltr"
+          >
+            <span className="rounded-lg bg-[#F7F4EE] px-3 py-2 text-xs font-black text-[#0E1B2A]">
+              {selected.size}
+            </span>
 
-                  <span className="text-[#6F7782]">
-                    {row.label}
-                  </span>
+            <span className="rounded-lg bg-[#E9F7F6] px-3 py-2 text-xs font-black text-[#14757A]">
+              {selected.pr}
+            </span>
+          </div>
 
-                  <strong
-                    dir="ltr"
-                    className="text-left"
-                  >
-                    {row.value}
-                  </strong>
+        </div>
 
-                </div>
-              )
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_390px]">
+
+          {/* SELECTED TECHNICAL DETAILS */}
+          <div className="p-5 md:p-6">
+
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+
+              {rows.slice(2).map(
+                (row) => (
+                  <SelectedSpec
+                    key={row.label}
+                    label={row.label}
+                    value={row.value}
+                  />
+                )
+              )}
+
+            </div>
+
+            {selected.source && (
+              <div className="mt-4 flex flex-col gap-1.5 rounded-xl border border-[#14757A]/15 bg-[#14757A]/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+
+                <p className="text-xs font-black text-[#14757A]">
+                  {t.source}
+                </p>
+
+                <p className="text-xs text-[#52606D]">
+                  {selected.source.document}
+                  {" · "}
+                  {t.cataloguePage}
+                  {": "}
+                  {selected.source.catalogPage}
+                </p>
+
+              </div>
             )}
 
           </div>
 
-          {selected.source && (
-            <div className="mt-5 rounded-2xl border border-[#14757A]/15 bg-[#14757A]/5 p-5">
+          {/* COMPACT RFQ PANEL */}
+          <aside className="bg-[#0E1B2A] p-5 text-white md:p-6">
 
-              <p className="font-black text-[#14757A]">
-                {t.source}
-              </p>
-
-              <p className="mt-2 text-sm text-[#6F7782]">
-                {
-                  selected
-                    .source
-                    .document
-                }
-
-                {" · "}
-
-                {
-                  t.cataloguePage
-                }
-                {": "}
-
-                {
-                  selected
-                    .source
-                    .catalogPage
-                }
-              </p>
-
-            </div>
-          )}
-
-        </div>
-
-        {/* RFQ PANEL */}
-        <aside>
-
-          <div className="sticky top-28 rounded-[28px] bg-[#0E1B2A] p-8 text-white shadow-xl">
-
-            <p className="text-sm font-black tracking-widest text-[#F28C28]">
+            <p className="text-[10px] font-black tracking-[0.12em] text-[#F28C28]">
               KD TIRE
             </p>
 
-            <h3 className="mt-3 text-3xl font-black">
+            <h3 className="mt-1.5 text-2xl font-black">
               {t.quoteTitle}
             </h3>
 
-            <p className="mt-4 leading-7 text-white/55">
-              {
-                t.quoteDescription
-              }
+            <p className="mt-2 text-sm leading-6 text-white/55">
+              {t.quoteDescription}
             </p>
 
-            <div className="mt-7 rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
 
-              <p className="text-xs font-black uppercase tracking-[0.08em] text-white/35">
-                {t.selectedVariant}
-              </p>
+              <div>
+                <p className="text-sm font-black">
+                  {t.quantity}
+                </p>
 
-              <p className="mt-3 text-sm text-white/45">
-                {
-                  selected.brand
-                }
-              </p>
-
-              <p className="mt-1 text-2xl font-black">
-                {
-                  selected.model
-                }
-              </p>
-
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-5">
-
-                <RfqSpec
-                  label={t.size}
-                  value={selected.size}
-                />
-
-                <RfqSpec
-                  label={t.pr}
-                  value={selected.pr}
-                />
-
-                <RfqSpec
-                  label={t.loadIndex}
-                  value={
-                    selected
-                      .technical
-                      .loadIndex
-                  }
-                />
-
-                <RfqSpec
-                  label={t.speed}
-                  value={
-                    selected
-                      .technical
-                      .speedRating
-                  }
-                />
-
+                <p className="mt-0.5 text-[10px] text-white/40">
+                  {t.quantityHint}
+                </p>
               </div>
 
-            </div>
+              <div
+                dir="ltr"
+                className="flex overflow-hidden rounded-lg border border-white/10 bg-white/5"
+              >
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-
-                <div>
-
-                  <p className="text-sm font-black">
-                    {t.quantity}
-                  </p>
-
-                  <p className="mt-1 text-xs text-white/40">
-                    {t.quantityHint}
-                  </p>
-
-                </div>
-
-                <div
-                  dir="ltr"
-                  className="flex overflow-hidden rounded-xl border border-white/10 bg-white/5"
-                >
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setQuantity(
-                        (current) =>
-                          Math.max(
-                            1,
-                            current - 1
-                          )
-                      )
-                    }
-                    className="h-12 w-12 text-lg font-black transition hover:bg-white/10"
-                  >
-                    −
-                  </button>
-
-                  <input
-                    type="number"
-                    min="1"
-                    value={quantity}
-                    onChange={(event) => {
-                      const next =
-                        Number(
-                          event.target.value
-                        );
-
-                      if (
-                        Number.isFinite(
-                          next
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuantity(
+                      (current) =>
+                        Math.max(
+                          1,
+                          current - 1
                         )
-                      ) {
-                        setQuantity(
-                          Math.max(
-                            1,
-                            Math.floor(
-                              next
-                            )
-                          )
-                        );
-                      }
-                    }}
-                    className="h-12 w-24 border-x border-white/10 bg-transparent px-2 text-center text-lg font-black text-white outline-none"
-                  />
+                    )
+                  }
+                  className="h-10 w-10 text-base font-black transition hover:bg-white/10"
+                >
+                  −
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setQuantity(
-                        (current) =>
-                          current + 1
+                <input
+                  type="number"
+                  min="1"
+                  value={quantity}
+                  onChange={(event) => {
+                    const next =
+                      Number(
+                        event.target.value
+                      );
+
+                    if (
+                      Number.isFinite(
+                        next
                       )
+                    ) {
+                      setQuantity(
+                        Math.max(
+                          1,
+                          Math.floor(
+                            next
+                          )
+                        )
+                      );
                     }
-                    className="h-12 w-12 text-lg font-black transition hover:bg-white/10"
-                  >
-                    +
-                  </button>
+                  }}
+                  className="h-10 w-16 border-x border-white/10 bg-transparent px-1 text-center text-sm font-black text-white outline-none"
+                />
 
-                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuantity(
+                      (current) =>
+                        current + 1
+                    )
+                  }
+                  className="h-10 w-10 text-base font-black transition hover:bg-white/10"
+                >
+                  +
+                </button>
 
               </div>
 
             </div>
 
-            <div className="mt-7 space-y-3">
+            <div className="mt-4 space-y-2.5">
 
               <RfqAddButton
                 locale={locale}
-                brand={
-                  selected.brand
-                }
-                model={
-                  selected.model
-                }
-                size={
-                  selected.size
-                }
-                pr={
-                  selected.pr
-                }
-                loadIndex={
-                  selected
-                    .technical
-                    .loadIndex
-                }
-                speedRating={
-                  selected
-                    .technical
-                    .speedRating
-                }
-                rim={
-                  selected
-                    .technical
-                    .rim
-                }
-                treadDepthMm={
-                  selected
-                    .technical
-                    .treadDepthMm
-                }
-                productRef={
-                  selected.slug
-                }
-                quantity={
-                  quantity
-                }
+                brand={selected.brand}
+                model={selected.model}
+                size={selected.size}
+                pr={selected.pr}
+                loadIndex={selected.technical.loadIndex}
+                speedRating={selected.technical.speedRating}
+                rim={selected.technical.rim}
+                treadDepthMm={selected.technical.treadDepthMm}
+                productRef={selected.slug}
+                quantity={quantity}
               />
-
-              <div className="flex items-center gap-4 py-1">
-
-                <div className="h-px flex-1 bg-white/10" />
-
-                <span className="text-xs text-white/30">
-                  OR
-                </span>
-
-                <div className="h-px flex-1 bg-white/10" />
-
-              </div>
 
               <ProductQuoteButton
                 locale={locale}
-                brand={
-                  selected.brand
-                }
-                model={
-                  selected.model
-                }
-                size={
-                  selected.size
-                }
-                pr={
-                  selected.pr
-                }
-                loadIndex={
-                  selected
-                    .technical
-                    .loadIndex
-                }
-                speedRating={
-                  selected
-                    .technical
-                    .speedRating
-                }
-                rim={
-                  selected
-                    .technical
-                    .rim
-                }
-                treadDepthMm={
-                  selected
-                    .technical
-                    .treadDepthMm
-                }
-                productRef={
-                  selected.slug
-                }
-                label={
-                  t.directQuote
-                }
+                brand={selected.brand}
+                model={selected.model}
+                size={selected.size}
+                pr={selected.pr}
+                loadIndex={selected.technical.loadIndex}
+                speedRating={selected.technical.speedRating}
+                rim={selected.technical.rim}
+                treadDepthMm={selected.technical.treadDepthMm}
+                productRef={selected.slug}
+                label={t.directQuote}
               />
 
             </div>
 
-          </div>
+          </aside>
 
-        </aside>
+        </div>
 
       </div>
 
@@ -1266,25 +1133,23 @@ export default function ProductVariantSelector({
   );
 }
 
-function RfqSpec({
+function SelectedSpec({
   label,
   value,
 }: {
   label: string;
-  value:
-    | string
-    | null;
+  value: string;
 }) {
   return (
-    <div className="rounded-xl bg-white/5 p-3">
+    <div className="rounded-xl border border-[#0E1B2A]/6 bg-[#F7F4EE] px-3 py-2.5">
 
-      <p className="text-[11px] text-white/35">
+      <p className="text-[9px] font-bold leading-4 text-[#52606D]">
         {label}
       </p>
 
       <strong
         dir="ltr"
-        className="mt-1 block text-left text-sm"
+        className="mt-1 block text-left text-[12px] font-black text-[#0E1B2A]"
       >
         {value || "—"}
       </strong>
@@ -1292,6 +1157,7 @@ function RfqSpec({
     </div>
   );
 }
+
 
 function MobileValue({
   label,

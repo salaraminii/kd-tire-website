@@ -10,6 +10,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
+import RfqAddButton from "@/components/RfqAddButton";
+
 import {
   usePathname,
   useRouter,
@@ -21,11 +23,14 @@ import type {
 } from "@/data/tires";
 
 type CatalogVariant = {
+  slug: string;
   size: string;
   baseSize: string;
   pr: string;
   loadIndex: string | null;
   speedRating: string | null;
+  rim: string | null;
+  treadDepthMm: number | null;
 };
 
 type CatalogPattern = {
@@ -136,6 +141,12 @@ const content = {
 
     specifications:
       "مشاهده مدل",
+
+    quickAdd:
+      "افزودن سریع به سبد",
+
+    chooseVariant:
+      "Variant را انتخاب کنید",
 
     noResults:
       "هیچ مدلی با این ترکیب مشخصات پیدا نشد.",
@@ -256,6 +267,12 @@ const content = {
     specifications:
       "View Pattern",
 
+    quickAdd:
+      "Quick Add to Basket",
+
+    chooseVariant:
+      "Choose Variant",
+
     noResults:
       "No pattern matches this specification combination.",
 
@@ -375,6 +392,12 @@ const content = {
     specifications:
       "عرض النمط",
 
+    quickAdd:
+      "إضافة سريعة إلى السلة",
+
+    chooseVariant:
+      "اختر الخيار",
+
     noResults:
       "لم يتم العثور على نمط بهذه المواصفات.",
 
@@ -462,6 +485,11 @@ export default function ProductCatalog({
     compareSelection,
     setCompareSelection,
   ] = useState<string[]>([]);
+
+  const [
+    quickVariantByPattern,
+    setQuickVariantByPattern,
+  ] = useState<Record<string, string>>({});
 
   const [
     filtersOpen,
@@ -1071,6 +1099,16 @@ export default function ProductCatalog({
                         3 &&
                       !selected;
 
+                    const quickVariant =
+                      pattern.variants.find(
+                        (variant) =>
+                          variant.slug ===
+                          quickVariantByPattern[
+                            pattern.slug
+                          ]
+                      ) ||
+                      pattern.variants[0];
+
                     return (
                       <article
                         key={pattern.slug}
@@ -1193,6 +1231,62 @@ export default function ProductCatalog({
                             </span>
 
                           </div>
+
+                          {quickVariant && (
+                            <div className="mt-3 rounded-xl border border-[#0E1B2A]/8 bg-[#F7F4EE] p-2.5">
+
+                              <p className="mb-2 text-[10px] font-black text-[#52606D]">
+                                {t.quickAdd}
+                              </p>
+
+                              <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_150px] md:grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_150px]">
+
+                                <select
+                                  value={quickVariant.slug}
+                                  onChange={(event) =>
+                                    setQuickVariantByPattern(
+                                      (current) => ({
+                                        ...current,
+                                        [pattern.slug]:
+                                          event.target.value,
+                                      })
+                                    )
+                                  }
+                                  aria-label={`${t.chooseVariant}: ${pattern.brand} ${pattern.model}`}
+                                  dir="ltr"
+                                  className="min-h-[40px] w-full rounded-lg border border-[#0E1B2A]/10 bg-white px-2.5 text-[10px] font-black text-[#0E1B2A] outline-none focus:border-[#F28C28]"
+                                >
+                                  {pattern.variants.map(
+                                    (variant) => (
+                                      <option
+                                        key={variant.slug}
+                                        value={variant.slug}
+                                      >
+                                        {variant.size} · {variant.pr}
+                                      </option>
+                                    )
+                                  )}
+                                </select>
+
+                                <RfqAddButton
+                                  compact
+                                  locale={locale}
+                                  brand={pattern.brand}
+                                  model={pattern.model}
+                                  size={quickVariant.size}
+                                  pr={quickVariant.pr}
+                                  loadIndex={quickVariant.loadIndex}
+                                  speedRating={quickVariant.speedRating}
+                                  rim={quickVariant.rim}
+                                  treadDepthMm={quickVariant.treadDepthMm}
+                                  productRef={quickVariant.slug}
+                                  quantity={1}
+                                />
+
+                              </div>
+
+                            </div>
+                          )}
 
                           <Link
                             href={`/${locale}/products/${pattern.slug}`}

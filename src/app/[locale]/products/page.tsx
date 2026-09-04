@@ -256,6 +256,9 @@ export default async function ProductsPage({
         variants:
           pattern.variants.map(
             (variant) => ({
+              slug:
+                variant.slug,
+
               size:
                 variant.size,
 
@@ -274,6 +277,14 @@ export default async function ProductsPage({
               speedRating:
                 variant.technical
                   .speedRating,
+
+              rim:
+                variant.technical
+                  .rim,
+
+              treadDepthMm:
+                variant.technical
+                  .treadDepthMm,
             })
           ),
       })

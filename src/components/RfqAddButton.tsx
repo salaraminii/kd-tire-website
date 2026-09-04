@@ -29,12 +29,14 @@ type Props = {
   productRef: string;
 
   quantity?: number;
+
+  compact?: boolean;
 };
 
 const text = {
   fa: {
     add:
-      "افزودن به درخواست قیمت",
+      "افزودن به سبد استعلام",
 
     added:
       "به درخواست قیمت اضافه شد",
@@ -45,7 +47,7 @@ const text = {
 
   en: {
     add:
-      "Add to Quote Request",
+      "Add to Quote Basket",
 
     added:
       "Added to Quote Request",
@@ -56,7 +58,7 @@ const text = {
 
   ar: {
     add:
-      "إضافة إلى طلب السعر",
+      "إضافة إلى سلة طلب السعر",
 
     added:
       "تمت الإضافة إلى طلب السعر",
@@ -78,6 +80,7 @@ export default function RfqAddButton({
   treadDepthMm,
   productRef,
   quantity = 1,
+  compact = false,
 }: Props) {
   const language =
     locale === "en" ||
@@ -149,7 +152,11 @@ export default function RfqAddButton({
         onClick={
           handleAdd
         }
-        className={`w-full rounded-xl px-6 py-4 font-black transition ${
+        className={`w-full rounded-xl font-black transition ${
+          compact
+            ? "min-h-[40px] px-3 py-2 text-[11px]"
+            : "px-6 py-4"
+        } ${
           added
             ? "bg-[#14757A] text-white"
             : "bg-[#F28C28] text-[#0E1B2A] hover:-translate-y-0.5 hover:bg-[#FF9B35]"
@@ -163,7 +170,11 @@ export default function RfqAddButton({
       {added && (
         <Link
           href={`/${language}/quote`}
-          className="mt-3 flex w-full items-center justify-center rounded-xl border border-white/15 px-6 py-4 text-sm font-black text-white transition hover:bg-white/10"
+          className={`flex w-full items-center justify-center rounded-xl font-black transition ${
+            compact
+              ? "mt-2 min-h-[38px] border border-[#0E1B2A]/10 bg-white px-3 py-2 text-[10px] text-[#0E1B2A] hover:bg-[#F7F4EE]"
+              : "mt-3 border border-white/15 px-6 py-4 text-sm text-white hover:bg-white/10"
+          }`}
         >
           {t.basket}
         </Link>
