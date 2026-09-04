@@ -958,23 +958,23 @@ export default async function ProductPatternPage({
       </section>
 
       {/* OVERVIEW */}
-      <section id="overview" className="scroll-mt-28 bg-white py-20">
+      <section id="overview" className="scroll-mt-28 border-b border-[#0E1B2A]/5 bg-white py-9 md:py-11">
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_560px] lg:items-center">
 
-            <div>
+            <div className="max-w-2xl">
 
-              <p className="text-sm font-black text-[#14757A]">
+              <p className="text-[11px] font-black tracking-[0.14em] text-[#14757A]">
                 KD TIRE
               </p>
 
-              <h2 className="mt-3 text-3xl font-black md:text-4xl">
+              <h2 className="mt-1.5 text-2xl font-black md:text-3xl">
                 {t.overview}
               </h2>
 
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-[#6F7782]">
+              <p className="mt-3 text-sm leading-7 text-[#6F7782] md:text-[15px]">
                 {
                   pattern
                     .description[
@@ -985,15 +985,15 @@ export default async function ProductPatternPage({
 
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="grid gap-2.5 sm:grid-cols-3">
 
-              <div className="rounded-[20px] bg-[#F7F4EE] p-5">
+              <div className="rounded-[16px] border border-[#0E1B2A]/5 bg-[#F7F4EE] px-4 py-3">
 
-                <p className="text-xs font-bold text-[#6F7782]">
+                <p className="text-[10px] font-bold text-[#6F7782]">
                   {t.pattern}
                 </p>
 
-                <p className="mt-2 text-xl font-black">
+                <p className="mt-1 text-base font-black">
                   {
                     pattern.pattern
                   }
@@ -1001,13 +1001,13 @@ export default async function ProductPatternPage({
 
               </div>
 
-              <div className="rounded-[20px] bg-[#F7F4EE] p-5">
+              <div className="rounded-[16px] border border-[#0E1B2A]/5 bg-[#F7F4EE] px-4 py-3">
 
-                <p className="text-xs font-bold text-[#6F7782]">
+                <p className="text-[10px] font-bold text-[#6F7782]">
                   {t.axle}
                 </p>
 
-                <p className="mt-2 font-black">
+                <p className="mt-1 text-sm font-black">
                   {
                     pattern.axle[
                       currentLocale
@@ -1017,13 +1017,13 @@ export default async function ProductPatternPage({
 
               </div>
 
-              <div className="rounded-[20px] bg-[#F7F4EE] p-5">
+              <div className="rounded-[16px] border border-[#0E1B2A]/5 bg-[#F7F4EE] px-4 py-3">
 
-                <p className="text-xs font-bold text-[#6F7782]">
+                <p className="text-[10px] font-bold text-[#6F7782]">
                   {t.application}
                 </p>
 
-                <p className="mt-2 font-black">
+                <p className="mt-1 text-sm font-black">
                   {
                     pattern
                       .application[
@@ -1043,21 +1043,21 @@ export default async function ProductPatternPage({
       </section>
 
       {/* VARIANTS */}
-      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-24">
+      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-14 md:py-16">
 
         <div className="mx-auto max-w-7xl px-6">
 
           <div className="max-w-3xl">
 
-            <p className="text-sm font-black text-[#14757A]">
+            <p className="text-xs font-black text-[#14757A]">
               {t.catalogue}
             </p>
 
-            <h2 className="mt-3 text-4xl font-black md:text-5xl">
+            <h2 className="mt-2 text-3xl font-black md:text-4xl">
               {t.variantsTitle}
             </h2>
 
-            <p className="mt-5 text-lg leading-8 text-[#6F7782]">
+            <p className="mt-3 text-sm leading-7 text-[#6F7782] md:text-[15px]">
               {
                 t.variantsText
               }
@@ -1065,7 +1065,7 @@ export default async function ProductPatternPage({
 
           </div>
 
-          <div className="mt-12">
+          <div className="mt-8">
 
             <ProductVariantSelector
               locale={
