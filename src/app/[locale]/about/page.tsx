@@ -1,0 +1,251 @@
+import type {Metadata} from "next";
+import Link from "next/link";
+
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+type Locale = "fa" | "en" | "ar";
+
+type Props = {
+  params: Promise<{
+    locale: string;
+  }>;
+};
+
+function getLocale(locale: string): Locale {
+  if (locale === "en" || locale === "ar") {
+    return locale;
+  }
+
+  return "fa";
+}
+
+const content = {
+  fa: {
+    title: "درباره KD Tire",
+    eyebrow: "تأمین حرفه‌ای لاستیک کامیون",
+    intro:
+      "KD Tire با تمرکز بر بازار B2B، تأمین و فروش عمده لاستیک کامیون را برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری دنبال می‌کند.",
+
+    missionTitle: "ماموریت ما",
+
+    mission:
+      "هدف ما ایجاد یک مسیر ساده، شفاف و قابل اعتماد برای تأمین لاستیک کامیون است؛ از بررسی محصول و مشخصات فنی تا مذاکره، کنترل کالا و هماهنگی حمل.",
+
+    approachTitle:
+      "رویکرد ما",
+
+    approach:
+      "ما روی همکاری بلندمدت، انتخاب محصولات مناسب، بررسی اطلاعات فنی و ایجاد شرایط مناسب برای سفارش‌های عمده تمرکز می‌کنیم.",
+
+    valuesTitle:
+      "اصول همکاری",
+
+    values: [
+      "شفافیت در اطلاعات و شرایط سفارش",
+      "بررسی مشخصات محصول پیش از خرید",
+      "تمرکز بر مشتریان تجاری و سفارش‌های عمده",
+      "پشتیبانی در فرآیند تأمین و حمل",
+    ],
+
+    cta: "شروع همکاری",
+  },
+
+  en: {
+    title: "About KD Tire",
+    eyebrow: "Professional Truck Tire Supply",
+
+    intro:
+      "KD Tire focuses on B2B wholesale truck tire supply for distributors, transport companies and commercial fleets.",
+
+    missionTitle: "Our Mission",
+
+    mission:
+      "Our goal is to create a simple, transparent and reliable sourcing process, from product and technical specification review to negotiation, inspection and logistics coordination.",
+
+    approachTitle: "Our Approach",
+
+    approach:
+      "We focus on long-term business relationships, suitable product selection, technical review and commercial conditions for wholesale orders.",
+
+    valuesTitle: "How We Work",
+
+    values: [
+      "Transparent product and order information",
+      "Technical specification review before purchase",
+      "Focus on commercial and wholesale customers",
+      "Support throughout sourcing and logistics",
+    ],
+
+    cta: "Start Cooperation",
+  },
+
+  ar: {
+    title: "عن KD Tire",
+    eyebrow: "توريد احترافي لإطارات الشاحنات",
+
+    intro:
+      "تركز KD Tire على توريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية.",
+
+    missionTitle: "مهمتنا",
+
+    mission:
+      "هدفنا هو توفير عملية توريد بسيطة وشفافة وموثوقة، من مراجعة المنتج والمواصفات الفنية إلى التفاوض والفحص وتنسيق الخدمات اللوجستية.",
+
+    approachTitle: "نهجنا",
+
+    approach:
+      "نركز على التعاون طويل الأمد واختيار المنتجات المناسبة ومراجعة المواصفات الفنية وتوفير شروط مناسبة للطلبات التجارية.",
+
+    valuesTitle: "مبادئ العمل",
+
+    values: [
+      "الشفافية في معلومات المنتج والطلب",
+      "مراجعة المواصفات الفنية قبل الشراء",
+      "التركيز على العملاء التجاريين وطلبات الجملة",
+      "دعم عملية التوريد والخدمات اللوجستية",
+    ],
+
+    cta: "ابدأ التعاون",
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const {locale} = await params;
+
+  const currentLocale = getLocale(locale);
+
+  const t = content[currentLocale];
+
+  return {
+    title:
+      currentLocale === "fa"
+        ? "درباره KD Tire | تأمین عمده لاستیک کامیون"
+        : currentLocale === "ar"
+          ? "عن KD Tire | توريد إطارات الشاحنات"
+          : "About KD Tire | Wholesale Truck Tire Supply",
+
+    description: t.intro,
+
+    alternates: {
+      canonical: `/${currentLocale}/about`,
+
+      languages: {
+        fa: "/fa/about",
+        en: "/en/about",
+        ar: "/ar/about",
+        "x-default": "/en/about",
+      },
+    },
+  };
+}
+
+export default async function AboutPage({
+  params,
+}: Props) {
+  const {locale} = await params;
+
+  const currentLocale = getLocale(locale);
+
+  const t = content[currentLocale];
+
+  return (
+    <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
+      <Header />
+
+      <section className="bg-[#0E1B2A] pb-24 pt-40 text-white">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <p className="text-sm font-black text-[#F28C28]">
+            {t.eyebrow}
+          </p>
+
+          <h1 className="mt-4 max-w-4xl text-5xl font-black leading-tight md:text-7xl">
+            {t.title}
+          </h1>
+
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-white/65">
+            {t.intro}
+          </p>
+
+        </div>
+      </section>
+
+      <section className="py-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2">
+
+          <article className="rounded-[28px] bg-white p-8 shadow-sm md:p-10">
+            <p className="text-sm font-black text-[#14757A]">
+              01
+            </p>
+
+            <h2 className="mt-4 text-3xl font-black">
+              {t.missionTitle}
+            </h2>
+
+            <p className="mt-5 text-lg leading-8 text-[#6F7782]">
+              {t.mission}
+            </p>
+          </article>
+
+          <article className="rounded-[28px] bg-white p-8 shadow-sm md:p-10">
+            <p className="text-sm font-black text-[#14757A]">
+              02
+            </p>
+
+            <h2 className="mt-4 text-3xl font-black">
+              {t.approachTitle}
+            </h2>
+
+            <p className="mt-5 text-lg leading-8 text-[#6F7782]">
+              {t.approach}
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <section className="bg-[#12304A] py-24 text-white">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <p className="text-sm font-black text-[#F28C28]">
+            KD TIRE
+          </p>
+
+          <h2 className="mt-3 text-4xl font-black md:text-5xl">
+            {t.valuesTitle}
+          </h2>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {t.values.map((value, index) => (
+              <div
+                key={value}
+                className="rounded-[24px] border border-white/10 bg-white/5 p-7"
+              >
+                <p className="text-sm font-black text-[#F28C28]">
+                  0{index + 1}
+                </p>
+
+                <p className="mt-4 text-lg font-bold leading-8">
+                  {value}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <Link
+            href={`/${currentLocale}/contact`}
+            className="mt-12 inline-block rounded-xl bg-[#F28C28] px-7 py-4 font-black text-[#0E1B2A]"
+          >
+            {t.cta}
+          </Link>
+
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}

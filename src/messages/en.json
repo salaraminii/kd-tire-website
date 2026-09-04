@@ -1,0 +1,90 @@
+{
+  "home": "Home",
+  "truckTires": "Truck Tires",
+  "products": "Products",
+  "brands": "Brands",
+  "wholesale": "Wholesale",
+  "about": "About Us",
+  "contact": "Contact",
+  "quote": "Request Wholesale Price",
+
+  "heroEyebrow": "Specialized Truck Tire Supply",
+  "heroTitle1": "Power that keeps",
+  "heroTitle2": "your business moving",
+  "heroDescription": "Wholesale truck tire supply for distributors, transport companies and commercial fleets with a focus on quality, competitive pricing and reliable sourcing.",
+  "viewProducts": "View Products",
+
+  "trustQuality": "Quality Control",
+  "trustShipping": "International Shipping",
+  "trustDirect": "Direct Sourcing",
+  "trustWholesale": "Wholesale Supply",
+
+  "categoryEyebrow": "Shop by Application",
+  "categoryTitle": "Find the right tire for your axle",
+
+  "steer": "Steer",
+  "steerDesc": "Designed for front axle control and long-distance stability.",
+
+  "drive": "Drive",
+  "driveDesc": "Traction and power transfer for commercial drive axles.",
+
+  "trailer": "Trailer",
+  "trailerDesc": "Built for trailer axles and heavy-load applications.",
+
+  "offroad": "On / Off Road",
+  "offroadDesc": "For mixed, construction and demanding road conditions.",
+
+  "viewModels": "View Models",
+
+  "sizesEyebrow": "Popular Sizes",
+  "sizesTitle": "Quick selection by size",
+
+  "featuredEyebrow": "Featured Products",
+  "featuredTitle": "Recommended Truck Tires",
+
+  "application": "Application",
+  "specs": "View Specifications",
+  "priceInquiry": "Request Price",
+
+  "whyEyebrow": "Why KD Tire",
+  "whyTitle": "Professional supply for professional businesses",
+
+  "adv1": "Reliable Sourcing",
+  "adv1Text": "Working with trusted manufacturers and suppliers for commercial orders.",
+
+  "adv2": "Competitive Wholesale Pricing",
+  "adv2Text": "Focused on volume orders and commercial purchasing conditions.",
+
+  "adv3": "Specification Check",
+  "adv3Text": "Review of technical details, production dates and product documentation before ordering.",
+
+  "adv4": "Logistics Support",
+  "adv4Text": "Support for shipping, commercial documents and container orders.",
+
+  "processEyebrow": "How It Works",
+  "processTitle": "From your inquiry to delivery",
+
+  "process1": "Send Inquiry",
+  "process2": "Receive Quote",
+  "process3": "Confirm Specifications",
+  "process4": "Place Order",
+  "process5": "Quality Check",
+  "process6": "Shipping & Delivery",
+
+  "volumeEyebrow": "Volume Orders",
+  "volumeTitle": "Built for container orders and distributor supply",
+  "volumeText": "We can review bulk orders, mixed sizes and tread patterns, production coordination, quality control and shipment planning based on commercial requirements.",
+
+  "ctaEyebrow": "Ready to start?",
+  "ctaTitle": "Send us the size, application and quantity you need.",
+
+  "footerText": "Wholesale truck tire supply for commercial customers.",
+  "company": "Company",
+  "language": "Language",
+  "guide": "Tire Guide",
+
+  "containerOrders": "20FT / 40HQ Container Orders",
+  "mixedSizes": "Mixed Sizes",
+  "wholesalePricing": "Wholesale Pricing",
+  "distributorSupply": "Distributor Supply"
+}

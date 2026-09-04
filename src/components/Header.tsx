@@ -1,0 +1,533 @@
+"use client";
+
+import Link from "next/link";
+import {
+  useState,
+} from "react";
+
+import {
+  usePathname,
+  useRouter,
+} from "next/navigation";
+
+import RfqHeaderButton from "@/components/RfqHeaderButton";
+
+const locales = [
+  "fa",
+  "en",
+  "ar",
+];
+
+const navText = {
+  fa: {
+    home: "خانه",
+    products: "محصولات",
+    brands: "برندها",
+    calculator: "محاسبه کانتینر",
+    wholesale: "فروش عمده",
+    about: "درباره ما",
+    contact: "تماس",
+    language: "زبان",
+  },
+
+  en: {
+    home: "Home",
+    products: "Products",
+    brands: "Brands",
+    calculator: "Container Calculator",
+    wholesale: "Wholesale",
+    about: "About Us",
+    contact: "Contact",
+    language: "Language",
+  },
+
+  ar: {
+    home: "الرئيسية",
+    products: "المنتجات",
+    brands: "العلامات التجارية",
+    calculator: "حاسبة الحاويات",
+    wholesale: "البيع بالجملة",
+    about: "من نحن",
+    contact: "اتصل بنا",
+    language: "اللغة",
+  },
+};
+
+export default function Header() {
+  const pathname =
+    usePathname();
+
+  const router =
+    useRouter();
+
+  const [
+    menuOpen,
+    setMenuOpen,
+  ] =
+    useState(false);
+
+  const currentLocale =
+    pathname.split("/")[1] ||
+    "fa";
+
+  function changeLanguage(
+    locale: string
+  ) {
+    const parts =
+      pathname.split("/");
+
+    if (
+      parts[1] === "fa" ||
+      parts[1] === "en" ||
+      parts[1] === "ar"
+    ) {
+      parts[1] = locale;
+    } else {
+      parts.splice(
+        1,
+        0,
+        locale
+      );
+    }
+
+    const newPath =
+      parts.join("/") ||
+      `/${locale}`;
+
+    setMenuOpen(false);
+
+    router.push(
+      newPath
+    );
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  const language =
+    currentLocale === "en" ||
+    currentLocale === "ar"
+      ? currentLocale
+      : "fa";
+
+  const n =
+    navText[language];
+
+  const links = [
+    {
+      label:
+        n.home,
+
+      href:
+        `/${language}`,
+    },
+
+    {
+      label:
+        n.products,
+
+      href:
+        `/${language}/products`,
+    },
+
+    {
+      label:
+        n.brands,
+
+      href:
+        `/${language}/brands`,
+    },
+
+    {
+      label:
+        n.calculator,
+
+      href:
+        `/${language}/container-calculator`,
+    },
+
+    {
+      label:
+        n.wholesale,
+
+      href:
+        `/${language}/wholesale`,
+    },
+
+    {
+      label:
+        n.about,
+
+      href:
+        `/${language}/about`,
+    },
+
+    {
+      label:
+        n.contact,
+
+      href:
+        `/${language}/contact`,
+    },
+  ];
+
+  function isActive(
+    href: string
+  ) {
+    if (
+      href ===
+      `/${language}`
+    ) {
+      return (
+        pathname ===
+        `/${language}`
+      );
+    }
+
+    return (
+      pathname === href ||
+      pathname.startsWith(
+        `${href}/`
+      )
+    );
+  }
+
+  return (
+    <>
+      <header className="absolute inset-x-0 top-0 z-50">
+
+        <div className="mx-auto flex h-[88px] max-w-7xl items-center justify-between px-5 sm:px-6">
+
+          <Link
+            href={`/${language}`}
+            className="relative z-50"
+          >
+
+            <div className="text-[24px] font-black tracking-tight text-white sm:text-[27px]">
+
+              <span
+                style={{
+                  color:
+                    "#ffffff",
+                  WebkitTextFillColor:
+                    "#ffffff",
+                }}
+              >
+                KD
+              </span>
+
+              <span
+                className="ms-1"
+                style={{
+                  color:
+                    "#F28C28",
+                  WebkitTextFillColor:
+                    "#F28C28",
+                }}
+              >
+                TIRE
+              </span>
+
+            </div>
+
+          </Link>
+
+          <nav className="hidden items-center gap-4 text-sm font-semibold xl:flex">
+
+            {links.map(
+              (link) => {
+                const active =
+                  isActive(
+                    link.href
+                  );
+
+                return (
+                  <Link
+                    key={
+                      `${link.href}-${link.label}`
+                    }
+                    href={
+                      link.href
+                    }
+                    className={`transition ${
+                      active
+                        ? "text-[#F28C28]"
+                        : "text-white/80 hover:text-[#F28C28]"
+                    }`}
+                  >
+                    <span
+                      style={{
+                        color:
+                          active
+                            ? "#F28C28"
+                            : "#ffffff",
+                        WebkitTextFillColor:
+                          active
+                            ? "#F28C28"
+                            : "#ffffff",
+                      }}
+                    >
+                      {link.label}
+                    </span>
+                  </Link>
+                );
+              }
+            )}
+
+          </nav>
+
+          <div className="hidden items-center gap-3 xl:flex">
+
+            <div className="[&_a]:!text-white [&_button]:!text-white [&_span]:!text-white">
+              <RfqHeaderButton
+                locale={
+                  language
+                }
+              />
+            </div>
+
+            <div className="flex items-center gap-1 rounded-full border border-white/15 bg-white/5 p-1 backdrop-blur-sm">
+
+              {locales.map(
+                (locale) => (
+                  <button
+                    key={locale}
+                    type="button"
+                    onClick={() =>
+                      changeLanguage(
+                        locale
+                      )
+                    }
+                    className={`rounded-full px-3 py-1.5 text-[11px] font-black transition ${
+                      language ===
+                      locale
+                        ? "bg-[#F28C28]"
+                        : "hover:bg-white/5"
+                    }`}
+                    style={{
+                      color:
+                        language ===
+                        locale
+                          ? "#0E1B2A"
+                          : "#ffffff",
+
+                      WebkitTextFillColor:
+                        language ===
+                        locale
+                          ? "#0E1B2A"
+                          : "#ffffff",
+                    }}
+                  >
+                    {locale.toUpperCase()}
+                  </button>
+                )
+              )}
+
+            </div>
+
+          </div>
+
+          <div className="relative z-50 flex items-center gap-2 xl:hidden">
+
+            <div className="[&_a]:!text-white [&_button]:!text-white [&_span]:!text-white">
+              <RfqHeaderButton
+                locale={
+                  language
+                }
+                compact
+              />
+            </div>
+
+            <button
+              type="button"
+              aria-label={
+                menuOpen
+                  ? "Close menu"
+                  : "Open menu"
+              }
+              aria-expanded={
+                menuOpen
+              }
+              onClick={() =>
+                setMenuOpen(
+                  !menuOpen
+                )
+              }
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5"
+            >
+
+              <div className="flex w-5 flex-col gap-[5px]">
+
+                <span
+                  className={`block h-[2px] w-full bg-white transition ${
+                    menuOpen
+                      ? "translate-y-[7px] rotate-45"
+                      : ""
+                  }`}
+                />
+
+                <span
+                  className={`block h-[2px] w-full bg-white transition ${
+                    menuOpen
+                      ? "opacity-0"
+                      : ""
+                  }`}
+                />
+
+                <span
+                  className={`block h-[2px] w-full bg-white transition ${
+                    menuOpen
+                      ? "-translate-y-[7px] -rotate-45"
+                      : ""
+                  }`}
+                />
+
+              </div>
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </header>
+
+      <div
+        className={`fixed inset-0 z-40 bg-[#0B1622] transition duration-300 xl:hidden ${
+          menuOpen
+            ? "visible opacity-100"
+            : "invisible opacity-0"
+        }`}
+      >
+
+        <div className="flex min-h-screen flex-col overflow-y-auto px-6 pb-10 pt-32">
+
+          <nav className="flex flex-col">
+
+            {links.map(
+              (link) => {
+                const active =
+                  isActive(
+                    link.href
+                  );
+
+                return (
+                  <Link
+                    key={
+                      `${link.href}-${link.label}`
+                    }
+                    href={
+                      link.href
+                    }
+                    onClick={
+                      closeMenu
+                    }
+                    className={`border-b border-white/10 py-5 text-2xl font-black transition ${
+                      active
+                        ? "bg-white/[0.03]"
+                        : ""
+                    }`}
+                  >
+                    <span
+                      style={{
+                        color:
+                          active
+                            ? "#F28C28"
+                            : "#ffffff",
+
+                        WebkitTextFillColor:
+                          active
+                            ? "#F28C28"
+                            : "#ffffff",
+
+                        opacity: 1,
+                        visibility:
+                          "visible",
+                      }}
+                    >
+                      {link.label}
+                    </span>
+                  </Link>
+                );
+              }
+            )}
+
+          </nav>
+
+          <div className="mt-8">
+
+            <div className="[&_a]:!text-white [&_button]:!text-white [&_span]:!text-white">
+              <RfqHeaderButton
+                locale={
+                  language
+                }
+                onClick={
+                  closeMenu
+                }
+              />
+            </div>
+
+          </div>
+
+          <div className="mt-10">
+
+            <p
+              className="mb-4 text-xs font-black uppercase tracking-[0.2em]"
+              style={{
+                color:
+                  "rgba(255,255,255,0.55)",
+                WebkitTextFillColor:
+                  "rgba(255,255,255,0.55)",
+              }}
+            >
+              {n.language}
+            </p>
+
+            <div className="flex gap-3">
+
+              {locales.map(
+                (locale) => (
+                  <button
+                    key={locale}
+                    type="button"
+                    onClick={() =>
+                      changeLanguage(
+                        locale
+                      )
+                    }
+                    className={`rounded-xl px-5 py-3 text-sm font-black ${
+                      language ===
+                      locale
+                        ? "bg-[#F28C28]"
+                        : "border border-white/15 bg-white/[0.02]"
+                    }`}
+                    style={{
+                      color:
+                        language ===
+                        locale
+                          ? "#0E1B2A"
+                          : "#ffffff",
+
+                      WebkitTextFillColor:
+                        language ===
+                        locale
+                          ? "#0E1B2A"
+                          : "#ffffff",
+                    }}
+                  >
+                    {locale.toUpperCase()}
+                  </button>
+                )
+              )}
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </>
+  );
+}

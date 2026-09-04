@@ -1,0 +1,394 @@
+import type {Metadata} from "next";
+import Link from "next/link";
+import {Suspense} from "react";
+
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ProductCatalog from "@/components/ProductCatalog";
+
+import {
+  getBaseSize,
+  tirePatterns,
+  type TireLocale,
+} from "@/data/tires";
+
+type Props = {
+  params: Promise<{
+    locale: string;
+  }>;
+};
+
+function getLocale(
+  locale: string
+): TireLocale {
+  return locale === "en" ||
+    locale === "ar"
+    ? locale
+    : "fa";
+}
+
+const content = {
+  fa: {
+    eyebrow:
+      "کاتالوگ محصولات",
+
+    title:
+      "انتخاب حرفه‌ای لاستیک کامیون",
+
+    description:
+      "مدل‌های لاستیک را بر اساس برند، سایز، محور، نوع کاربری، PR، Load Index و Speed Rating فیلتر کنید و Variant دقیق مورد نیاز خود را پیدا کنید.",
+
+    back:
+      "بازگشت به خانه",
+
+    patterns:
+      "مدل",
+
+    variants:
+      "Variant فنی",
+
+    brands:
+      "برند",
+
+    sizes:
+      "سایز اصلی",
+  },
+
+  en: {
+    eyebrow:
+      "Product Catalogue",
+
+    title:
+      "Professional Truck Tire Selection",
+
+    description:
+      "Filter truck tire patterns by brand, size, axle, application, PR, load index and speed rating to find the exact technical variant required for your operation.",
+
+    back:
+      "Back to Home",
+
+    patterns:
+      "Patterns",
+
+    variants:
+      "Technical Variants",
+
+    brands:
+      "Brands",
+
+    sizes:
+      "Core Sizes",
+  },
+
+  ar: {
+    eyebrow:
+      "كتالوج المنتجات",
+
+    title:
+      "اختيار احترافي لإطارات الشاحنات",
+
+    description:
+      "قم بتصفية الإطارات حسب العلامة والمقاس والمحور والاستخدام وPR ومؤشر الحمولة ورمز السرعة للوصول إلى الخيار الفني المناسب.",
+
+    back:
+      "العودة إلى الرئيسية",
+
+    patterns:
+      "نمط",
+
+    variants:
+      "خيار فني",
+
+    brands:
+      "علامات",
+
+    sizes:
+      "مقاسات رئيسية",
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const {locale} = await params;
+
+  const currentLocale =
+    getLocale(locale);
+
+  const t =
+    content[currentLocale];
+
+  const title =
+    currentLocale === "fa"
+      ? "کاتالوگ و فیلتر لاستیک کامیون | KD Tire"
+      : currentLocale === "ar"
+        ? "كتالوج إطارات الشاحنات | KD Tire"
+        : "Wholesale Truck Tire Catalogue | KD Tire";
+
+  return {
+    title,
+
+    description:
+      t.description,
+
+    alternates: {
+      canonical:
+        `/${currentLocale}/products`,
+
+      languages: {
+        fa:
+          "/fa/products",
+
+        en:
+          "/en/products",
+
+        ar:
+          "/ar/products",
+
+        "x-default":
+          "/en/products",
+      },
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function ProductsPage({
+  params,
+}: Props) {
+  const {locale} = await params;
+
+  const currentLocale =
+    getLocale(locale);
+
+  const t =
+    content[currentLocale];
+
+  const catalogPatterns =
+    tirePatterns.map(
+      (pattern) => ({
+        slug:
+          pattern.slug,
+
+        brand:
+          pattern.brand,
+
+        model:
+          pattern.model,
+
+        pattern:
+          pattern.pattern,
+
+        axleCode:
+          pattern.axleCode,
+
+        axle:
+          pattern.axle[
+            currentLocale
+          ],
+
+        applicationCode:
+          pattern.applicationCode,
+
+        application:
+          pattern.application[
+            currentLocale
+          ],
+
+        image:
+          pattern.image,
+
+        alt:
+          pattern.alt[
+            currentLocale
+          ],
+
+        sizes:
+          pattern.sizes,
+
+        prs:
+          pattern.prs,
+
+        variantCount:
+          pattern.variants.length,
+
+        variants:
+          pattern.variants.map(
+            (variant) => ({
+              size:
+                variant.size,
+
+              baseSize:
+                getBaseSize(
+                  variant.size
+                ),
+
+              pr:
+                variant.pr,
+
+              loadIndex:
+                variant.technical
+                  .loadIndex,
+
+              speedRating:
+                variant.technical
+                  .speedRating,
+            })
+          ),
+      })
+    );
+
+  const totalVariants =
+    tirePatterns.reduce(
+      (
+        total,
+        pattern
+      ) =>
+        total +
+        pattern.variants.length,
+      0
+    );
+
+  const totalBrands =
+    new Set(
+      tirePatterns.map(
+        (pattern) =>
+          pattern.brand
+      )
+    ).size;
+
+  const totalSizes =
+    new Set(
+      tirePatterns.flatMap(
+        (pattern) =>
+          pattern.sizes
+      )
+    ).size;
+
+  return (
+    <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
+
+      <Header />
+
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-24 pt-40 text-white">
+
+        <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#14757A]/20 blur-[120px]" />
+
+        <div className="absolute -bottom-52 left-16 h-[500px] w-[500px] rounded-full bg-[#F28C28]/10 blur-[120px]" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6">
+
+          <Link
+            href={`/${currentLocale}`}
+            className="inline-flex items-center gap-2 text-sm font-bold text-white/50 transition hover:text-[#F28C28]"
+          >
+            ← {t.back}
+          </Link>
+
+          <p className="mt-10 text-sm font-black tracking-[0.15em] text-[#F28C28]">
+            {t.eyebrow}
+          </p>
+
+          <h1 className="mt-4 max-w-5xl text-5xl font-black leading-tight md:text-7xl">
+            {t.title}
+          </h1>
+
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-white/65">
+            {t.description}
+          </p>
+
+          {/* CATALOG STATS */}
+          <div className="mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+
+              <p className="text-2xl font-black text-[#F28C28]">
+                {
+                  tirePatterns.length
+                }
+              </p>
+
+              <p className="mt-1 text-xs font-bold text-white/50">
+                {t.patterns}
+              </p>
+
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+
+              <p className="text-2xl font-black text-[#F28C28]">
+                {totalVariants}
+              </p>
+
+              <p className="mt-1 text-xs font-bold text-white/50">
+                {t.variants}
+              </p>
+
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+
+              <p className="text-2xl font-black text-[#F28C28]">
+                {totalBrands}
+              </p>
+
+              <p className="mt-1 text-xs font-bold text-white/50">
+                {t.brands}
+              </p>
+
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+
+              <p className="text-2xl font-black text-[#F28C28]">
+                {totalSizes}
+              </p>
+
+              <p className="mt-1 text-xs font-bold text-white/50">
+                {t.sizes}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <Suspense
+        fallback={
+          <section className="bg-[#F7F4EE] py-24">
+
+            <div className="mx-auto max-w-7xl px-6">
+
+              <div className="h-[300px] animate-pulse rounded-[30px] bg-white" />
+
+            </div>
+
+          </section>
+        }
+      >
+        <ProductCatalog
+          locale={
+            currentLocale
+          }
+          patterns={
+            catalogPatterns
+          }
+        />
+      </Suspense>
+
+      <Footer
+        locale={
+          currentLocale
+        }
+      />
+
+    </main>
+  );
+}
