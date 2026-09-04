@@ -151,17 +151,13 @@ export async function generateMetadata({
 
   const t = content[currentLocale];
 
-  const title =
-    currentLocale === "fa"
-      ? "فروش عمده لاستیک کامیون | KD Tire"
-      : currentLocale === "ar"
-        ? "بيع إطارات الشاحنات بالجملة | KD Tire"
-        : "Wholesale Truck Tire Supply | KD Tire";
-
   return {
-    title: {
-      absolute: title,
-    },
+    title:
+      currentLocale === "fa"
+        ? "فروش عمده لاستیک کامیون | KD Tire"
+        : currentLocale === "ar"
+          ? "بيع إطارات الشاحنات بالجملة | KD Tire"
+          : "Wholesale Truck Tire Supply | KD Tire",
 
     description: t.intro,
 
@@ -175,41 +171,6 @@ export async function generateMetadata({
         "x-default": "/en/wholesale",
       },
     },
-
-    openGraph: {
-      type: "website",
-      siteName: "KD Tire",
-      title: title,
-      description: t.intro,
-      url: `/${currentLocale}/wholesale`,
-      locale:
-        currentLocale === "fa"
-          ? "fa_IR"
-          : currentLocale === "ar"
-            ? "ar"
-            : "en_US",
-      alternateLocale:
-        currentLocale === "fa"
-          ? ["en_US", "ar"]
-          : currentLocale === "ar"
-            ? ["fa_IR", "en_US"]
-            : ["fa_IR", "ar"],
-      images: [
-        {
-          url: "/images/hero/kd-tire-hero-bright.png",
-          width: 1200,
-          height: 630,
-          alt: "KD Tire wholesale truck tire supply",
-        },
-      ],
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title: title,
-      description: t.intro,
-      images: ["/images/hero/kd-tire-hero-bright.png"],
-    },
   };
 }
 
@@ -222,89 +183,50 @@ export default async function WholesalePage({
 
   const t = content[currentLocale];
 
-  const processCount = t.steps.length;
-  const servicesCount = t.services.length;
-
   return (
     <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
       <Header />
 
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-14 pt-28 text-white md:pb-16 md:pt-32">
-        <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
-        <div className="absolute -bottom-56 left-0 h-[420px] w-[420px] rounded-full bg-[#F28C28]/10 blur-[120px]" />
+      <section className="bg-[#0E1B2A] pb-24 pt-40 text-white">
+        <div className="mx-auto max-w-7xl px-6">
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+          <p className="text-sm font-black text-[#F28C28]">
+            {t.eyebrow}
+          </p>
 
-            <div>
-              <p className="text-sm font-black tracking-[0.15em] text-[#F28C28]">
-                {t.eyebrow}
-              </p>
+          <h1 className="mt-4 max-w-5xl text-5xl font-black leading-tight md:text-7xl">
+            {t.title}
+          </h1>
 
-              <h1 className="mt-3 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
-                {t.title}
-              </h1>
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-white/65">
+            {t.intro}
+          </p>
 
-              <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
-                {t.intro}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="text-2xl font-black text-[#F28C28]">
-                  {processCount}
-                </p>
-                <p className="mt-1 text-xs font-bold text-white/70">
-                  {t.processTitle}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="text-2xl font-black text-[#F28C28]">
-                  {servicesCount}
-                </p>
-                <p className="mt-1 text-xs font-bold text-white/70">
-                  {t.servicesTitle}
-                </p>
-              </div>
-
-              <div className="col-span-2 rounded-2xl border border-white/10 bg-white/5 p-5">
-                <p className="text-sm font-bold text-white/80">
-                  {t.steps[0]}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-white/60">
-                  {t.services[0]}
-                </p>
-              </div>
-            </div>
-
-          </div>
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-6">
 
           <p className="text-sm font-black text-[#14757A]">
             KD TIRE
           </p>
 
-          <h2 className="mt-3 text-3xl font-black md:text-4xl">
+          <h2 className="mt-3 text-4xl font-black md:text-5xl">
             {t.processTitle}
           </h2>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {t.steps.map((step, index) => (
               <div
                 key={step}
-                className="rounded-[24px] bg-[#F7F4EE] p-6"
+                className="rounded-[24px] bg-[#F7F4EE] p-7"
               >
                 <p className="text-sm font-black text-[#F28C28]">
                   0{index + 1}
                 </p>
 
-                <p className="mt-3 text-base font-black leading-7 md:text-lg">
+                <p className="mt-4 text-lg font-black leading-8">
                   {step}
                 </p>
               </div>
@@ -314,28 +236,28 @@ export default async function WholesalePage({
         </div>
       </section>
 
-      <section className="bg-[#12304A] py-16 md:py-20 text-white">
+      <section className="bg-[#12304A] py-24 text-white">
         <div className="mx-auto max-w-7xl px-6">
 
           <p className="text-sm font-black text-[#F28C28]">
             B2B
           </p>
 
-          <h2 className="mt-3 text-3xl font-black md:text-4xl">
+          <h2 className="mt-3 text-4xl font-black md:text-5xl">
             {t.servicesTitle}
           </h2>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {t.services.map((service) => (
               <div
                 key={service}
-                className="rounded-[24px] border border-white/10 bg-white/5 p-6"
+                className="rounded-[24px] border border-white/10 bg-white/5 p-7"
               >
                 <span className="text-[#F28C28]">
                   ✓
                 </span>
 
-                <p className="mt-3 text-base font-bold leading-7 md:text-lg">
+                <p className="mt-4 text-lg font-bold leading-8">
                   {service}
                 </p>
               </div>
@@ -345,24 +267,44 @@ export default async function WholesalePage({
         </div>
       </section>
 
-      <section className="bg-[#F28C28] py-16">
+      <section className="bg-[#F28C28] py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between">
 
-          <h2 className="max-w-3xl text-3xl font-black text-[#0E1B2A] md:text-4xl">
+          <h2
+            className="max-w-3xl text-4xl font-black text-[#0E1B2A] md:text-5xl"
+            style={{
+              color: "#0E1B2A",
+              WebkitTextFillColor:
+                "#0E1B2A",
+            }}
+          >
             {t.ctaTitle}
           </h2>
 
           <Link
             href={`/${currentLocale}/contact`}
             className="shrink-0 rounded-xl bg-[#0E1B2A] px-8 py-4 text-center font-black text-white"
+            style={{
+              color: "#FFFFFF",
+              WebkitTextFillColor:
+                "#FFFFFF",
+            }}
           >
-            {t.cta}
+            <span
+              style={{
+                color: "#FFFFFF",
+                WebkitTextFillColor:
+                  "#FFFFFF",
+              }}
+            >
+              {t.cta}
+            </span>
           </Link>
 
         </div>
       </section>
 
-      <Footer locale={currentLocale} />
+      <Footer />
     </main>
   );
 }

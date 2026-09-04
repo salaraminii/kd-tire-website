@@ -509,105 +509,96 @@ export default function ProductVariantSelector({
   return (
     <div>
 
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="rounded-[22px] border border-black/5 bg-white p-3.5 shadow-sm md:p-4">
 
-        <div className="max-w-3xl">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 
-          <p className="text-sm font-black text-[#14757A]">
-            KD TIRE
-          </p>
+          <div className="flex flex-wrap items-center gap-2">
 
-          <h2 className="mt-3 text-3xl font-black md:text-4xl">
-            {t.title}
-          </h2>
-
-          <p className="mt-4 leading-8 text-[#6F7782]">
-            {t.description}
-          </p>
-
-        </div>
-
-        <label className="w-full text-sm font-black lg:max-w-[300px]">
-
-          {t.sizeFilter}
-
-          <select
-            value={
-              sizeFilter
-            }
-            onChange={(
-              event
-            ) =>
-              changeSize(
-                event.target
-                  .value
-              )
-            }
-            dir="ltr"
-            className="mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3.5 font-bold outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10"
-          >
-
-            <option value="all">
-              {t.allSizes}
-            </option>
+            <span className="rounded-full bg-[#0E1B2A] px-3.5 py-2 text-[11px] font-black text-white">
+              {
+                visibleVariants.length
+              }{" "}
+              {t.available}
+            </span>
 
             {sizes.map(
               (size) => (
-                <option
+                <button
                   key={size}
-                  value={size}
+                  type="button"
+                  onClick={() =>
+                    changeSize(
+                      size
+                    )
+                  }
+                  dir="ltr"
+                  className={`rounded-full border px-3.5 py-2 text-[11px] font-black transition ${
+                    sizeFilter ===
+                    size
+                      ? "border-[#F28C28] bg-[#F28C28] text-[#0E1B2A]"
+                      : "border-[#0E1B2A]/10 bg-[#F7F4EE] hover:border-[#F28C28]"
+                  }`}
                 >
                   {size}
-                </option>
+                </button>
               )
             )}
 
-          </select>
+          </div>
 
-        </label>
+          <label className="w-full text-[11px] font-black lg:max-w-[260px]">
 
-      </div>
+            <span className="sr-only">
+              {t.sizeFilter}
+            </span>
 
-      <div className="mt-8 flex flex-wrap gap-2">
-
-        <span className="rounded-full bg-[#0E1B2A] px-4 py-2 text-xs font-black text-white">
-          {
-            visibleVariants.length
-          }{" "}
-          {t.available}
-        </span>
-
-        {sizes.map(
-          (size) => (
-            <button
-              key={size}
-              type="button"
-              onClick={() =>
+            <select
+              value={
+                sizeFilter
+              }
+              onChange={(
+                event
+              ) =>
                 changeSize(
-                  size
+                  event.target
+                    .value
                 )
               }
               dir="ltr"
-              className={`rounded-full border px-4 py-2 text-xs font-black transition ${
-                sizeFilter ===
-                size
-                  ? "border-[#F28C28] bg-[#F28C28] text-[#0E1B2A]"
-                  : "border-[#0E1B2A]/10 bg-white hover:border-[#F28C28]"
-              }`}
+              aria-label={t.sizeFilter}
+              className="w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-3.5 py-2.5 text-xs font-black text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10"
             >
-              {size}
-            </button>
-          )
-        )}
+
+              <option value="all">
+                {t.allSizes}
+              </option>
+
+              {sizes.map(
+                (size) => (
+                  <option
+                    key={size}
+                    value={size}
+                  >
+                    {size}
+                  </option>
+                )
+              )}
+
+            </select>
+
+          </label>
+
+        </div>
 
       </div>
 
       {/* DESKTOP */}
-      <div className="mt-10 hidden overflow-hidden rounded-[26px] border border-black/5 bg-white shadow-sm md:block">
+      <div className="mt-4 hidden overflow-hidden rounded-[22px] border border-black/5 bg-white shadow-sm md:block">
 
-        <div className="bg-[#0E1B2A] px-6 py-5 text-white">
+        <div className="bg-[#0E1B2A] px-5 py-4 text-white">
 
-          <h3 className="text-xl font-black">
+          <h3 className="text-lg font-black">
             {t.compare}
           </h3>
 

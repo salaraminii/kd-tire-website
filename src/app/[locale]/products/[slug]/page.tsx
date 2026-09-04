@@ -957,126 +957,22 @@ export default async function ProductPatternPage({
 
       </section>
 
-      {/* OVERVIEW */}
-      <section id="overview" className="scroll-mt-28 border-b border-[#0E1B2A]/5 bg-white py-9 md:py-11">
+      {/* VARIANTS — DIRECTLY UNDER HERO */}
+      <section
+        id="variants"
+        className="scroll-mt-28 bg-[#F7F4EE] py-5 md:py-7"
+      >
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_560px] lg:items-center">
-
-            <div className="max-w-2xl">
-
-              <p className="text-[11px] font-black tracking-[0.14em] text-[#14757A]">
-                KD TIRE
-              </p>
-
-              <h2 className="mt-1.5 text-2xl font-black md:text-3xl">
-                {t.overview}
-              </h2>
-
-              <p className="mt-3 text-sm leading-7 text-[#6F7782] md:text-[15px]">
-                {
-                  pattern
-                    .description[
-                    currentLocale
-                  ]
-                }
-              </p>
-
-            </div>
-
-            <div className="grid gap-2.5 sm:grid-cols-3">
-
-              <div className="rounded-[16px] border border-[#0E1B2A]/5 bg-[#F7F4EE] px-4 py-3">
-
-                <p className="text-[10px] font-bold text-[#6F7782]">
-                  {t.pattern}
-                </p>
-
-                <p className="mt-1 text-base font-black">
-                  {
-                    pattern.pattern
-                  }
-                </p>
-
-              </div>
-
-              <div className="rounded-[16px] border border-[#0E1B2A]/5 bg-[#F7F4EE] px-4 py-3">
-
-                <p className="text-[10px] font-bold text-[#6F7782]">
-                  {t.axle}
-                </p>
-
-                <p className="mt-1 text-sm font-black">
-                  {
-                    pattern.axle[
-                      currentLocale
-                    ]
-                  }
-                </p>
-
-              </div>
-
-              <div className="rounded-[16px] border border-[#0E1B2A]/5 bg-[#F7F4EE] px-4 py-3">
-
-                <p className="text-[10px] font-bold text-[#6F7782]">
-                  {t.application}
-                </p>
-
-                <p className="mt-1 text-sm font-black">
-                  {
-                    pattern
-                      .application[
-                      currentLocale
-                    ]
-                  }
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* VARIANTS */}
-      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-14 md:py-16">
-
-        <div className="mx-auto max-w-7xl px-6">
-
-          <div className="max-w-3xl">
-
-            <p className="text-xs font-black text-[#14757A]">
-              {t.catalogue}
-            </p>
-
-            <h2 className="mt-2 text-3xl font-black md:text-4xl">
-              {t.variantsTitle}
-            </h2>
-
-            <p className="mt-3 text-sm leading-7 text-[#6F7782] md:text-[15px]">
-              {
-                t.variantsText
-              }
-            </p>
-
-          </div>
-
-          <div className="mt-8">
-
-            <ProductVariantSelector
-              locale={
-                currentLocale
-              }
-              variants={
-                pattern.variants
-              }
-            />
-
-          </div>
+          <ProductVariantSelector
+            locale={
+              currentLocale
+            }
+            variants={
+              pattern.variants
+            }
+          />
 
         </div>
 
