@@ -171,76 +171,78 @@ export default async function Home({
       <Header />
 
       {/* HERO */}
-      <section className="relative min-h-[780px] overflow-hidden bg-[#0E1B2A] text-white">
+      <section className="relative overflow-hidden bg-[#071421] pt-[88px] text-white">
 
-        <Image
-          src="/images/hero/kd-tire-hero-bright.png"
-          alt="KD Tire wholesale truck tire supply"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[34%_center] md:object-left"
-        />
+        <div className="mx-auto grid min-h-[700px] max-w-[1800px] lg:grid-cols-2">
 
-        <div className="absolute inset-0 bg-[#0E1B2A]/10" />
+          {/* LEFT: TRUCK IMAGE */}
+          <div className="relative min-h-[390px] overflow-hidden bg-[#071421] sm:min-h-[480px] lg:min-h-[700px]">
 
-        <div className="absolute inset-0 bg-gradient-to-l from-[#0E1B2A]/92 via-[#0E1B2A]/52 to-transparent" />
+            <Image
+              src="/images/hero/kd-tire-hero-bright.png"
+              alt="KD Tire wholesale truck tire supply"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-[28%_center]"
+            />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E1B2A]/35 via-transparent to-[#0E1B2A]/5" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#071421]/12" />
 
-        <div className="relative z-10 mx-auto flex min-h-[780px] max-w-7xl items-center px-6 pb-16 pt-32">
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071421]/30 to-transparent lg:hidden" />
 
-          <div
-            className={`w-full max-w-2xl ${
-              currentLocale === "en"
-                ? "ml-auto text-left"
-                : "mr-0 text-right"
-            }`}
-          >
+          </div>
 
-            <p className="mb-5 text-sm font-bold tracking-[0.22em] text-[#F28C28]">
-              {t("heroEyebrow")}
-            </p>
-
-            <h1 className="text-5xl font-black leading-[1.15] md:text-7xl">
-              {t("heroTitle1")}
-
-              <br />
-
-              {t("heroTitle2")}
-            </h1>
-
-            <p
-              className={`mt-6 max-w-xl text-lg leading-8 text-white/80 ${
-                currentLocale === "en"
-                  ? "mr-auto"
-                  : "ml-auto"
-              }`}
-            >
-              {t("heroDescription")}
-            </p>
+          {/* RIGHT: HERO CONTENT */}
+          <div className="relative flex items-center bg-gradient-to-l from-[#071421] via-[#0A1C2E] to-[#0D2440]">
 
             <div
-              className={`mt-8 flex flex-wrap gap-4 ${
+              className={`w-full px-6 py-16 sm:px-10 lg:px-14 xl:px-20 ${
                 currentLocale === "en"
-                  ? "justify-start"
-                  : "justify-start"
+                  ? "text-left"
+                  : "text-right"
               }`}
             >
 
-              <Link
-                href={`/${currentLocale}/contact`}
-                className="rounded-xl bg-[#F28C28] px-7 py-4 font-bold text-[#0E1B2A] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
-              >
-                {t("quote")}
-              </Link>
+              <p className="text-sm font-black tracking-[0.08em] text-[#F28C28]">
+                {t("heroEyebrow")}
+              </p>
 
-              <Link
-                href={`/${currentLocale}/products`}
-                className="rounded-xl border border-white/30 bg-[#0E1B2A]/15 px-7 py-4 font-bold text-white backdrop-blur-sm transition hover:bg-white/10"
+              <h1 className="mt-5 max-w-[760px] text-4xl font-black leading-[1.15] text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+                {t("heroTitle1")}
+
+                <br />
+
+                {t("heroTitle2")}
+              </h1>
+
+              <p className="mt-6 max-w-[720px] text-base leading-8 text-white/80 sm:text-lg">
+                {t("heroDescription")}
+              </p>
+
+              <div
+                className={`mt-10 flex flex-wrap gap-4 ${
+                  currentLocale === "en"
+                    ? "justify-start"
+                    : "justify-start"
+                }`}
               >
-                {t("viewProducts")}
-              </Link>
+
+                <Link
+                  href={`/${currentLocale}/contact`}
+                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#F28C28] px-8 text-base font-black text-[#0E1B2A] shadow-[0_12px_30px_rgba(242,140,40,0.18)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                >
+                  {t("quote")}
+                </Link>
+
+                <Link
+                  href={`/${currentLocale}/products`}
+                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl border border-white/20 bg-white/[0.04] px-8 text-base font-black text-white backdrop-blur-sm transition hover:bg-white/10"
+                >
+                  {t("viewProducts")}
+                </Link>
+
+              </div>
 
             </div>
 
