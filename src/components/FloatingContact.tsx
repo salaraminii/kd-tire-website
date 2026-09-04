@@ -135,9 +135,9 @@ export default function FloatingContact({
       >
 
         {open && (
-          <div className="mb-3 w-[min(360px,calc(100vw-40px))] overflow-hidden rounded-[24px] border border-white/10 bg-[#0B1622] text-white shadow-[0_24px_80px_rgba(0,0,0,0.32)]">
+          <div className="mb-3 w-[min(340px,calc(100vw-32px))] overflow-hidden rounded-[22px] border border-white/10 bg-[#0B1622] text-white shadow-[0_24px_80px_rgba(0,0,0,0.32)]">
 
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5">
 
               <div>
 
@@ -145,7 +145,7 @@ export default function FloatingContact({
                   KD TIRE
                 </p>
 
-                <h3 className="mt-1 text-lg font-black">
+                <h3 className="mt-1 text-[17px] font-black">
                   {t.contactPeople}
                 </h3>
 
@@ -157,14 +157,14 @@ export default function FloatingContact({
                 onClick={() =>
                   setOpen(false)
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-xl text-white transition hover:bg-white/10"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-lg text-white transition hover:bg-white/10"
               >
                 ×
               </button>
 
             </div>
 
-            <div className="space-y-4 p-5">
+            <div className="space-y-3 p-4">
 
               <ContactPerson
                 name={t.saman}
@@ -220,7 +220,7 @@ export default function FloatingContact({
 
               <a
                 href={`mailto:${contacts.email}`}
-                className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 transition hover:border-[#F28C28]/50 hover:bg-white/[0.07]"
+                className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 transition hover:border-[#F28C28]/50 hover:bg-white/[0.07]"
               >
                 <div>
 
@@ -230,7 +230,7 @@ export default function FloatingContact({
 
                   <p
                     dir="ltr"
-                    className="mt-1 text-left text-sm font-black text-white"
+                    className="mt-1 text-left text-[13px] font-black text-white"
                   >
                     {
                       contacts.email
@@ -258,10 +258,10 @@ export default function FloatingContact({
                 !current
             )
           }
-          className="flex min-h-[52px] items-center gap-3 rounded-2xl border border-white/10 bg-[#0B1622] px-4 py-3 font-black text-white shadow-[0_16px_50px_rgba(0,0,0,0.28)] transition hover:-translate-y-0.5 hover:bg-[#132536]"
+          className="flex min-h-[48px] items-center gap-2.5 rounded-xl border border-white/10 bg-[#0B1622] px-3.5 py-2.5 font-black text-white shadow-[0_16px_50px_rgba(0,0,0,0.28)] transition hover:-translate-y-0.5 hover:bg-[#132536]"
         >
 
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F28C28] text-lg text-[#0E1B2A]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F28C28] text-base text-[#0E1B2A]">
             ☎
           </span>
 
@@ -308,17 +308,17 @@ function ContactPerson({
   whatsappHref: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
 
       <p className="font-black text-white">
         {name}
       </p>
 
-      <div className="mt-3 grid gap-2">
+      <div className="mt-2.5 grid gap-2">
 
         <a
           href={`tel:${phoneHref}`}
-          className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] px-3 py-2.5 transition hover:bg-white/[0.08]"
+          className="flex items-center justify-between gap-4 rounded-lg bg-white/[0.04] px-3 py-2 transition hover:bg-white/[0.08]"
         >
           <span className="text-xs text-white/45">
             {phoneLabel}
@@ -326,7 +326,7 @@ function ContactPerson({
 
           <span
             dir="ltr"
-            className="text-sm font-black text-white"
+            className="text-[13px] font-black text-white"
           >
             {phoneDisplay}
           </span>
@@ -336,7 +336,7 @@ function ContactPerson({
           href={`https://wa.me/${whatsappHref}`}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-between gap-4 rounded-xl bg-[#14757A]/20 px-3 py-2.5 transition hover:bg-[#14757A]/30"
+          className="flex items-center justify-between gap-4 rounded-lg bg-[#14757A]/20 px-3 py-2 transition hover:bg-[#14757A]/30"
         >
           <span className="text-xs text-[#7FD4CE]">
             {whatsappLabel}
@@ -344,7 +344,7 @@ function ContactPerson({
 
           <span
             dir="ltr"
-            className="text-sm font-black text-white"
+            className="text-[13px] font-black text-white"
           >
             {whatsappDisplay}
           </span>

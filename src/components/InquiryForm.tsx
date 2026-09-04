@@ -483,7 +483,7 @@ export default function InquiryForm({
     );
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3.5 text-[#0E1B2A] outline-none transition placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
+    "mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3 text-[#0E1B2A] outline-none transition placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>
@@ -592,37 +592,37 @@ export default function InquiryForm({
   return (
     <section
       id="contact"
-      className="scroll-mt-24 bg-[#F7F4EE] py-24"
+      className="scroll-mt-24 bg-[#F7F4EE] py-16 md:py-20"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
 
         <div>
           <p className="text-sm font-black text-[#14757A]">
             {t.eyebrow}
           </p>
 
-          <h2 className="mt-3 text-4xl font-black leading-tight md:text-5xl">
+          <h2 className="mt-3 text-3xl font-black leading-tight md:text-4xl">
             {t.title}
           </h2>
 
-          <p className="mt-6 text-lg leading-8 text-[#6F7782]">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[#52606D] md:text-lg md:leading-8">
             {t.description}
           </p>
 
           {hasProduct && (
-            <div className="mt-8 rounded-[24px] bg-[#0E1B2A] p-6 text-white">
+            <div className="mt-6 rounded-[24px] bg-[#0E1B2A] p-5 text-white md:p-6">
 
               <p className="text-xs font-black text-[#F28C28]">
                 {t.product}
               </p>
 
-              <p className="mt-3 text-2xl font-black">
+              <p className="mt-2.5 text-xl font-black md:text-2xl">
                 {[brand, model]
                   .filter(Boolean)
                   .join(" ")}
               </p>
 
-              <div className="mt-5 space-y-3 border-t border-white/10 pt-5 text-sm">
+              <div className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-sm">
 
                 {size && (
                   <ProductRow
@@ -699,13 +699,13 @@ export default function InquiryForm({
 
         </div>
 
-        <div className="rounded-[30px] border border-black/5 bg-white p-6 shadow-[0_24px_80px_rgba(14,27,42,0.09)] sm:p-8 lg:p-10">
+        <div className="rounded-[28px] border border-black/5 bg-white p-6 shadow-[0_20px_60px_rgba(14,27,42,0.08)] sm:p-7 lg:p-8">
 
           <form
             onSubmit={
               handleSubmit
             }
-            className="grid gap-6 md:grid-cols-2"
+            className="grid gap-5 md:grid-cols-2"
           >
 
             <label className="text-sm font-bold">
@@ -788,7 +788,7 @@ export default function InquiryForm({
 
               <textarea
                 name="message"
-                rows={6}
+                rows={5}
                 className={`${inputClass} resize-none`}
                 placeholder={
                   t.messagePlaceholder
@@ -804,7 +804,7 @@ export default function InquiryForm({
                   status ===
                   "sending"
                 }
-                className="w-full rounded-xl bg-[#F28C28] px-7 py-4 font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] disabled:opacity-60"
+                className="w-full rounded-xl bg-[#F28C28] px-6 py-3.5 font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] disabled:opacity-60"
               >
                 {status ===
                 "sending"

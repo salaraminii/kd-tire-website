@@ -188,14 +188,14 @@ export default function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0B1622]/95 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-md">
 
-        <div className="mx-auto flex h-[88px] max-w-7xl items-center justify-between px-5 sm:px-6">
+        <div className="mx-auto flex h-[80px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
 
           <Link
             href={`/${language}`}
             className="relative z-50"
           >
 
-            <div className="text-[24px] font-black tracking-tight text-white sm:text-[27px]">
+            <div className="text-[22px] font-black tracking-tight text-white sm:text-[25px]">
 
               <span
                 style={{
@@ -224,7 +224,7 @@ export default function Header() {
 
           </Link>
 
-          <nav className="hidden items-center gap-4 text-sm font-semibold xl:flex">
+          <nav className="hidden items-center gap-5 text-[14px] font-semibold xl:flex">
 
             {links.map(
               (link) => {
@@ -241,7 +241,7 @@ export default function Header() {
                     href={
                       link.href
                     }
-                    className={`transition ${
+                    className={`whitespace-nowrap transition ${
                       active
                         ? "text-[#F28C28]"
                         : "text-white/80 hover:text-[#F28C28]"
@@ -288,7 +288,7 @@ export default function Header() {
                       locale
                     )}
                     onClick={closeMenu}
-                    className={`rounded-full px-3 py-1.5 text-[11px] font-black transition ${
+                    className={`rounded-full px-3 py-1 text-[11px] font-black transition ${
                       language ===
                       locale
                         ? "bg-[#F28C28]"
@@ -348,7 +348,7 @@ export default function Header() {
                   !menuOpen
                 )
               }
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5"
             >
 
               <div className="flex w-5 flex-col gap-[5px]">
@@ -395,7 +395,7 @@ export default function Header() {
         }`}
       >
 
-        <div className="flex min-h-full flex-col px-6 pb-[calc(env(safe-area-inset-bottom)+28px)] pt-24">
+        <div className="flex min-h-full flex-col px-6 pb-[calc(env(safe-area-inset-bottom)+24px)] pt-20">
 
           <nav className="flex flex-col">
 
@@ -417,7 +417,7 @@ export default function Header() {
                     onClick={
                       closeMenu
                     }
-                    className={`border-b border-white/10 px-2 py-4 text-xl font-black transition sm:text-2xl ${
+                    className={`border-b border-white/10 px-2 py-3.5 text-lg font-black transition sm:text-xl ${
                       active
                         ? "bg-white/[0.03]"
                         : ""
@@ -488,7 +488,7 @@ export default function Header() {
                       locale
                     )}
                     onClick={closeMenu}
-                    className={`rounded-xl px-5 py-3 text-sm font-black ${
+                    className={`rounded-xl px-4 py-2.5 text-sm font-black ${
                       language ===
                       locale
                         ? "bg-[#F28C28]"

@@ -71,17 +71,13 @@ export async function generateMetadata({
   const currentLocale = getLocale(locale);
   const t = content[currentLocale];
 
-  const title =
-    currentLocale === "fa"
-      ? "برندهای لاستیک کامیون | KD Tire"
-      : currentLocale === "ar"
-        ? "علامات إطارات الشاحنات | KD Tire"
-        : "Truck Tire Brands | KD Tire";
-
   return {
-    title: {
-      absolute: title,
-    },
+    title:
+      currentLocale === "fa"
+        ? "برندهای لاستیک کامیون | KD Tire"
+        : currentLocale === "ar"
+          ? "علامات إطارات الشاحنات | KD Tire"
+          : "Truck Tire Brands | KD Tire",
 
     description: t.description,
 
@@ -96,41 +92,6 @@ export async function generateMetadata({
       },
     },
 
-
-    openGraph: {
-      type: "website",
-      siteName: "KD Tire",
-      title: title,
-      description: t.description,
-      url: `/${currentLocale}/brands`,
-      locale:
-        currentLocale === "fa"
-          ? "fa_IR"
-          : currentLocale === "ar"
-            ? "ar"
-            : "en_US",
-      alternateLocale:
-        currentLocale === "fa"
-          ? ["en_US", "ar"]
-          : currentLocale === "ar"
-            ? ["fa_IR", "en_US"]
-            : ["fa_IR", "ar"],
-      images: [
-        {
-          url: "/images/hero/kd-tire-hero-bright.png",
-          width: 1200,
-          height: 630,
-          alt: "KD Tire wholesale truck tire supply",
-        },
-      ],
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title: title,
-      description: t.description,
-      images: ["/images/hero/kd-tire-hero-bright.png"],
-    },
     robots: {
       index: true,
       follow: true,
@@ -210,7 +171,7 @@ export default async function BrandsPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-14 pt-32 text-white md:pb-16 md:pt-36">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-14 pt-28 text-white md:pb-16 md:pt-32">
 
         <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
 
@@ -225,21 +186,7 @@ export default async function BrandsPage({
             ← {t.back}
           </Link>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
-
-            <div>
-              <p className="text-sm font-black tracking-[0.15em] text-[#F28C28]">
-                {t.eyebrow}
-              </p>
-
-              <h1 className="mt-3 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
-                {t.title}
-              </h1>
-
-              <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
-                {t.description}
-              </p>
-            </div>
+          <div className="mt-6 grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-end">
 
             <div className="grid grid-cols-3 gap-3 lg:grid-cols-1">
               <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
@@ -270,13 +217,27 @@ export default async function BrandsPage({
               </div>
             </div>
 
+            <div>
+              <p className="text-sm font-black tracking-[0.15em] text-[#F28C28]">
+                {t.eyebrow}
+              </p>
+
+              <h1 className="mt-3 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+                {t.title}
+              </h1>
+
+              <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+                {t.description}
+              </p>
+            </div>
+
           </div>
 
         </div>
       </section>
 
       {/* BRANDS */}
-      <section className="py-14 md:py-16">
+      <section className="py-16 md:py-20">
 
         <div className="mx-auto max-w-7xl px-6">
 
@@ -308,7 +269,7 @@ export default async function BrandsPage({
 
                   </Link>
 
-                  <div className="p-8">
+                  <div className="p-7">
 
                     <p className="text-xs font-black tracking-[0.18em] text-[#14757A]">
                       TRUCK TIRE BRAND

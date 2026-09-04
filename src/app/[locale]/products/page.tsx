@@ -126,9 +126,7 @@ export async function generateMetadata({
         : "Wholesale Truck Tire Catalogue | KD Tire";
 
   return {
-    title: {
-      absolute: title,
-    },
+    title,
 
     description:
       t.description,
@@ -152,41 +150,6 @@ export async function generateMetadata({
       },
     },
 
-
-    openGraph: {
-      type: "website",
-      siteName: "KD Tire",
-      title: title,
-      description: t.description,
-      url: `/${currentLocale}/products`,
-      locale:
-        currentLocale === "fa"
-          ? "fa_IR"
-          : currentLocale === "ar"
-            ? "ar"
-            : "en_US",
-      alternateLocale:
-        currentLocale === "fa"
-          ? ["en_US", "ar"]
-          : currentLocale === "ar"
-            ? ["fa_IR", "en_US"]
-            : ["fa_IR", "ar"],
-      images: [
-        {
-          url: "/images/hero/kd-tire-hero-bright.png",
-          width: 1200,
-          height: 630,
-          alt: "KD Tire wholesale truck tire supply",
-        },
-      ],
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title: title,
-      description: t.description,
-      images: ["/images/hero/kd-tire-hero-bright.png"],
-    },
     robots: {
       index: true,
       follow: true,
@@ -312,83 +275,74 @@ export default async function ProductsPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-24 pt-40 text-white">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-14 pt-28 text-white md:pb-16 md:pt-32">
 
-        <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#14757A]/20 blur-[120px]" />
+        <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
 
-        <div className="absolute -bottom-52 left-16 h-[500px] w-[500px] rounded-full bg-[#F28C28]/10 blur-[120px]" />
+        <div className="absolute -bottom-56 left-0 h-[420px] w-[420px] rounded-full bg-[#F28C28]/10 blur-[120px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6">
 
           <Link
             href={`/${currentLocale}`}
-            className="inline-flex items-center gap-2 text-sm font-bold text-white/50 transition hover:text-[#F28C28]"
+            className="inline-flex items-center gap-2 text-sm font-bold text-white/65 transition hover:text-[#F28C28]"
           >
             ← {t.back}
           </Link>
 
-          <p className="mt-10 text-sm font-black tracking-[0.15em] text-[#F28C28]">
-            {t.eyebrow}
-          </p>
+          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
 
-          <h1 className="mt-4 max-w-5xl text-5xl font-black leading-tight md:text-7xl">
-            {t.title}
-          </h1>
-
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-white/65">
-            {t.description}
-          </p>
-
-          {/* CATALOG STATS */}
-          <div className="mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-
-              <p className="text-2xl font-black text-[#F28C28]">
-                {
-                  tirePatterns.length
-                }
+            <div>
+              <p className="text-sm font-black tracking-[0.15em] text-[#F28C28]">
+                {t.eyebrow}
               </p>
 
-              <p className="mt-1 text-xs font-bold text-white/50">
-                {t.patterns}
-              </p>
+              <h1 className="mt-3 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+                {t.title}
+              </h1>
 
+              <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+                {t.description}
+              </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+            <div className="grid grid-cols-2 gap-3">
 
-              <p className="text-2xl font-black text-[#F28C28]">
-                {totalVariants}
-              </p>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+                <p className="text-2xl font-black text-[#F28C28]">
+                  {tirePatterns.length}
+                </p>
+                <p className="mt-1 text-xs font-bold text-white/70">
+                  {t.patterns}
+                </p>
+              </div>
 
-              <p className="mt-1 text-xs font-bold text-white/50">
-                {t.variants}
-              </p>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+                <p className="text-2xl font-black text-[#F28C28]">
+                  {totalVariants}
+                </p>
+                <p className="mt-1 text-xs font-bold text-white/70">
+                  {t.variants}
+                </p>
+              </div>
 
-            </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+                <p className="text-2xl font-black text-[#F28C28]">
+                  {totalBrands}
+                </p>
+                <p className="mt-1 text-xs font-bold text-white/70">
+                  {t.brands}
+                </p>
+              </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-
-              <p className="text-2xl font-black text-[#F28C28]">
-                {totalBrands}
-              </p>
-
-              <p className="mt-1 text-xs font-bold text-white/50">
-                {t.brands}
-              </p>
-
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-
-              <p className="text-2xl font-black text-[#F28C28]">
-                {totalSizes}
-              </p>
-
-              <p className="mt-1 text-xs font-bold text-white/50">
-                {t.sizes}
-              </p>
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+                <p className="text-2xl font-black text-[#F28C28]">
+                  {totalSizes}
+                </p>
+                <p className="mt-1 text-xs font-bold text-white/70">
+                  {t.sizes}
+                </p>
+              </div>
 
             </div>
 
@@ -399,7 +353,7 @@ export default async function ProductsPage({
 
       <Suspense
         fallback={
-          <section className="bg-[#F7F4EE] py-24">
+          <section className="bg-[#F7F4EE] py-16 md:py-20">
 
             <div className="mx-auto max-w-7xl px-6">
 
