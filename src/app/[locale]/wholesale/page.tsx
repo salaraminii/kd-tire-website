@@ -152,12 +152,14 @@ export async function generateMetadata({
   const t = content[currentLocale];
 
   return {
-    title:
+    title: {
+      absolute:
       currentLocale === "fa"
         ? "فروش عمده لاستیک کامیون | KD Tire"
         : currentLocale === "ar"
           ? "بيع إطارات الشاحنات بالجملة | KD Tire"
-          : "Wholesale Truck Tire Supply | KD Tire",
+          : "Wholesale Truck Tire Supply | KD Tire"
+    },
 
     description: t.intro,
 
@@ -284,7 +286,7 @@ export default async function WholesalePage({
         </div>
       </section>
 
-      <Footer />
+      <Footer locale={currentLocale} />
     </main>
   );
 }

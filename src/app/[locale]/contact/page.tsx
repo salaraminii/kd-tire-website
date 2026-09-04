@@ -50,7 +50,9 @@ export async function generateMetadata({
   const seo = metadata[currentLocale];
 
   return {
-    title: seo.title,
+    title: {
+      absolute: seo.title,
+    },
 
     description: seo.description,
 

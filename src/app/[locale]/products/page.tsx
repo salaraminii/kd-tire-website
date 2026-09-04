@@ -126,7 +126,9 @@ export async function generateMetadata({
         : "Wholesale Truck Tire Catalogue | KD Tire";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
 
     description:
       t.description,

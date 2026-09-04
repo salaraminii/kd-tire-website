@@ -72,12 +72,14 @@ export async function generateMetadata({
   const t = content[currentLocale];
 
   return {
-    title:
+    title: {
+      absolute:
       currentLocale === "fa"
         ? "برندهای لاستیک کامیون | KD Tire"
         : currentLocale === "ar"
           ? "علامات إطارات الشاحنات | KD Tire"
-          : "Truck Tire Brands | KD Tire",
+          : "Truck Tire Brands | KD Tire"
+    },
 
     description: t.description,
 

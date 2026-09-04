@@ -1,3 +1,4 @@
+import type {Metadata} from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,6 +21,97 @@ const sizes = [
   "12R22.5",
   "13R22.5",
 ];
+
+
+type HomeProps = {
+  params: Promise<{
+    locale: string;
+  }>;
+};
+
+function getHomeLocale(locale: string): TireLocale {
+  return locale === "en" || locale === "ar"
+    ? locale
+    : "fa";
+}
+
+export async function generateMetadata({
+  params,
+}: HomeProps): Promise<Metadata> {
+  const {locale} = await params;
+  const currentLocale = getHomeLocale(locale);
+
+  const seo = {
+    fa: {
+      title: "KD Tire | فروش عمده لاستیک کامیون",
+      description:
+        "تأمین و فروش عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری با تمرکز بر تأمین مطمئن، قیمت رقابتی و سفارش‌های کانتینری.",
+    },
+    en: {
+      title: "KD Tire | Wholesale Truck Tire Supplier",
+      description:
+        "Wholesale truck tire supply for distributors, transport companies and commercial fleets, with reliable sourcing, competitive pricing and container-order support.",
+    },
+    ar: {
+      title: "KD Tire | توريد إطارات الشاحنات بالجملة",
+      description:
+        "توريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع التركيز على التوريد الموثوق والأسعار التنافسية وطلبات الحاويات.",
+    },
+  }[currentLocale];
+
+  return {
+    title: {
+      absolute: seo.title,
+    },
+    description: seo.description,
+    alternates: {
+      canonical: `/${currentLocale}`,
+      languages: {
+        fa: "/fa",
+        en: "/en",
+        ar: "/ar",
+        "x-default": "/en",
+      },
+    },
+    openGraph: {
+      type: "website",
+      siteName: "KD Tire",
+      title: seo.title,
+      description: seo.description,
+      url: `/${currentLocale}`,
+      locale:
+        currentLocale === "fa"
+          ? "fa_IR"
+          : currentLocale === "ar"
+            ? "ar"
+            : "en_US",
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
+      images: [
+        {
+          url: "/images/hero/kd-tire-hero-bright.png",
+          width: 1200,
+          height: 630,
+          alt: "KD Tire wholesale truck tire supply",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: ["/images/hero/kd-tire-hero-bright.png"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
 
 export default async function Home({
   params,
@@ -47,7 +139,7 @@ export default async function Home({
       accent: "01",
       filter: "STEER",
       image:
-        "/images/tires/copartner/cp963.jpg",
+        "/images/tires/copartner-dark/cp963.jpg",
       imageAlt:
         "COPARTNER CP963 truck tire",
     },
@@ -59,7 +151,7 @@ export default async function Home({
       accent: "02",
       filter: "DRIVE",
       image:
-        "/images/tires/copartner/cp157a.jpg",
+        "/images/tires/copartner-dark/cp157a.jpg",
       imageAlt:
         "COPARTNER CP157A drive axle truck tire",
     },
@@ -71,7 +163,7 @@ export default async function Home({
       accent: "03",
       filter: "TRAILER",
       image:
-        "/images/tires/copartner/cp586.jpg",
+        "/images/tires/copartner-dark/cp586.jpg",
       imageAlt:
         "COPARTNER CP586 trailer truck tire",
     },
@@ -83,7 +175,7 @@ export default async function Home({
       accent: "04",
       filter: "ON / OFF ROAD",
       image:
-        "/images/tires/copartner/cp776.jpg",
+        "/images/tires/copartner-dark/cp776.jpg",
       imageAlt:
         "COPARTNER CP776 on and off road truck tire",
     },

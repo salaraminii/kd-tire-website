@@ -11,7 +11,7 @@ function getSiteUrl() {
     process.env
       .NEXT_PUBLIC_SITE_URL ||
     "http://localhost:3000"
-  );
+  ).replace(/\/+$/, "");
 }
 
 export default function sitemap():
@@ -32,6 +32,7 @@ export default function sitemap():
     "/about",
     "/contact",
     "/wholesale",
+    "/container-calculator",
   ];
 
   const brands =
@@ -77,7 +78,9 @@ export default function sitemap():
                   "/brands"
                 ? 0.9
                 : page ===
-                    "/wholesale"
+                    "/wholesale" ||
+                  page ===
+                    "/container-calculator"
                   ? 0.9
                   : 0.8,
       });

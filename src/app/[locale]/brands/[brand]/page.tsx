@@ -132,8 +132,10 @@ export async function generateMetadata({
 
   if (!brandName) {
     return {
-      title:
-        "Brand Not Found | KD Tire",
+      title: {
+        absolute:
+          "Brand Not Found | KD Tire",
+      },
 
       robots: {
         index: false,
@@ -149,13 +151,17 @@ export async function generateMetadata({
         ? `استعرض موديلات ومقاسات ومواصفات إطارات الشاحنات ${brandName} لطلبات الجملة عبر KD Tire.`
         : `Explore ${brandName} truck tire patterns, sizes and technical variants available for wholesale supply through KD Tire.`;
 
+  const title =
+    currentLocale === "fa"
+      ? `لاستیک کامیون ${brandName} | KD Tire`
+      : currentLocale === "ar"
+        ? `إطارات الشاحنات ${brandName} | KD Tire`
+        : `${brandName} Truck Tires | KD Tire`;
+
   return {
-    title:
-      currentLocale === "fa"
-        ? `لاستیک کامیون ${brandName} | KD Tire`
-        : currentLocale === "ar"
-          ? `إطارات الشاحنات ${brandName} | KD Tire`
-          : `${brandName} Truck Tires | KD Tire`,
+    title: {
+      absolute: title,
+    },
 
     description,
 

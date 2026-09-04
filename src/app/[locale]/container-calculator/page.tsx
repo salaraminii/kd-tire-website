@@ -49,7 +49,9 @@ export async function generateMetadata({
         : "Calculate required truck tire containers using the required quantity and confirmed loading capacity.";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
 
     alternates: {
