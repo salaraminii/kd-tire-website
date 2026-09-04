@@ -1197,9 +1197,20 @@ export default function ProductCatalog({
                           <Link
                             href={`/${locale}/products/${pattern.slug}`}
                             aria-label={`${t.specifications}: ${pattern.brand} ${pattern.model}`}
-                            className="mt-3.5 flex min-h-[44px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-[13px] font-black text-white transition hover:bg-[#172B40]"
+                            className="mt-3.5 flex min-h-[44px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-[13px] font-black transition hover:bg-[#172B40]"
+                            style={{
+                              color: "#ffffff",
+                              WebkitTextFillColor: "#ffffff",
+                            }}
                           >
-                            {t.specifications}
+                            <span
+                              style={{
+                                color: "#ffffff",
+                                WebkitTextFillColor: "#ffffff",
+                              }}
+                            >
+                              {t.specifications}
+                            </span>
                           </Link>
 
                         </div>

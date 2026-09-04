@@ -380,9 +380,20 @@ export default async function BrandsPage({
 
                     <Link
                       href={`/${currentLocale}/brands/${brand.slug}`}
-                      className="mt-5 flex min-h-[48px] items-center justify-center rounded-xl bg-[#0E1B2A] px-5 text-center text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-[#172B40]"
+                      className="mt-5 flex min-h-[48px] items-center justify-center rounded-xl bg-[#0E1B2A] px-5 text-center text-sm font-black transition hover:-translate-y-0.5 hover:bg-[#172B40]"
+                      style={{
+                        color: "#ffffff",
+                        WebkitTextFillColor: "#ffffff",
+                      }}
                     >
-                      {t.viewBrand}
+                      <span
+                        style={{
+                          color: "#ffffff",
+                          WebkitTextFillColor: "#ffffff",
+                        }}
+                      >
+                        {t.viewBrand}
+                      </span>
                     </Link>
 
                   </div>
