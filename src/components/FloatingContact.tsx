@@ -49,29 +49,16 @@ const content = {
 
 const contacts = {
   saman: {
-    phoneDisplay:
-      "+98 939 562 7566",
-    phoneHref:
-      "+989395627566",
-    whatsappDisplay:
-      "+98 914 382 4092",
-    whatsappHref:
-      "989143824092",
+    phoneHref: "+989395627566",
+    whatsappHref: "989143824092",
   },
 
   salar: {
-    phoneDisplay:
-      "+98 914 824 0491",
-    phoneHref:
-      "+989148240491",
-    whatsappDisplay:
-      "+46 70 747 8562",
-    whatsappHref:
-      "46707478562",
+    phoneHref: "+989148240491",
+    whatsappHref: "46707478562",
   },
 
-  email:
-    "salaramini1993@gmail.com",
+  email: "salaramini1993@gmail.com",
 };
 
 export default function FloatingContact({
@@ -98,9 +85,7 @@ export default function FloatingContact({
     window.addEventListener(
       "scroll",
       handleScroll,
-      {
-        passive: true,
-      }
+      { passive: true }
     );
 
     return () =>
@@ -128,7 +113,7 @@ export default function FloatingContact({
         }
       >
         {open && (
-          <div className="w-[min(320px,calc(100vw-28px))] overflow-hidden rounded-[20px] border border-white/10 bg-[#0B1622] text-white shadow-[0_22px_70px_rgba(0,0,0,0.34)]">
+          <div className="w-[min(280px,calc(100vw-28px))] overflow-hidden rounded-[20px] border border-white/10 bg-[#0B1622] text-white shadow-[0_22px_70px_rgba(0,0,0,0.34)]">
 
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
 
@@ -161,17 +146,9 @@ export default function FloatingContact({
                 name={t.saman}
                 phoneLabel={t.phone}
                 whatsappLabel={t.whatsapp}
-                phoneDisplay={
-                  contacts.saman
-                    .phoneDisplay
-                }
                 phoneHref={
                   contacts.saman
                     .phoneHref
-                }
-                whatsappDisplay={
-                  contacts.saman
-                    .whatsappDisplay
                 }
                 whatsappHref={
                   contacts.saman
@@ -183,17 +160,9 @@ export default function FloatingContact({
                 name={t.salar}
                 phoneLabel={t.phone}
                 whatsappLabel={t.whatsapp}
-                phoneDisplay={
-                  contacts.salar
-                    .phoneDisplay
-                }
                 phoneHref={
                   contacts.salar
                     .phoneHref
-                }
-                whatsappDisplay={
-                  contacts.salar
-                    .whatsappDisplay
                 }
                 whatsappHref={
                   contacts.salar
@@ -201,22 +170,19 @@ export default function FloatingContact({
                 }
               />
 
-              <a
-                href={`mailto:${contacts.email}`}
-                aria-label={`${t.email}: ${contacts.email}`}
-                className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition hover:border-[#F28C28]/50 hover:bg-white/[0.07]"
-              >
-                <span
-                  dir="ltr"
-                  className="min-w-0 truncate text-left text-[12px] font-black text-white"
-                >
-                  {contacts.email}
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3">
+                <span className="text-sm font-black">
+                  {t.email}
                 </span>
 
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F28C28]/12 text-[#F28C28]">
+                <a
+                  href={`mailto:${contacts.email}`}
+                  aria-label={`${t.email}: ${contacts.email}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F28C28]/12 text-[#F28C28] transition hover:bg-[#F28C28] hover:text-[#0E1B2A]"
+                >
                   <MailIcon />
-                </span>
-              </a>
+                </a>
+              </div>
 
             </div>
 
@@ -265,62 +231,42 @@ function ContactPerson({
   name,
   phoneLabel,
   whatsappLabel,
-  phoneDisplay,
   phoneHref,
-  whatsappDisplay,
   whatsappHref,
 }: {
   name: string;
   phoneLabel: string;
   whatsappLabel: string;
-  phoneDisplay: string;
   phoneHref: string;
-  whatsappDisplay: string;
   whatsappHref: string;
 }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.035] p-3">
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-3">
 
       <p className="text-sm font-black text-white">
         {name}
       </p>
 
-      <div className="mt-2 grid gap-1.5">
+      <div className="flex items-center gap-2">
 
         <a
           href={`tel:${phoneHref}`}
-          aria-label={`${phoneLabel}: ${phoneDisplay}`}
-          className="flex min-h-[42px] items-center justify-between gap-3 rounded-lg bg-white/[0.045] px-3 py-2 transition hover:bg-white/[0.08]"
+          aria-label={phoneLabel}
+          title={phoneLabel}
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] text-white transition hover:bg-white/[0.12]"
         >
-          <span
-            dir="ltr"
-            className="text-[12px] font-black text-white"
-          >
-            {phoneDisplay}
-          </span>
-
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-white/85">
-            <PhoneIcon />
-          </span>
+          <PhoneIcon />
         </a>
 
         <a
           href={`https://wa.me/${whatsappHref}`}
           target="_blank"
           rel="noreferrer"
-          aria-label={`${whatsappLabel}: ${whatsappDisplay}`}
-          className="flex min-h-[42px] items-center justify-between gap-3 rounded-lg bg-[#25D366]/10 px-3 py-2 transition hover:bg-[#25D366]/16"
+          aria-label={whatsappLabel}
+          title={whatsappLabel}
+          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-[0_6px_18px_rgba(37,211,102,0.22)] transition hover:scale-[1.03]"
         >
-          <span
-            dir="ltr"
-            className="text-[12px] font-black text-white"
-          >
-            {whatsappDisplay}
-          </span>
-
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white shadow-[0_6px_18px_rgba(37,211,102,0.2)]">
-            <WhatsAppIcon />
-          </span>
+          <WhatsAppIcon />
         </a>
 
       </div>

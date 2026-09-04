@@ -175,6 +175,9 @@ const content = {
 
     closeFilters:
       "بستن فیلترها",
+
+    filterResults:
+      "نتایج فیلتر",
   },
 
   en: {
@@ -285,6 +288,9 @@ const content = {
 
     closeFilters:
       "Close Filters",
+
+    filterResults:
+      "Filtered Results",
   },
 
   ar: {
@@ -395,6 +401,9 @@ const content = {
 
     closeFilters:
       "إغلاق الفلاتر",
+
+    filterResults:
+      "نتائج التصفية",
   },
 };
 
@@ -418,6 +427,9 @@ export default function ProductCatalog({
 }: Props) {
   const t =
     content[locale];
+
+  const isRtl =
+    locale !== "en";
 
   const router =
     useRouter();
@@ -978,7 +990,7 @@ export default function ProductCatalog({
   ]);
 
   const selectClass =
-    "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-3 py-2.5 text-sm font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
+    "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-3 py-2 text-sm font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   return (
     <section className="bg-[#F7F4EE] py-6 md:py-8">
@@ -1010,70 +1022,22 @@ export default function ProductCatalog({
 
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[280px_minmax(0,1fr)] xl:items-start">
-
-          {/* DESKTOP LEFT FILTER SIDEBAR */}
-          <aside className="hidden xl:block">
-
-            <div className="sticky top-[96px] rounded-[24px] border border-black/5 bg-white p-4 shadow-[0_16px_50px_rgba(14,27,42,0.07)]">
-
-              <FilterPanel
-                t={t}
-                brand={brand}
-                size={size}
-                axle={axle}
-                application={application}
-                pr={pr}
-                load={load}
-                speed={speed}
-                patternFilter={patternFilter}
-                brands={brands}
-                sizes={sizes}
-                axles={axles}
-                applications={applications}
-                prs={prs}
-                loadIndexes={loadIndexes}
-                speedRatings={speedRatings}
-                modelOptions={modelOptions}
-                selectClass={selectClass}
-                filtersActive={filtersActive}
-                activeFilterItems={activeFilterItems}
-                updateFilter={updateFilter}
-                removeFilter={removeFilter}
-                resetFilters={resetFilters}
-                resultCount={filteredPatterns.length}
-              />
-
-            </div>
-
-          </aside>
+        <div
+          className={`grid gap-5 xl:items-start ${
+            isRtl
+              ? "xl:grid-cols-[minmax(0,1fr)_270px]"
+              : "xl:grid-cols-[270px_minmax(0,1fr)]"
+          }`}
+        >
 
           {/* PRODUCT RESULTS */}
-          <div className="min-w-0">
-
-            <div className="mb-4 hidden items-center justify-between gap-4 xl:flex">
-
-              <div>
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-[#14757A]">
-                  KD TIRE
-                </p>
-
-                <h2 className="mt-1 text-xl font-black">
-                  {t.filters}
-                </h2>
-              </div>
-
-              <div className="rounded-xl bg-white px-4 py-2.5 shadow-sm">
-                <span className="text-lg font-black text-[#0E1B2A]">
-                  {filteredPatterns.length}
-                </span>{" "}
-                <span className="text-xs font-bold text-[#52606D]">
-                  {t.results}
-                </span>
-              </div>
-
-            </div>
-
+          <div
+            className={`min-w-0 ${
+              isRtl
+                ? "xl:order-1"
+                : "xl:order-2"
+            }`}
+          >
             {filteredPatterns.length > 0 ? (
               <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
 
@@ -1103,7 +1067,7 @@ export default function ProductCatalog({
 
                           <Link
                             href={`/${locale}/products/${pattern.slug}`}
-                            className="relative block h-[285px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
+                            className="relative block h-[280px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
                           >
 
                             <Image
@@ -1251,6 +1215,48 @@ export default function ProductCatalog({
             )}
 
           </div>
+
+          {/* DESKTOP LEFT FILTER SIDEBAR */}
+          <aside
+            className={`hidden xl:block ${
+              isRtl
+                ? "xl:order-2"
+                : "xl:order-1"
+            }`}
+          >
+
+            <div className="sticky top-[96px] rounded-[24px] border border-black/5 bg-white p-4 shadow-[0_16px_50px_rgba(14,27,42,0.07)]">
+
+              <FilterPanel
+                t={t}
+                brand={brand}
+                size={size}
+                axle={axle}
+                application={application}
+                pr={pr}
+                load={load}
+                speed={speed}
+                patternFilter={patternFilter}
+                brands={brands}
+                sizes={sizes}
+                axles={axles}
+                applications={applications}
+                prs={prs}
+                loadIndexes={loadIndexes}
+                speedRatings={speedRatings}
+                modelOptions={modelOptions}
+                selectClass={selectClass}
+                filtersActive={filtersActive}
+                activeFilterItems={activeFilterItems}
+                updateFilter={updateFilter}
+                removeFilter={removeFilter}
+                resetFilters={resetFilters}
+                resultCount={filteredPatterns.length}
+              />
+
+            </div>
+
+          </aside>
 
         </div>
 
@@ -1520,23 +1526,23 @@ function FilterPanel({
   return (
     <>
       {!hideTitle && (
-        <div className="mb-4 flex items-start justify-between gap-3">
+        <div className="mb-4 flex items-center justify-between gap-3">
 
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#14757A]">
               KD TIRE
             </p>
 
-            <h3 className="mt-1 text-lg font-black">
+            <h3 className="mt-1 text-base font-black leading-tight">
               {t.filters}
             </h3>
           </div>
 
-          <div className="rounded-lg bg-[#F7F4EE] px-2.5 py-1.5 text-center">
+          <div className="rounded-xl bg-[#F7F4EE] px-3 py-2 text-center">
             <p className="text-lg font-black leading-none">
               {resultCount}
             </p>
-            <p className="mt-1 text-[10px] font-bold text-[#52606D]">
+            <p className="mt-1 text-[10px] font-bold leading-tight text-[#52606D]">
               {t.results}
             </p>
           </div>
@@ -1544,7 +1550,7 @@ function FilterPanel({
         </div>
       )}
 
-      <div className="grid gap-3">
+      <div className="grid gap-2.5">
 
         <FilterSelect
           label={t.brand}
@@ -1667,7 +1673,7 @@ function FilterPanel({
           ))}
         </FilterSelect>
 
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2">
           <FilterSelect
             label={t.pr}
             value={pr}
@@ -1751,7 +1757,7 @@ function FilterPanel({
       </div>
 
       {filtersActive && (
-        <div className="mt-4 border-t border-black/5 pt-4">
+        <div className="mt-3 border-t border-black/5 pt-3">
 
           <p className="mb-2 text-[11px] font-black text-[#52606D]">
             {t.activeFilters}
@@ -1782,7 +1788,7 @@ function FilterPanel({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-3 w-full rounded-xl border border-[#F28C28]/30 bg-[#FFF7EC] px-4 py-2.5 text-xs font-black"
+            className="mt-3 w-full rounded-xl border border-[#F28C28]/30 bg-[#FFF7EC] px-4 py-2.5 text-xs font-black text-[#0E1B2A]"
           >
             {t.reset}
           </button>
