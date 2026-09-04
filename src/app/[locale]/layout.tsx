@@ -3,6 +3,8 @@ import {NextIntlClientProvider} from "next-intl";
 import {getMessages} from "next-intl/server";
 import {notFound} from "next/navigation";
 
+import FloatingContact from "@/components/FloatingContact";
+
 const locales = ["fa", "en", "ar"] as const;
 
 type Locale = (typeof locales)[number];
@@ -146,18 +148,31 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  const currentLocale =
+    locale as Locale;
 
-  const direction = locale === "en" ? "ltr" : "rtl";
+  const messages =
+    await getMessages();
+
+  const direction =
+    currentLocale === "en"
+      ? "ltr"
+      : "rtl";
 
   return (
     <NextIntlClientProvider messages={messages}>
       <div
         dir={direction}
-        lang={locale}
+        lang={currentLocale}
         className="locale-root min-h-screen"
       >
         {children}
+
+        <FloatingContact
+          locale={
+            currentLocale
+          }
+        />
       </div>
     </NextIntlClientProvider>
   );
