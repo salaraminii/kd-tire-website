@@ -126,7 +126,9 @@ export async function generateMetadata({
         : "Wholesale Truck Tire Catalogue | KD Tire";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
 
     description:
       t.description,
@@ -150,6 +152,41 @@ export async function generateMetadata({
       },
     },
 
+
+    openGraph: {
+      type: "website",
+      siteName: "KD Tire",
+      title: title,
+      description: t.description,
+      url: `/${currentLocale}/products`,
+      locale:
+        currentLocale === "fa"
+          ? "fa_IR"
+          : currentLocale === "ar"
+            ? "ar"
+            : "en_US",
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
+      images: [
+        {
+          url: "/images/hero/kd-tire-hero-bright.png",
+          width: 1200,
+          height: 630,
+          alt: "KD Tire wholesale truck tire supply",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: title,
+      description: t.description,
+      images: ["/images/hero/kd-tire-hero-bright.png"],
+    },
     robots: {
       index: true,
       follow: true,

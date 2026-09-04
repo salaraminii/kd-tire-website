@@ -224,7 +224,7 @@ export default function FloatingContact({
               >
                 <div>
 
-                  <p className="text-xs text-white/45">
+                  <p className="text-xs text-white/60">
                     {t.email}
                   </p>
 
@@ -320,7 +320,7 @@ function ContactPerson({
           href={`tel:${phoneHref}`}
           className="flex items-center justify-between gap-4 rounded-lg bg-white/[0.04] px-3 py-2 transition hover:bg-white/[0.08]"
         >
-          <span className="text-xs text-white/45">
+          <span className="text-xs text-white/60">
             {phoneLabel}
           </span>
 

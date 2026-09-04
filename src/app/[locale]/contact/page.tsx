@@ -50,7 +50,9 @@ export async function generateMetadata({
   const seo = metadata[currentLocale];
 
   return {
-    title: seo.title,
+    title: {
+      absolute: seo.title,
+    },
 
     description: seo.description,
 
@@ -63,6 +65,41 @@ export async function generateMetadata({
         ar: "/ar/contact",
         "x-default": "/en/contact",
       },
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: "KD Tire",
+      title: seo.title,
+      description: seo.description,
+      url: `/${currentLocale}/contact`,
+      locale:
+        currentLocale === "fa"
+          ? "fa_IR"
+          : currentLocale === "ar"
+            ? "ar"
+            : "en_US",
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
+      images: [
+        {
+          url: "/images/hero/kd-tire-hero-bright.png",
+          width: 1200,
+          height: 630,
+          alt: "KD Tire wholesale truck tire supply",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: ["/images/hero/kd-tire-hero-bright.png"],
     },
   };
 }

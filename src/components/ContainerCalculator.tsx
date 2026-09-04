@@ -645,7 +645,7 @@ export default function ContainerCalculator({
                 placeholder="e.g. supplier confirmed quantity"
               />
 
-              <span className="mt-2 block text-xs leading-6 text-[#6F7782]">
+              <span className="mt-2 block text-xs leading-6 text-[#52606D]">
                 {t.capacityHelp}
               </span>
 
@@ -657,7 +657,7 @@ export default function ContainerCalculator({
                 {t.warningTitle}
               </p>
 
-              <p className="mt-2 text-sm leading-7 text-[#6F7782]">
+              <p className="mt-2 text-sm leading-7 text-[#52606D]">
                 {t.warning}
               </p>
 
@@ -681,7 +681,7 @@ export default function ContainerCalculator({
 
                 <p
                   dir="ltr"
-                  className="mt-2 text-left text-white/45"
+                  className="mt-2 text-left text-white/60"
                 >
                   {containerType}
                 </p>
@@ -709,7 +709,7 @@ export default function ContainerCalculator({
             {!calculation ? (
               <div className="mt-8 flex min-h-[260px] items-center justify-center rounded-[24px] border border-dashed border-white/15 bg-white/[0.03] p-8 text-center">
 
-                <p className="max-w-md leading-8 text-white/45">
+                <p className="max-w-md leading-8 text-white/60">
                   {t.invalid}
                 </p>
 
@@ -769,7 +769,7 @@ export default function ContainerCalculator({
 
                   <div className="flex items-center justify-between">
 
-                    <span className="text-sm text-white/45">
+                    <span className="text-sm text-white/60">
                       {t.utilization}
                     </span>
 
@@ -868,7 +868,7 @@ function ResultCard({
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
 
-      <p className="text-[11px] leading-5 text-white/45">
+      <p className="text-[11px] leading-5 text-white/60">
         {label}
       </p>
 

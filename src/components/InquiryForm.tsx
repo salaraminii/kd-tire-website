@@ -851,7 +851,7 @@ function ProductRow({
   return (
     <div className="flex items-center justify-between gap-5">
 
-      <span className="text-white/45">
+      <span className="text-white/60">
         {label}
       </span>
 
