@@ -178,6 +178,12 @@ const content = {
 
     filterResults:
       "نتایج فیلتر",
+
+    advancedFilters:
+      "فیلترهای فنی",
+
+    coreFilters:
+      "فیلترهای اصلی",
   },
 
   en: {
@@ -291,6 +297,12 @@ const content = {
 
     filterResults:
       "Filtered Results",
+
+    advancedFilters:
+      "Technical Filters",
+
+    coreFilters:
+      "Core Filters",
   },
 
   ar: {
@@ -404,6 +416,12 @@ const content = {
 
     filterResults:
       "نتائج التصفية",
+
+    advancedFilters:
+      "الفلاتر الفنية",
+
+    coreFilters:
+      "الفلاتر الأساسية",
   },
 };
 
@@ -993,7 +1011,7 @@ export default function ProductCatalog({
     "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-3 py-2 text-sm font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   return (
-    <section className="bg-[#F7F4EE] py-6 md:py-8">
+    <section className="bg-[#F7F4EE] py-5 md:py-6">
 
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
@@ -1023,10 +1041,10 @@ export default function ProductCatalog({
         </div>
 
         <div
-          className={`grid gap-5 xl:items-start ${
+          className={`grid gap-4 xl:items-start ${
             isRtl
-              ? "xl:grid-cols-[minmax(0,1fr)_270px]"
-              : "xl:grid-cols-[270px_minmax(0,1fr)]"
+              ? "xl:grid-cols-[minmax(0,1fr)_260px]"
+              : "xl:grid-cols-[260px_minmax(0,1fr)]"
           }`}
         >
 
@@ -1039,7 +1057,7 @@ export default function ProductCatalog({
             }`}
           >
             {filteredPatterns.length > 0 ? (
-              <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
 
                 {filteredPatterns.map(
                   (pattern) => {
@@ -1056,7 +1074,7 @@ export default function ProductCatalog({
                     return (
                       <article
                         key={pattern.slug}
-                        className={`group overflow-hidden rounded-[26px] border bg-white shadow-[0_16px_50px_rgba(14,27,42,0.08)] transition duration-300 hover:-translate-y-1.5 ${
+                        className={`group overflow-hidden rounded-[24px] border bg-white shadow-[0_14px_42px_rgba(14,27,42,0.07)] transition duration-300 hover:-translate-y-1.5 ${
                           selected
                             ? "border-[#F28C28]"
                             : "border-black/5"
@@ -1067,7 +1085,7 @@ export default function ProductCatalog({
 
                           <Link
                             href={`/${locale}/products/${pattern.slug}`}
-                            className="relative block h-[280px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
+                            className="relative block h-[250px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
                           >
 
                             <Image
@@ -1075,10 +1093,10 @@ export default function ProductCatalog({
                               alt={pattern.alt}
                               fill
                               sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1536px) 45vw, 28vw"
-                              className="object-contain p-7 transition duration-500 group-hover:scale-105"
+                              className="object-contain p-6 transition duration-500 group-hover:scale-[1.04]"
                             />
 
-                            <span className="absolute right-4 top-4 rounded-full bg-[#F28C28] px-3 py-1.5 text-[11px] font-black text-[#0E1B2A]">
+                            <span className="absolute right-3.5 top-3.5 rounded-full bg-[#F28C28] px-3 py-1.5 text-[10px] font-black text-[#0E1B2A]">
                               {pattern.axle}
                             </span>
 
@@ -1092,7 +1110,7 @@ export default function ProductCatalog({
                                 pattern.slug
                               )
                             }
-                            className={`absolute bottom-4 left-4 z-20 rounded-xl px-3 py-2.5 text-[11px] font-black shadow-lg transition ${
+                            className={`absolute bottom-3.5 left-3.5 z-20 rounded-xl px-3 py-2 text-[10px] font-black shadow-lg transition ${
                               selected
                                 ? "bg-[#F28C28] text-[#0E1B2A]"
                                 : compareDisabled
@@ -1107,7 +1125,7 @@ export default function ProductCatalog({
 
                         </div>
 
-                        <div className="p-5">
+                        <div className="p-[18px]">
 
                           <p className="text-xs font-black tracking-[0.08em] text-[#14757A]">
                             {pattern.brand}
@@ -1116,24 +1134,24 @@ export default function ProductCatalog({
                           <Link
                             href={`/${locale}/products/${pattern.slug}`}
                           >
-                            <h2 className="mt-1 text-[26px] font-black leading-tight">
+                            <h2 className="mt-1 text-[24px] font-black leading-tight">
                               {pattern.model}
                             </h2>
                           </Link>
 
-                          <div className="mt-3 rounded-xl bg-[#F7F4EE] p-3.5">
+                          <div className="mt-3 rounded-xl bg-[#F7F4EE] px-3 py-2.5">
 
                             <p className="text-[11px] font-bold text-[#52606D]">
                               {t.applicationLabel}
                             </p>
 
-                            <p className="mt-1.5 text-sm font-black">
+                            <p className="mt-1 text-[13px] font-black">
                               {pattern.application}
                             </p>
 
                           </div>
 
-                          <div className="mt-4">
+                          <div className="mt-3.5">
 
                             <p className="text-[11px] font-bold text-[#52606D]">
                               {t.sizes}
@@ -1159,7 +1177,7 @@ export default function ProductCatalog({
 
                           </div>
 
-                          <div className="mt-4 flex items-center justify-between border-t border-black/5 pt-3 text-xs text-[#52606D]">
+                          <div className="mt-3.5 flex items-center justify-between border-t border-black/5 pt-3 text-[11px] text-[#52606D]">
 
                             <span>
                               <strong className="text-[#0E1B2A]">
@@ -1179,7 +1197,7 @@ export default function ProductCatalog({
                           <Link
                             href={`/${locale}/products/${pattern.slug}`}
                             aria-label={`${t.specifications}: ${pattern.brand} ${pattern.model}`}
-                            className="mt-4 flex min-h-[46px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-sm font-black text-white transition hover:bg-[#172B40]"
+                            className="mt-3.5 flex min-h-[44px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-[13px] font-black text-white transition hover:bg-[#172B40]"
                           >
                             {t.specifications}
                           </Link>
@@ -1225,7 +1243,7 @@ export default function ProductCatalog({
             }`}
           >
 
-            <div className="sticky top-[96px] rounded-[24px] border border-black/5 bg-white p-4 shadow-[0_16px_50px_rgba(14,27,42,0.07)]">
+            <div className="sticky top-[92px] rounded-[22px] border border-black/5 bg-white p-3.5 shadow-[0_14px_42px_rgba(14,27,42,0.06)]">
 
               <FilterPanel
                 t={t}
@@ -1526,7 +1544,7 @@ function FilterPanel({
   return (
     <>
       {!hideTitle && (
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-3.5 flex items-center justify-between gap-3">
 
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#14757A]">
@@ -1538,7 +1556,7 @@ function FilterPanel({
             </h3>
           </div>
 
-          <div className="rounded-xl bg-[#F7F4EE] px-3 py-2 text-center">
+          <div className="rounded-xl bg-[#F7F4EE] px-2.5 py-2 text-center">
             <p className="text-lg font-black leading-none">
               {resultCount}
             </p>
@@ -1550,146 +1568,27 @@ function FilterPanel({
         </div>
       )}
 
-      <div className="grid gap-2.5">
+      <div>
+        <p className="mb-2 text-[10px] font-black uppercase tracking-[0.12em] text-[#52606D]">
+          {t.coreFilters}
+        </p>
 
-        <FilterSelect
-          label={t.brand}
-          value={brand}
-          onChange={(value) =>
-            updateFilter(
-              "brand",
-              value
-            )
-          }
-          className={selectClass}
-        >
-          <option value="all">
-            {t.allBrands}
-          </option>
-          {brands.map((item) => (
-            <option
-              key={item}
-              value={item}
-            >
-              {item}
-            </option>
-          ))}
-        </FilterSelect>
-
-        <FilterSelect
-          label={t.size}
-          value={size}
-          onChange={(value) =>
-            updateFilter(
-              "size",
-              value
-            )
-          }
-          className={selectClass}
-          dir="ltr"
-        >
-          <option value="all">
-            {t.allSizes}
-          </option>
-          {sizes.map((item) => (
-            <option
-              key={item}
-              value={item}
-            >
-              {item}
-            </option>
-          ))}
-        </FilterSelect>
-
-        <FilterSelect
-          label={t.axle}
-          value={axle}
-          onChange={(value) =>
-            updateFilter(
-              "axle",
-              value
-            )
-          }
-          className={selectClass}
-        >
-          <option value="all">
-            {t.allAxles}
-          </option>
-          {axles.map((item) => (
-            <option
-              key={item.code}
-              value={item.code}
-            >
-              {item.label}
-            </option>
-          ))}
-        </FilterSelect>
-
-        <FilterSelect
-          label={t.application}
-          value={application}
-          onChange={(value) =>
-            updateFilter(
-              "application",
-              value
-            )
-          }
-          className={selectClass}
-        >
-          <option value="all">
-            {t.allApplications}
-          </option>
-          {applications.map((item) => (
-            <option
-              key={item.code}
-              value={item.code}
-            >
-              {item.label}
-            </option>
-          ))}
-        </FilterSelect>
-
-        <FilterSelect
-          label={t.pattern}
-          value={patternFilter}
-          onChange={(value) =>
-            updateFilter(
-              "pattern",
-              value
-            )
-          }
-          className={selectClass}
-        >
-          <option value="all">
-            {t.allPatterns}
-          </option>
-          {modelOptions.map((item) => (
-            <option
-              key={item.slug}
-              value={item.slug}
-            >
-              {item.label}
-            </option>
-          ))}
-        </FilterSelect>
-
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid gap-2.5">
           <FilterSelect
-            label={t.pr}
-            value={pr}
+            label={t.brand}
+            value={brand}
             onChange={(value) =>
               updateFilter(
-                "pr",
+                "brand",
                 value
               )
             }
             className={selectClass}
-            dir="ltr"
           >
             <option value="all">
-              {t.allPr}
+              {t.allBrands}
             </option>
-            {prs.map((item) => (
+            {brands.map((item) => (
               <option
                 key={item}
                 value={item}
@@ -1700,11 +1599,11 @@ function FilterPanel({
           </FilterSelect>
 
           <FilterSelect
-            label={t.loadIndex}
-            value={load}
+            label={t.size}
+            value={size}
             onChange={(value) =>
               updateFilter(
-                "load",
+                "size",
                 value
               )
             }
@@ -1712,47 +1611,193 @@ function FilterPanel({
             dir="ltr"
           >
             <option value="all">
-              {t.allLoads}
+              {t.allSizes}
             </option>
-            {loadIndexes.map(
-              (item) => (
-                <option
-                  key={item}
-                  value={item}
-                >
-                  {item}
-                </option>
-              )
-            )}
-          </FilterSelect>
-        </div>
-
-        <FilterSelect
-          label={t.speedRating}
-          value={speed}
-          onChange={(value) =>
-            updateFilter(
-              "speed",
-              value
-            )
-          }
-          className={selectClass}
-          dir="ltr"
-        >
-          <option value="all">
-            {t.allSpeeds}
-          </option>
-          {speedRatings.map(
-            (item) => (
+            {sizes.map((item) => (
               <option
                 key={item}
                 value={item}
               >
                 {item}
               </option>
-            )
-          )}
-        </FilterSelect>
+            ))}
+          </FilterSelect>
+
+          <FilterSelect
+            label={t.axle}
+            value={axle}
+            onChange={(value) =>
+              updateFilter(
+                "axle",
+                value
+              )
+            }
+            className={selectClass}
+          >
+            <option value="all">
+              {t.allAxles}
+            </option>
+            {axles.map((item) => (
+              <option
+                key={item.code}
+                value={item.code}
+              >
+                {item.label}
+              </option>
+            ))}
+          </FilterSelect>
+
+          <FilterSelect
+            label={t.application}
+            value={application}
+            onChange={(value) =>
+              updateFilter(
+                "application",
+                value
+              )
+            }
+            className={selectClass}
+          >
+            <option value="all">
+              {t.allApplications}
+            </option>
+            {applications.map((item) => (
+              <option
+                key={item.code}
+                value={item.code}
+              >
+                {item.label}
+              </option>
+            ))}
+          </FilterSelect>
+        </div>
+
+        <details
+          className="group mt-3 rounded-xl border border-[#0E1B2A]/8 bg-[#F7F4EE]"
+          open={
+            patternFilter !== "all" ||
+            pr !== "all" ||
+            load !== "all" ||
+            speed !== "all"
+          }
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5 text-xs font-black text-[#0E1B2A]">
+            <span>
+              {t.advancedFilters}
+            </span>
+
+            <span className="text-base text-[#14757A] transition group-open:rotate-45">
+              +
+            </span>
+          </summary>
+
+          <div className="grid gap-2.5 border-t border-[#0E1B2A]/8 px-3 pb-3 pt-2.5">
+            <FilterSelect
+              label={t.pattern}
+              value={patternFilter}
+              onChange={(value) =>
+                updateFilter(
+                  "pattern",
+                  value
+                )
+              }
+              className={selectClass}
+            >
+              <option value="all">
+                {t.allPatterns}
+              </option>
+              {modelOptions.map((item) => (
+                <option
+                  key={item.slug}
+                  value={item.slug}
+                >
+                  {item.label}
+                </option>
+              ))}
+            </FilterSelect>
+
+            <div className="grid grid-cols-2 gap-2">
+              <FilterSelect
+                label={t.pr}
+                value={pr}
+                onChange={(value) =>
+                  updateFilter(
+                    "pr",
+                    value
+                  )
+                }
+                className={selectClass}
+                dir="ltr"
+              >
+                <option value="all">
+                  {t.allPr}
+                </option>
+                {prs.map((item) => (
+                  <option
+                    key={item}
+                    value={item}
+                  >
+                    {item}
+                  </option>
+                ))}
+              </FilterSelect>
+
+              <FilterSelect
+                label={t.loadIndex}
+                value={load}
+                onChange={(value) =>
+                  updateFilter(
+                    "load",
+                    value
+                  )
+                }
+                className={selectClass}
+                dir="ltr"
+              >
+                <option value="all">
+                  {t.allLoads}
+                </option>
+                {loadIndexes.map(
+                  (item) => (
+                    <option
+                      key={item}
+                      value={item}
+                    >
+                      {item}
+                    </option>
+                  )
+                )}
+              </FilterSelect>
+            </div>
+
+            <FilterSelect
+              label={t.speedRating}
+              value={speed}
+              onChange={(value) =>
+                updateFilter(
+                  "speed",
+                  value
+                )
+              }
+              className={selectClass}
+              dir="ltr"
+            >
+              <option value="all">
+                {t.allSpeeds}
+              </option>
+              {speedRatings.map(
+                (item) => (
+                  <option
+                    key={item}
+                    value={item}
+                  >
+                    {item}
+                  </option>
+                )
+              )}
+            </FilterSelect>
+          </div>
+        </details>
 
       </div>
 
@@ -1818,7 +1863,7 @@ function FilterSelect({
   dir?: "ltr" | "rtl";
 }) {
   return (
-    <label className="text-xs font-black text-[#0E1B2A]">
+    <label className="text-[11px] font-black text-[#0E1B2A]">
       {label}
 
       <select
