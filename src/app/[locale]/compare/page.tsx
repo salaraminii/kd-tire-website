@@ -218,13 +218,17 @@ export default async function ComparePage({
 
       <Header />
 
-      <section className="bg-[#0E1B2A] pb-14 pt-36 text-white">
+      <section className="border-b border-white/10 bg-[#0E1B2A] pb-5 pt-[100px] text-white">
 
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
           <Link
             href={`/${currentLocale}/products`}
-            className="text-sm font-black text-white/50 transition hover:text-[#F28C28]"
+            className="inline-flex items-center gap-2 text-sm font-black transition hover:text-[#F28C28]"
+            style={{
+              color: "rgba(255,255,255,0.78)",
+              WebkitTextFillColor: "rgba(255,255,255,0.78)",
+            }}
           >
             ← {t.back}
           </Link>
@@ -244,7 +248,7 @@ export default async function ComparePage({
           }
         />
       ) : (
-        <section className="py-28">
+        <section className="py-16 md:py-20">
 
           <div className="mx-auto max-w-3xl px-6 text-center">
 
@@ -252,13 +256,13 @@ export default async function ComparePage({
               ⇄
             </div>
 
-            <h1 className="mt-7 text-4xl font-black">
+            <h1 className="mt-5 text-3xl font-black md:text-4xl">
               {
                 t.emptyTitle
               }
             </h1>
 
-            <p className="mt-5 text-lg leading-8 text-[#6F7782]">
+            <p className="mt-4 text-base leading-7 text-[#52606D] md:text-lg">
               {
                 t.emptyText
               }

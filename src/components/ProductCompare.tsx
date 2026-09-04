@@ -290,344 +290,330 @@ export default function ProductCompare({
   }
 
   return (
-    <section className="bg-[#F7F4EE] py-20">
+    <section className="bg-[#F7F4EE] py-8 md:py-10">
 
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        {/* COMPACT PAGE INTRO */}
+        <div className="grid gap-5 rounded-[24px] border border-black/5 bg-white p-5 shadow-[0_12px_40px_rgba(14,27,42,0.05)] md:p-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
 
           <div className="max-w-3xl">
 
-            <p className="text-sm font-black text-[#14757A]">
+            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#14757A]">
               KD TIRE
             </p>
 
-            <h1 className="mt-3 text-4xl font-black md:text-6xl">
+            <h1 className="mt-2 text-3xl font-black leading-tight md:text-4xl">
               {t.title}
             </h1>
 
-            <p className="mt-5 text-lg leading-8 text-[#6F7782]">
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#52606D] md:text-base">
               {t.description}
             </p>
 
           </div>
 
-          <div className="w-full lg:max-w-[320px]">
+          <label className="text-xs font-black">
+            {t.selectSize}
 
-            <label className="text-sm font-black">
-              {t.selectSize}
+            <select
+              value={selectedSize}
+              onChange={(event) =>
+                setSelectedSize(
+                  event.target.value
+                )
+              }
+              dir="ltr"
+              className="mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-4 py-3 text-sm font-black text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10"
+            >
+              <option value="all">
+                {t.allSizes}
+              </option>
 
-              <select
-                value={
-                  selectedSize
-                }
-                onChange={(
-                  event
-                ) =>
-                  setSelectedSize(
-                    event.target.value
-                  )
-                }
-                dir="ltr"
-                className="mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3.5 font-black outline-none focus:border-[#F28C28]"
-              >
-                <option value="all">
-                  {t.allSizes}
+              {sizes.map((size) => (
+                <option
+                  key={size}
+                  value={size}
+                >
+                  {size}
                 </option>
-
-                {sizes.map(
-                  (size) => (
-                    <option
-                      key={size}
-                      value={size}
-                    >
-                      {size}
-                    </option>
-                  )
-                )}
-              </select>
-
-            </label>
-
-          </div>
+              ))}
+            </select>
+          </label>
 
         </div>
 
-        <div className="mt-10 flex items-center justify-between gap-5 rounded-2xl bg-white p-5">
+        {/* SELECTED COUNT / ACTION */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-black/5 bg-white px-4 py-3 shadow-sm">
 
-          <p className="font-black">
-            {patterns.length}{" "}
+          <p className="text-sm font-black">
+            <span className="text-[#F28C28]">
+              {patterns.length}
+            </span>{" "}
             {t.selectedProducts}
           </p>
 
           <Link
             href={`/${locale}/products`}
-            className="rounded-xl bg-[#0E1B2A] px-5 py-3 text-sm font-black text-white"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-xs font-black transition hover:bg-[#172B40]"
+            style={{
+              color: "#ffffff",
+              WebkitTextFillColor: "#ffffff",
+            }}
           >
-            {t.addProducts}
+            <span
+              style={{
+                color: "#ffffff",
+                WebkitTextFillColor: "#ffffff",
+              }}
+            >
+              {t.addProducts}
+            </span>
           </Link>
 
         </div>
 
+        {/* COMPACT PRODUCT SUMMARY CARDS */}
         <div
-          className={`mt-8 grid gap-6 ${
+          className={`mt-4 grid gap-4 ${
             patterns.length === 2
               ? "lg:grid-cols-2"
               : "lg:grid-cols-3"
           }`}
         >
 
-          {patterns.map(
-            (pattern) => (
-              <article
-                key={
-                  pattern.slug
-                }
-                className="overflow-hidden rounded-[28px] border border-black/5 bg-white shadow-[0_18px_60px_rgba(14,27,42,0.08)]"
-              >
+          {patterns.map((pattern) => (
+            <article
+              key={pattern.slug}
+              className="overflow-hidden rounded-[22px] border border-black/5 bg-white shadow-[0_14px_44px_rgba(14,27,42,0.07)]"
+            >
 
-                <div className="relative h-[320px] bg-gradient-to-b from-[#1A2A38] to-[#0D161E]">
+              <div className="grid sm:grid-cols-[190px_minmax(0,1fr)] lg:grid-cols-1">
+
+                <div className="relative h-[190px] bg-gradient-to-b from-[#1A2A38] to-[#0D161E] lg:h-[205px]">
 
                   <Image
-                    src={
-                      pattern.image
-                    }
-                    alt={
-                      pattern.alt
-                    }
+                    src={pattern.image}
+                    alt={pattern.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-contain p-8"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 35vw, 30vw"
+                    className="object-contain p-5"
                   />
 
                 </div>
 
-                <div className="p-7">
+                <div className="p-4">
 
-                  <p className="text-sm font-black text-[#14757A]">
-                    {pattern.brand}
-                  </p>
+                  <div className="flex items-start justify-between gap-3">
 
-                  <h2 className="mt-1 text-3xl font-black">
-                    {pattern.model}
-                  </h2>
+                    <div>
+                      <p className="text-[11px] font-black tracking-[0.12em] text-[#14757A]">
+                        {pattern.brand}
+                      </p>
 
-                  <div className="mt-6 space-y-3">
+                      <h2 className="mt-1 text-2xl font-black leading-tight">
+                        {pattern.model}
+                      </h2>
+                    </div>
+
+                    <span className="rounded-lg bg-[#FFF3E4] px-2.5 py-1.5 text-[10px] font-black text-[#B85C00]">
+                      {pattern.axle}
+                    </span>
+
+                  </div>
+
+                  <div className="mt-3 grid gap-2">
 
                     <InfoRow
-                      label={t.axle}
-                      value={
-                        pattern.axle
-                      }
-                    />
-
-                    <InfoRow
-                      label={
-                        t.application
-                      }
-                      value={
-                        pattern.application
-                      }
+                      label={t.application}
+                      value={pattern.application}
                     />
 
                   </div>
 
-                  <div className="mt-6">
+                  <div className="mt-3">
 
-                    <p className="text-xs font-bold text-[#6F7782]">
+                    <p className="text-[10px] font-bold text-[#52606D]">
                       {t.sizes}
                     </p>
 
                     <div
                       dir="ltr"
-                      className="mt-3 flex flex-wrap gap-2"
+                      className="mt-1.5 flex flex-wrap gap-1.5"
                     >
-
-                      {pattern.sizes.map(
-                        (size) => (
-                          <span
-                            key={size}
-                            className={`rounded-lg px-3 py-2 text-xs font-black ${
-                              selectedSize ===
-                              size
-                                ? "bg-[#F28C28]"
-                                : "bg-[#F7F4EE]"
-                            }`}
-                          >
-                            {size}
-                          </span>
-                        )
-                      )}
-
+                      {pattern.sizes.map((size) => (
+                        <span
+                          key={size}
+                          className={`rounded-lg border px-2.5 py-1.5 text-[10px] font-black ${
+                            selectedSize === size
+                              ? "border-[#F28C28] bg-[#FFF3E4] text-[#0E1B2A]"
+                              : "border-[#0E1B2A]/10 bg-[#F7F4EE]"
+                          }`}
+                        >
+                          {size}
+                        </span>
+                      ))}
                     </div>
 
                   </div>
 
                   <Link
                     href={`/${locale}/products/${pattern.slug}`}
-                    className="mt-7 flex min-h-[54px] items-center justify-center rounded-xl bg-[#0E1B2A] px-5 font-black text-white"
+                    className="mt-3 flex min-h-[42px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-xs font-black transition hover:bg-[#172B40]"
+                    style={{
+                      color: "#ffffff",
+                      WebkitTextFillColor: "#ffffff",
+                    }}
                   >
-                    {t.view}
+                    <span
+                      style={{
+                        color: "#ffffff",
+                        WebkitTextFillColor: "#ffffff",
+                      }}
+                    >
+                      {t.view}
+                    </span>
                   </Link>
 
                 </div>
 
-              </article>
-            )
-          )}
+              </div>
+
+            </article>
+          ))}
 
         </div>
 
-        <div className="mt-12">
+        {/* TECHNICAL COMPARISON */}
+        <div className="mt-5">
 
           <div
-            className={`grid gap-6 ${
+            className={`grid gap-4 ${
               patterns.length === 2
                 ? "lg:grid-cols-2"
                 : "lg:grid-cols-3"
             }`}
           >
 
-            {patterns.map(
-              (pattern) => {
-                const variants =
-                  matchingVariants(
-                    pattern
-                  );
+            {patterns.map((pattern) => {
+              const variants =
+                matchingVariants(
+                  pattern
+                );
 
-                return (
-                  <section
-                    key={
-                      pattern.slug
-                    }
-                    className="rounded-[28px] border border-black/5 bg-white p-6"
-                  >
+              return (
+                <section
+                  key={pattern.slug}
+                  className="rounded-[22px] border border-black/5 bg-white p-4 shadow-sm"
+                >
 
-                    <div className="flex items-center justify-between gap-4 border-b border-black/5 pb-5">
+                  <div className="flex items-center justify-between gap-3 border-b border-black/5 pb-3">
 
-                      <div>
+                    <div>
 
-                        <p className="text-xs font-black text-[#14757A]">
-                          {pattern.brand}
-                        </p>
+                      <p className="text-[10px] font-black tracking-[0.1em] text-[#14757A]">
+                        {pattern.brand}
+                      </p>
 
-                        <h3 className="mt-1 text-2xl font-black">
-                          {pattern.model}
-                        </h3>
-
-                      </div>
-
-                      <span className="rounded-full bg-[#F7F4EE] px-3 py-2 text-xs font-black">
-                        {variants.length}{" "}
-                        {t.variants}
-                      </span>
+                      <h3 className="mt-0.5 text-lg font-black">
+                        {pattern.model}
+                      </h3>
 
                     </div>
 
-                    {variants.length ===
-                    0 ? (
-                      <div className="py-16 text-center text-[#6F7782]">
-                        {t.noVariant}
-                      </div>
-                    ) : (
-                      <div className="mt-5 space-y-5">
+                    <span className="rounded-full bg-[#F7F4EE] px-2.5 py-1.5 text-[10px] font-black">
+                      {variants.length}{" "}
+                      {t.variants}
+                    </span>
 
-                        {variants.map(
-                          (
-                            variant
-                          ) => (
-                            <div
-                              key={
-                                variant.slug
-                              }
-                              className="rounded-[20px] border border-[#0E1B2A]/10 bg-[#F7F4EE] p-5"
+                  </div>
+
+                  {variants.length === 0 ? (
+                    <div className="py-8 text-center text-sm text-[#52606D]">
+                      {t.noVariant}
+                    </div>
+                  ) : (
+                    <div className="mt-3 space-y-3">
+
+                      {variants.map((variant) => (
+                        <div
+                          key={variant.slug}
+                          className="rounded-[16px] border border-[#0E1B2A]/8 bg-[#F7F4EE] p-3.5"
+                        >
+
+                          <div className="flex items-start justify-between gap-3">
+
+                            <p
+                              dir="ltr"
+                              className="text-left text-base font-black"
                             >
+                              {variant.size}
+                            </p>
 
-                              <div>
+                            <span className="rounded-lg bg-white px-2 py-1 text-[10px] font-black text-[#14757A]">
+                              {variant.pr}
+                            </span>
 
-                                <p
-                                  dir="ltr"
-                                  className="text-left text-lg font-black"
-                                >
-                                  {
-                                    variant.size
-                                  }
-                                </p>
+                          </div>
 
-                                <p className="mt-1 text-sm font-black text-[#14757A]">
-                                  {
-                                    variant.pr
-                                  }
-                                </p>
+                          <div className="mt-3 grid gap-2 border-t border-black/5 pt-3">
 
-                              </div>
+                            <TechnicalRow
+                              label={t.load}
+                              value={variant.loadIndex}
+                            />
 
-                              <div className="mt-5 space-y-3 border-t border-black/5 pt-5">
+                            <TechnicalRow
+                              label={t.speed}
+                              value={variant.speedRating}
+                            />
 
-                                <TechnicalRow
-                                  label={t.load}
-                                  value={
-                                    variant.loadIndex
-                                  }
-                                />
+                            <TechnicalRow
+                              label={t.rim}
+                              value={variant.rim}
+                            />
 
-                                <TechnicalRow
-                                  label={t.speed}
-                                  value={
-                                    variant.speedRating
-                                  }
-                                />
+                            <TechnicalRow
+                              label={t.tread}
+                              value={
+                                variant.treadDepthMm !==
+                                null
+                                  ? `${variant.treadDepthMm} mm`
+                                  : null
+                              }
+                            />
 
-                                <TechnicalRow
-                                  label={t.rim}
-                                  value={
-                                    variant.rim
-                                  }
-                                />
+                            <TechnicalRow
+                              label={t.width}
+                              value={
+                                variant.sectionWidthMm !==
+                                null
+                                  ? `${variant.sectionWidthMm} mm`
+                                  : null
+                              }
+                            />
 
-                                <TechnicalRow
-                                  label={t.tread}
-                                  value={
-                                    variant.treadDepthMm !==
-                                    null
-                                      ? `${variant.treadDepthMm} mm`
-                                      : null
-                                  }
-                                />
+                            <TechnicalRow
+                              label={t.diameter}
+                              value={
+                                variant.overallDiameterMm !==
+                                null
+                                  ? `${variant.overallDiameterMm} mm`
+                                  : null
+                              }
+                            />
 
-                                <TechnicalRow
-                                  label={t.width}
-                                  value={
-                                    variant.sectionWidthMm !==
-                                    null
-                                      ? `${variant.sectionWidthMm} mm`
-                                      : null
-                                  }
-                                />
+                          </div>
 
-                                <TechnicalRow
-                                  label={t.diameter}
-                                  value={
-                                    variant.overallDiameterMm !==
-                                    null
-                                      ? `${variant.overallDiameterMm} mm`
-                                      : null
-                                  }
-                                />
+                        </div>
+                      ))}
 
-                              </div>
+                    </div>
+                  )}
 
-                            </div>
-                          )
-                        )}
-
-                      </div>
-                    )}
-
-                  </section>
-                );
-              }
-            )}
+                </section>
+              );
+            })}
 
           </div>
 
@@ -637,6 +623,7 @@ export default function ProductCompare({
 
     </section>
   );
+
 }
 
 function InfoRow({
@@ -647,13 +634,13 @@ function InfoRow({
   value: string;
 }) {
   return (
-    <div className="flex justify-between gap-5 rounded-xl bg-[#F7F4EE] px-4 py-3">
+    <div className="flex items-start justify-between gap-4 rounded-xl bg-[#F7F4EE] px-3 py-2.5">
 
-      <span className="text-sm text-[#6F7782]">
+      <span className="text-[10px] font-bold text-[#52606D]">
         {label}
       </span>
 
-      <strong className="text-end text-sm">
+      <strong className="max-w-[70%] text-end text-[12px] leading-5">
         {value}
       </strong>
 
@@ -669,15 +656,15 @@ function TechnicalRow({
   value: string | null;
 }) {
   return (
-    <div className="flex items-center justify-between gap-5">
+    <div className="flex items-center justify-between gap-4">
 
-      <span className="text-xs text-[#6F7782]">
+      <span className="text-[10px] font-bold text-[#52606D]">
         {label}
       </span>
 
       <strong
         dir="ltr"
-        className="text-right text-sm"
+        className="text-right text-[12px]"
       >
         {value || "—"}
       </strong>
