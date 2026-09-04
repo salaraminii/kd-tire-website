@@ -171,44 +171,40 @@ export default async function Home({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#071421] pt-[88px] text-white">
+      <section className="bg-[#071421] pt-[88px] text-white">
 
-        <div className="mx-auto grid min-h-[700px] max-w-[1800px] lg:grid-cols-2">
+        <div className="relative min-h-[660px] overflow-hidden">
 
-          {/* LEFT: TRUCK IMAGE */}
-          <div className="relative min-h-[390px] overflow-hidden bg-[#071421] sm:min-h-[480px] lg:min-h-[700px]">
+          <Image
+            src="/images/hero/kd-tire-hero-bright.png"
+            alt="KD Tire wholesale truck tire supply"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[left_center]"
+          />
 
-            <Image
-              src="/images/hero/kd-tire-hero-bright.png"
-              alt="KD Tire wholesale truck tire supply"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[28%_center]"
-            />
+          {/* Darken only the text side, keep the truck bright and visible */}
+          <div className="absolute inset-0 bg-gradient-to-l from-[#071421]/98 via-[#071421]/78 to-transparent" />
 
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#071421]/12" />
+          {/* Very light bottom fade for a clean transition into the trust bar */}
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071421]/35 to-transparent" />
 
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071421]/30 to-transparent lg:hidden" />
-
-          </div>
-
-          {/* RIGHT: HERO CONTENT */}
-          <div className="relative flex items-center bg-gradient-to-l from-[#071421] via-[#0A1C2E] to-[#0D2440]">
+          <div className="relative z-10 mx-auto flex min-h-[660px] max-w-7xl items-center px-6 py-14">
 
             <div
-              className={`w-full px-6 py-16 sm:px-10 lg:px-14 xl:px-20 ${
+              className={`w-full max-w-[700px] ${
                 currentLocale === "en"
-                  ? "text-left"
-                  : "text-right"
+                  ? "ml-auto text-left"
+                  : "ml-auto text-right"
               }`}
             >
 
-              <p className="text-sm font-black tracking-[0.08em] text-[#F28C28]">
+              <p className="mb-5 text-sm font-black tracking-[0.08em] text-[#F28C28]">
                 {t("heroEyebrow")}
               </p>
 
-              <h1 className="mt-5 max-w-[760px] text-4xl font-black leading-[1.15] text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+              <h1 className="text-5xl font-black leading-[1.12] text-white md:text-6xl xl:text-7xl">
                 {t("heroTitle1")}
 
                 <br />
@@ -216,12 +212,12 @@ export default async function Home({
                 {t("heroTitle2")}
               </h1>
 
-              <p className="mt-6 max-w-[720px] text-base leading-8 text-white/80 sm:text-lg">
+              <p className="mt-6 max-w-[680px] text-lg leading-8 text-white/82">
                 {t("heroDescription")}
               </p>
 
               <div
-                className={`mt-10 flex flex-wrap gap-4 ${
+                className={`mt-9 flex flex-wrap gap-4 ${
                   currentLocale === "en"
                     ? "justify-start"
                     : "justify-start"
@@ -230,14 +226,14 @@ export default async function Home({
 
                 <Link
                   href={`/${currentLocale}/contact`}
-                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#F28C28] px-8 text-base font-black text-[#0E1B2A] shadow-[0_12px_30px_rgba(242,140,40,0.18)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#F28C28] px-8 text-base font-black text-[#0E1B2A] shadow-[0_14px_34px_rgba(242,140,40,0.20)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
                 >
                   {t("quote")}
                 </Link>
 
                 <Link
                   href={`/${currentLocale}/products`}
-                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl border border-white/20 bg-white/[0.04] px-8 text-base font-black text-white backdrop-blur-sm transition hover:bg-white/10"
+                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl border border-white/25 bg-[#071421]/20 px-8 text-base font-black text-white backdrop-blur-sm transition hover:bg-white/10"
                 >
                   {t("viewProducts")}
                 </Link>
