@@ -33,16 +33,12 @@ export default async function Footer({
     fa: {
       catalogue:
         "کاتالوگ محصولات",
-
       brands:
         "برندها",
-
       calculator:
         "محاسبه کانتینر",
-
       quote:
         "درخواست قیمت",
-
       rights:
         "تمامی حقوق محفوظ است.",
     },
@@ -50,16 +46,12 @@ export default async function Footer({
     en: {
       catalogue:
         "Product Catalogue",
-
       brands:
         "Brands",
-
       calculator:
         "Container Calculator",
-
       quote:
         "Quote Request",
-
       rights:
         "All rights reserved.",
     },
@@ -67,16 +59,12 @@ export default async function Footer({
     ar: {
       catalogue:
         "كتالوج المنتجات",
-
       brands:
         "العلامات التجارية",
-
       calculator:
         "حاسبة الحاويات",
-
       quote:
         "طلب السعر",
-
       rights:
         "جميع الحقوق محفوظة.",
     },

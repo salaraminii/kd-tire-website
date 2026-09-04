@@ -98,7 +98,7 @@ export default async function ContactPage({
 
       <InquiryForm locale={currentLocale} />
 
-      <Footer />
+      <Footer locale={currentLocale} />
     </main>
   );
 }

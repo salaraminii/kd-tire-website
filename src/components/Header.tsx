@@ -7,7 +7,6 @@ import {
 
 import {
   usePathname,
-  useRouter,
 } from "next/navigation";
 
 import RfqHeaderButton from "@/components/RfqHeaderButton";
@@ -57,9 +56,6 @@ export default function Header() {
   const pathname =
     usePathname();
 
-  const router =
-    useRouter();
-
   const [
     menuOpen,
     setMenuOpen,
@@ -70,7 +66,7 @@ export default function Header() {
     pathname.split("/")[1] ||
     "fa";
 
-  function changeLanguage(
+  function getLocaleHref(
     locale: string
   ) {
     const parts =
@@ -90,14 +86,9 @@ export default function Header() {
       );
     }
 
-    const newPath =
+    return (
       parts.join("/") ||
-      `/${locale}`;
-
-    setMenuOpen(false);
-
-    router.push(
-      newPath
+      `/${locale}`
     );
   }
 
@@ -291,14 +282,12 @@ export default function Header() {
 
               {locales.map(
                 (locale) => (
-                  <button
+                  <Link
                     key={locale}
-                    type="button"
-                    onClick={() =>
-                      changeLanguage(
-                        locale
-                      )
-                    }
+                    href={getLocaleHref(
+                      locale
+                    )}
+                    onClick={closeMenu}
                     className={`rounded-full px-3 py-1.5 text-[11px] font-black transition ${
                       language ===
                       locale
@@ -318,9 +307,14 @@ export default function Header() {
                           ? "#0E1B2A"
                           : "#ffffff",
                     }}
+                    aria-current={
+                      language === locale
+                        ? "page"
+                        : undefined
+                    }
                   >
                     {locale.toUpperCase()}
-                  </button>
+                  </Link>
                 )
               )}
 
@@ -394,14 +388,14 @@ export default function Header() {
       </header>
 
       <div
-        className={`fixed inset-0 z-40 bg-[#0B1622] transition duration-300 xl:hidden ${
+        className={`fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-[#0B1622] transition duration-300 xl:hidden ${
           menuOpen
             ? "visible opacity-100"
             : "invisible opacity-0"
         }`}
       >
 
-        <div className="flex min-h-screen flex-col overflow-y-auto px-6 pb-10 pt-32">
+        <div className="flex min-h-full flex-col px-6 pb-[calc(env(safe-area-inset-bottom)+28px)] pt-24">
 
           <nav className="flex flex-col">
 
@@ -423,7 +417,7 @@ export default function Header() {
                     onClick={
                       closeMenu
                     }
-                    className={`border-b border-white/10 py-5 text-2xl font-black transition ${
+                    className={`border-b border-white/10 px-2 py-4 text-xl font-black transition sm:text-2xl ${
                       active
                         ? "bg-white/[0.03]"
                         : ""
@@ -455,7 +449,7 @@ export default function Header() {
 
           </nav>
 
-          <div className="mt-8">
+          <div className="mt-6">
 
             <div className="[&_a]:!text-white [&_button]:!text-white [&_span]:!text-white">
               <RfqHeaderButton
@@ -470,7 +464,7 @@ export default function Header() {
 
           </div>
 
-          <div className="mt-10">
+          <div className="mt-7">
 
             <p
               className="mb-4 text-xs font-black uppercase tracking-[0.2em]"
@@ -484,18 +478,16 @@ export default function Header() {
               {n.language}
             </p>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
 
               {locales.map(
                 (locale) => (
-                  <button
+                  <Link
                     key={locale}
-                    type="button"
-                    onClick={() =>
-                      changeLanguage(
-                        locale
-                      )
-                    }
+                    href={getLocaleHref(
+                      locale
+                    )}
+                    onClick={closeMenu}
                     className={`rounded-xl px-5 py-3 text-sm font-black ${
                       language ===
                       locale
@@ -515,9 +507,14 @@ export default function Header() {
                           ? "#0E1B2A"
                           : "#ffffff",
                     }}
+                    aria-current={
+                      language === locale
+                        ? "page"
+                        : undefined
+                    }
                   >
                     {locale.toUpperCase()}
-                  </button>
+                  </Link>
                 )
               )}
 
