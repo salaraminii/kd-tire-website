@@ -68,31 +68,7 @@ type FilterKey =
 const content = {
   fa: {
     filters:
-      "جستجو و فیلتر محصولات",
-
-    search:
-      "جستجوی سریع",
-
-    searchPlaceholder:
-      "برند، مدل، Pattern یا سایز را جستجو کنید...",
-
-    searchHint:
-      "مثلاً CP963، COPARTNER یا 315/80R22.5",
-
-    quickSizes:
-      "سایزهای پرکاربرد",
-
-    moreFilters:
-      "فیلترهای بیشتر",
-
-    hideFilters:
-      "بستن فیلترها",
-
-    clearSearch:
-      "پاک کردن جستجو",
-
-    liveSearch:
-      "جستجوی زنده",
+      "فیلتر حرفه‌ای محصولات",
 
     brand:
       "برند",
@@ -160,18 +136,6 @@ const content = {
     specifications:
       "مشاهده مدل",
 
-    chooseVariant:
-      "انتخاب Variant و درخواست قیمت",
-
-    sizeCount:
-      "تعداد سایز",
-
-    prRange:
-      "بازه PR",
-
-    axleLabel:
-      "محور",
-
     noResults:
       "هیچ مدلی با این ترکیب مشخصات پیدا نشد.",
 
@@ -211,31 +175,7 @@ const content = {
 
   en: {
     filters:
-      "Search & Filter Products",
-
-    search:
-      "Quick Search",
-
-    searchPlaceholder:
-      "Search by brand, model, pattern or size...",
-
-    searchHint:
-      "e.g. CP963, COPARTNER or 315/80R22.5",
-
-    quickSizes:
-      "Popular Sizes",
-
-    moreFilters:
-      "More Filters",
-
-    hideFilters:
-      "Hide Filters",
-
-    clearSearch:
-      "Clear Search",
-
-    liveSearch:
-      "Live Search",
+      "Advanced Product Filters",
 
     brand:
       "Brand",
@@ -303,18 +243,6 @@ const content = {
     specifications:
       "View Pattern",
 
-    chooseVariant:
-      "Choose Variant & Request Quote",
-
-    sizeCount:
-      "Size Count",
-
-    prRange:
-      "PR Range",
-
-    axleLabel:
-      "Axle",
-
     noResults:
       "No pattern matches this specification combination.",
 
@@ -354,31 +282,7 @@ const content = {
 
   ar: {
     filters:
-      "البحث وفلترة المنتجات",
-
-    search:
-      "بحث سريع",
-
-    searchPlaceholder:
-      "ابحث بالعلامة أو الموديل أو النمط أو المقاس...",
-
-    searchHint:
-      "مثال CP963 أو COPARTNER أو 315/80R22.5",
-
-    quickSizes:
-      "المقاسات الشائعة",
-
-    moreFilters:
-      "فلاتر إضافية",
-
-    hideFilters:
-      "إخفاء الفلاتر",
-
-    clearSearch:
-      "مسح البحث",
-
-    liveSearch:
-      "بحث مباشر",
+      "فلترة المنتجات المتقدمة",
 
     brand:
       "العلامة التجارية",
@@ -446,18 +350,6 @@ const content = {
     specifications:
       "عرض النمط",
 
-    chooseVariant:
-      "اختيار الخيار وطلب السعر",
-
-    sizeCount:
-      "عدد المقاسات",
-
-    prRange:
-      "نطاق PR",
-
-    axleLabel:
-      "المحور",
-
     noResults:
       "لم يتم العثور على نمط بهذه المواصفات.",
 
@@ -496,14 +388,6 @@ const content = {
   },
 };
 
-const preferredQuickSizes = [
-  "315/80R22.5",
-  "385/65R22.5",
-  "295/80R22.5",
-  "12R22.5",
-  "13R22.5",
-];
-
 function naturalSort(
   a: string,
   b: string
@@ -538,20 +422,6 @@ export default function ProductCatalog({
     compareSelection,
     setCompareSelection,
   ] = useState<string[]>([]);
-
-  const [
-    showAdvancedFilters,
-    setShowAdvancedFilters,
-  ] = useState(false);
-
-  const query =
-    searchParams.get("q") ||
-    "";
-
-  const [
-    searchDraft,
-    setSearchDraft,
-  ] = useState(query);
 
   const brand =
     searchParams.get("brand") ||
@@ -617,40 +487,6 @@ export default function ProductCatalog({
         ).sort(naturalSort),
       [patterns]
     );
-
-  const quickSizes =
-    useMemo(() => {
-      const available =
-        new Set(sizes);
-
-      const preferred =
-        preferredQuickSizes.filter(
-          (item) =>
-            available.has(item)
-        );
-
-      const fallback =
-        sizes
-          .filter(
-            (item) =>
-              !preferred.includes(
-                item
-              )
-          )
-          .slice(
-            0,
-            Math.max(
-              0,
-              5 -
-                preferred.length
-            )
-          );
-
-      return [
-        ...preferred,
-        ...fallback,
-      ].slice(0, 5);
-    }, [sizes]);
 
   const axles =
     useMemo(
@@ -797,42 +633,6 @@ export default function ProductCatalog({
     useMemo(() => {
       return patterns.filter(
         (pattern) => {
-          const normalizedQuery =
-            query
-              .toLocaleLowerCase()
-              .trim();
-
-          if (normalizedQuery) {
-            const searchable =
-              [
-                pattern.brand,
-                pattern.model,
-                pattern.pattern,
-                pattern.axle,
-                pattern.application,
-                ...pattern.sizes,
-                ...pattern.variants.flatMap(
-                  (variant) => [
-                    variant.size,
-                    variant.baseSize,
-                    variant.pr,
-                    variant.loadIndex || "",
-                    variant.speedRating || "",
-                  ]
-                ),
-              ]
-                .join(" ")
-                .toLocaleLowerCase();
-
-            if (
-              !searchable.includes(
-                normalizedQuery
-              )
-            ) {
-              return false;
-            }
-          }
-
           if (
             brand !== "all" &&
             pattern.brand !==
@@ -909,13 +709,11 @@ export default function ProductCatalog({
       patternFilter,
       patterns,
       pr,
-      query,
       size,
       speed,
     ]);
 
   const filtersActive =
-    Boolean(query) ||
     brand !== "all" ||
     size !== "all" ||
     axle !== "all" ||
@@ -956,55 +754,6 @@ export default function ProductCatalog({
     );
   }
 
-  function updateSearch(
-    value: string
-  ) {
-    const params =
-      new URLSearchParams(
-        searchParams.toString()
-      );
-
-    const cleaned =
-      value.trim();
-
-    if (cleaned) {
-      params.set(
-        "q",
-        cleaned
-      );
-    } else {
-      params.delete("q");
-    }
-
-    const nextQuery =
-      params.toString();
-
-    router.push(
-      nextQuery
-        ? `${pathname}?${nextQuery}`
-        : pathname,
-      {
-        scroll: false,
-      }
-    );
-  }
-
-  function clearSearch() {
-    setSearchDraft("");
-    updateSearch("");
-  }
-
-  function toggleQuickSize(
-    value: string
-  ) {
-    updateFilter(
-      "size",
-      size === value
-        ? "all"
-        : value
-    );
-  }
-
   function removeFilter(
     key: FilterKey
   ) {
@@ -1015,8 +764,6 @@ export default function ProductCatalog({
   }
 
   function resetFilters() {
-    setSearchDraft("");
-
     router.push(
       pathname,
       {
@@ -1189,40 +936,6 @@ export default function ProductCatalog({
     ]);
 
   useEffect(() => {
-    setSearchDraft(query);
-  }, [query]);
-
-  useEffect(() => {
-    const cleanedDraft =
-      searchDraft.trim();
-
-    if (
-      cleanedDraft ===
-      query
-    ) {
-      return;
-    }
-
-    const timer =
-      window.setTimeout(
-        () => {
-          updateSearch(
-            cleanedDraft
-          );
-        },
-        300
-      );
-
-    return () =>
-      window.clearTimeout(
-        timer
-      );
-  }, [
-    query,
-    searchDraft,
-  ]);
-
-  useEffect(() => {
     setCompareSelection(
       (current) =>
         current.filter(
@@ -1237,31 +950,31 @@ export default function ProductCatalog({
   }, [patterns]);
 
   const selectClass =
-    "mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3.5 font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
+    "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-3.5 py-2.5 text-sm font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   return (
-    <section className="bg-[#F7F4EE] py-20 md:py-24">
+    <section className="bg-[#F7F4EE] py-8 md:py-10">
 
       <div className="mx-auto max-w-7xl px-6">
 
         {/* FILTERS */}
-        <div className="rounded-[30px] border border-black/5 bg-white p-6 shadow-[0_18px_60px_rgba(14,27,42,0.07)] md:p-8">
+        <div className="rounded-[26px] border border-black/5 bg-white p-4 shadow-[0_18px_60px_rgba(14,27,42,0.07)] md:p-5">
 
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
 
             <div>
               <p className="text-sm font-black text-[#14757A]">
                 KD TIRE
               </p>
 
-              <h2 className="mt-2 text-2xl font-black md:text-3xl">
+              <h2 className="mt-1 text-xl font-black md:text-2xl">
                 {t.filters}
               </h2>
             </div>
 
-            <div className="w-fit rounded-xl bg-[#F7F4EE] px-5 py-3 text-sm font-bold text-[#6F7782]">
+            <div className="rounded-xl bg-[#F7F4EE] px-4 py-2 text-xs font-bold text-[#6F7782]">
 
-              <span className="text-xl font-black text-[#0E1B2A]">
+              <span className="text-lg font-black text-[#0E1B2A]">
                 {
                   filteredPatterns.length
                 }
@@ -1273,159 +986,7 @@ export default function ProductCatalog({
 
           </div>
 
-          <div className="mt-8">
-
-            <label className="text-sm font-black">
-              {t.search}
-            </label>
-
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                updateSearch(
-                  searchDraft
-                );
-              }}
-              className="mt-2 flex flex-col gap-3 sm:flex-row"
-            >
-
-              <div className="relative flex-1">
-
-                <input
-                  type="search"
-                  value={
-                    searchDraft
-                  }
-                  onChange={(
-                    event
-                  ) =>
-                    setSearchDraft(
-                      event.target.value
-                    )
-                  }
-                  placeholder={
-                    t.searchPlaceholder
-                  }
-                  className="min-h-[56px] w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-5 pr-12 text-base font-bold text-[#0E1B2A] outline-none transition placeholder:font-medium placeholder:text-[#6F7782]/60 focus:border-[#F28C28] focus:bg-white focus:ring-4 focus:ring-[#F28C28]/10"
-                />
-
-                {(searchDraft ||
-                  query) && (
-                  <button
-                    type="button"
-                    aria-label={
-                      t.clearSearch
-                    }
-                    onClick={
-                      clearSearch
-                    }
-                    className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white text-lg font-black text-[#6F7782] shadow-sm transition hover:text-[#0E1B2A]"
-                  >
-                    ×
-                  </button>
-                )}
-
-              </div>
-
-              <button
-                type="submit"
-                className="min-h-[56px] rounded-xl bg-[#0E1B2A] px-7 font-black text-white transition hover:bg-[#17324B]"
-              >
-                {t.search}
-              </button>
-
-            </form>
-
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#6F7782]">
-
-              <span>
-                {t.searchHint}
-              </span>
-
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF5F2] px-2.5 py-1 font-black text-[#14757A]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#14757A]" />
-                {t.liveSearch}
-              </span>
-
-            </div>
-
-          </div>
-
-          {quickSizes.length >
-            0 && (
-            <div className="mt-7">
-
-              <p className="text-xs font-black text-[#6F7782]">
-                {t.quickSizes}
-              </p>
-
-              <div
-                dir="ltr"
-                className="mt-3 flex flex-wrap gap-2"
-              >
-
-                {quickSizes.map(
-                  (item) => (
-                    <button
-                      type="button"
-                      key={item}
-                      onClick={() =>
-                        toggleQuickSize(
-                          item
-                        )
-                      }
-                      className={`rounded-full border px-4 py-2.5 text-xs font-black transition ${
-                        size === item
-                          ? "border-[#F28C28] bg-[#F28C28] text-[#0E1B2A]"
-                          : "border-[#0E1B2A]/10 bg-[#F7F4EE] text-[#0E1B2A] hover:border-[#F28C28]"
-                      }`}
-                    >
-                      {item}
-                    </button>
-                  )
-                )}
-
-              </div>
-
-            </div>
-          )}
-
-          <div className="mt-7 lg:hidden">
-
-            <button
-              type="button"
-              onClick={() =>
-                setShowAdvancedFilters(
-                  (current) =>
-                    !current
-                )
-              }
-              className="flex min-h-[52px] w-full items-center justify-between rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-5 text-sm font-black"
-            >
-              <span>
-                {showAdvancedFilters
-                  ? t.hideFilters
-                  : t.moreFilters}
-              </span>
-
-              <span className="text-xl">
-                {showAdvancedFilters
-                  ? "−"
-                  : "+"}
-              </span>
-            </button>
-
-          </div>
-
-          <div
-            className={`${
-              showAdvancedFilters
-                ? "block"
-                : "hidden"
-            } lg:block`}
-          >
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
 
             <label className="text-sm font-black">
               {t.brand}
@@ -1582,7 +1143,7 @@ export default function ProductCatalog({
 
           </div>
 
-          <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
 
             <label className="text-sm font-black">
               {t.pr}
@@ -1733,40 +1294,20 @@ export default function ProductCatalog({
 
           </div>
 
-          </div>
-
           {filtersActive && (
-            <div className="mt-7 border-t border-black/5 pt-6">
+            <div className="mt-5 border-t border-black/5 pt-4">
 
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 
                 <div>
 
-                  <p className="mb-3 text-xs font-black text-[#6F7782]">
+                  <p className="mb-2 text-xs font-black text-[#6F7782]">
                     {
                       t.activeFilters
                     }
                   </p>
 
                   <div className="flex flex-wrap gap-2">
-
-                    {query && (
-                      <button
-                        type="button"
-                        onClick={
-                          clearSearch
-                        }
-                        className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#14757A] px-4 py-2 text-xs font-black text-white"
-                      >
-                        <span className="max-w-[260px] truncate">
-                          “{query}”
-                        </span>
-
-                        <span className="text-[#F28C28]">
-                          ×
-                        </span>
-                      </button>
-                    )}
 
                     {activeFilterItems.map(
                       (item) => (
@@ -1780,7 +1321,7 @@ export default function ProductCatalog({
                               item.key
                             )
                           }
-                          className="inline-flex items-center gap-2 rounded-full bg-[#0E1B2A] px-4 py-2 text-xs font-black text-white"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#0E1B2A] px-3 py-1.5 text-xs font-black text-white"
                         >
                           {
                             item.label
@@ -1802,7 +1343,7 @@ export default function ProductCatalog({
                   onClick={
                     resetFilters
                   }
-                  className="w-fit rounded-xl border border-[#F28C28]/30 bg-[#FFF7EC] px-5 py-3 text-sm font-black"
+                  className="w-fit rounded-xl border border-[#F28C28]/30 bg-[#FFF7EC] px-4 py-2.5 text-sm font-black"
                 >
                   {t.reset}
                 </button>
@@ -1817,17 +1358,7 @@ export default function ProductCatalog({
         {/* PRODUCTS */}
         {filteredPatterns.length >
         0 ? (
-          <div
-            className={`mt-12 grid gap-8 ${
-              filteredPatterns.length ===
-              1
-                ? "mx-auto max-w-2xl grid-cols-1"
-                : filteredPatterns.length ===
-                    2
-                  ? "mx-auto max-w-5xl grid-cols-1 md:grid-cols-2"
-                  : "md:grid-cols-2 xl:grid-cols-3"
-            }`}
-          >
+          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 
             {filteredPatterns.map(
               (pattern) => {
@@ -1847,11 +1378,6 @@ export default function ProductCatalog({
                       pattern.slug
                     }
                     className={`group overflow-hidden rounded-[28px] border bg-white shadow-[0_18px_60px_rgba(14,27,42,0.08)] transition duration-300 hover:-translate-y-2 ${
-                      filteredPatterns.length ===
-                      1
-                        ? "shadow-[0_24px_80px_rgba(14,27,42,0.12)]"
-                        : ""
-                    } ${
                       selected
                         ? "border-[#F28C28]"
                         : "border-black/5"
@@ -1862,12 +1388,7 @@ export default function ProductCatalog({
 
                       <Link
                         href={`/${locale}/products/${pattern.slug}`}
-                        className={`relative block overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F] ${
-                          filteredPatterns.length ===
-                          1
-                            ? "h-[360px] md:h-[430px]"
-                            : "h-[330px] md:h-[390px]"
-                        }`}
+                        className="relative block h-[330px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
                       >
 
                         <Image
@@ -1915,116 +1436,37 @@ export default function ProductCatalog({
 
                     </div>
 
-                    <div className="p-7 md:p-8">
+                    <div className="p-6">
 
-                      <div className="flex items-start justify-between gap-5">
+                      <p className="text-sm font-black text-[#14757A]">
+                        {
+                          pattern.brand
+                        }
+                      </p>
 
-                        <div className="min-w-0">
+                      <Link
+                        href={`/${locale}/products/${pattern.slug}`}
+                      >
+                        <h2 className="mt-1 text-3xl font-black">
+                          {
+                            pattern.model
+                          }
+                        </h2>
+                      </Link>
 
-                          <p className="text-sm font-black text-[#14757A]">
-                            {
-                              pattern.brand
-                            }
-                          </p>
+                      <div className="mt-4 rounded-2xl bg-[#F7F4EE] p-4">
 
-                          <Link
-                            href={`/${locale}/products/${pattern.slug}`}
-                          >
-                            <h2 className="mt-1 truncate text-3xl font-black">
-                              {
-                                pattern.model
-                              }
-                            </h2>
-                          </Link>
+                        <p className="text-xs font-bold text-[#6F7782]">
+                          {
+                            t.applicationLabel
+                          }
+                        </p>
 
-                        </div>
-
-                        <div className="shrink-0 rounded-xl bg-[#FFF7EC] px-3 py-2 text-center">
-
-                          <p className="text-[10px] font-bold text-[#6F7782]">
-                            {t.variants}
-                          </p>
-
-                          <p className="mt-1 text-xl font-black text-[#F28C28]">
-                            {
-                              pattern.variantCount
-                            }
-                          </p>
-
-                        </div>
-
-                      </div>
-
-                      <div className="mt-5 grid grid-cols-2 gap-3">
-
-                        <div className="rounded-2xl bg-[#F7F4EE] p-4">
-
-                          <p className="text-[11px] font-bold text-[#6F7782]">
-                            {t.axleLabel}
-                          </p>
-
-                          <p className="mt-1 text-sm font-black text-[#0E1B2A]">
-                            {
-                              pattern.axle
-                            }
-                          </p>
-
-                        </div>
-
-                        <div className="rounded-2xl bg-[#F7F4EE] p-4">
-
-                          <p className="text-[11px] font-bold text-[#6F7782]">
-                            {
-                              t.applicationLabel
-                            }
-                          </p>
-
-                          <p className="mt-1 line-clamp-2 text-sm font-black text-[#0E1B2A]">
-                            {
-                              pattern.application
-                            }
-                          </p>
-
-                        </div>
-
-                      </div>
-
-                      <div className="mt-4 grid grid-cols-2 gap-3">
-
-                        <div className="rounded-xl border border-[#0E1B2A]/10 bg-white p-3">
-
-                          <p className="text-[11px] font-bold text-[#6F7782]">
-                            {t.sizeCount}
-                          </p>
-
-                          <p className="mt-1 text-lg font-black text-[#0E1B2A]">
-                            {
-                              pattern.sizes.length
-                            }
-                          </p>
-
-                        </div>
-
-                        <div className="rounded-xl border border-[#0E1B2A]/10 bg-white p-3">
-
-                          <p className="text-[11px] font-bold text-[#6F7782]">
-                            {t.prRange}
-                          </p>
-
-                          <p
-                            dir="ltr"
-                            className="mt-1 text-left text-sm font-black text-[#0E1B2A]"
-                          >
-                            {
-                              pattern.prs.length > 0
-                                ? pattern.prs.join(
-                                    " / "
-                                  )
-                                : "—"
-                            }
-                          </p>
-
-                        </div>
+                        <p className="mt-2 font-black">
+                          {
+                            pattern.application
+                          }
+                        </p>
 
                       </div>
 
@@ -2041,23 +1483,16 @@ export default function ProductCatalog({
 
                           {pattern.sizes.map(
                             (item) => (
-                              <button
-                                type="button"
+                              <span
                                 key={
                                   item
                                 }
-                                onClick={() =>
-                                  updateFilter(
-                                    "size",
-                                    item
-                                  )
-                                }
-                                className="rounded-lg border border-[#0E1B2A]/10 px-3 py-2 text-xs font-black transition hover:border-[#F28C28] hover:bg-[#FFF7EC]"
+                                className="rounded-lg border border-[#0E1B2A]/10 px-3 py-2 text-xs font-black"
                               >
                                 {
                                   item
                                 }
-                              </button>
+                              </span>
                             )
                           )}
 
@@ -2065,39 +1500,37 @@ export default function ProductCatalog({
 
                       </div>
 
-                      <div className="mt-6 grid gap-3 sm:grid-cols-[0.72fr_1.28fr]">
+                      <div className="mt-4 flex items-center justify-between border-t border-black/5 pt-4 text-sm text-[#6F7782]">
 
-                        <Link
-                          href={`/${locale}/products/${pattern.slug}`}
-                          className="flex min-h-[54px] items-center justify-center rounded-xl border border-[#0E1B2A]/10 bg-white px-4 text-center text-sm font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:bg-[#FFF7EC]"
-                        >
-                          {
-                            t.specifications
-                          }
-                        </Link>
-
-                        <Link
-                          href={`/${locale}/products/${pattern.slug}`}
-                          className="flex min-h-[54px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-sm font-black transition hover:bg-[#17324B]"
-                        >
-                          <span
-                            style={{
-                              color: "#ffffff",
-                              WebkitTextFillColor:
-                                "#ffffff",
-                              opacity: 1,
-                              visibility:
-                                "visible",
-                            }}
-                            className="block text-center leading-5"
-                          >
+                        <span>
+                          <strong className="text-[#0E1B2A]">
                             {
-                              t.chooseVariant
+                              pattern.variantCount
                             }
-                          </span>
-                        </Link>
+                          </strong>{" "}
+                          {
+                            t.variants
+                          }
+                        </span>
+
+                        <span dir="ltr">
+                          {
+                            pattern.prs.join(
+                              " / "
+                            )
+                          }
+                        </span>
 
                       </div>
+
+                      <Link
+                        href={`/${locale}/products/${pattern.slug}`}
+                        className="mt-5 flex min-h-[50px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-sm font-black text-white"
+                      >
+                        {
+                          t.specifications
+                        }
+                      </Link>
 
                     </div>
 
@@ -2108,7 +1541,7 @@ export default function ProductCatalog({
 
           </div>
         ) : (
-          <div className="mt-12 rounded-[30px] border border-dashed border-[#0E1B2A]/15 bg-white px-6 py-20 text-center">
+          <div className="mt-8 rounded-[26px] border border-dashed border-[#0E1B2A]/15 bg-white px-6 py-14 text-center">
 
             <h3 className="text-2xl font-black">
               {t.noResults}
