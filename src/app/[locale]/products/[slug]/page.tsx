@@ -423,6 +423,13 @@ export default async function ProductPatternPage({
   const t =
     text[currentLocale];
 
+  const patternSummary =
+    currentLocale === "fa"
+      ? `لاستیک کامیونی ${pattern.brand} ${pattern.model} برای ${pattern.axle.fa} و کاربرد ${pattern.application.fa}؛ دارای ${pattern.variants.length} Variant فنی در ${pattern.sizes.length} سایز موجود.`
+      : currentLocale === "ar"
+        ? `إطار شاحنة ${pattern.brand} ${pattern.model} للمحور ${pattern.axle.ar} واستخدام ${pattern.application.ar}؛ متوفر في ${pattern.variants.length} خيارات فنية و${pattern.sizes.length} مقاسات.`
+        : `${pattern.brand} ${pattern.model} truck tire for ${pattern.axle.en} and ${pattern.application.en} applications, available in ${pattern.variants.length} technical variants across ${pattern.sizes.length} sizes.`;
+
   const siteUrl =
     getSiteUrl();
 
@@ -708,7 +715,7 @@ export default async function ProductPatternPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-20 pt-36 text-white">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-12 pt-28 text-white">
 
         <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#14757A]/15 blur-[120px]" />
 
@@ -723,7 +730,7 @@ export default async function ProductPatternPage({
             ← {t.back}
           </Link>
 
-          <div className="mt-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1.04fr_0.96fr] lg:items-center">
 
             {/* INFO */}
             <div>
@@ -734,24 +741,19 @@ export default async function ProductPatternPage({
                 }
               </p>
 
-              <h1 className="mt-3 text-5xl font-black md:text-7xl">
+              <h1 className="mt-2 text-4xl font-black md:text-6xl">
                 {
                   pattern.model
                 }
               </h1>
 
-              <p className="mt-6 max-w-xl text-lg leading-8 text-white/65">
-                {
-                  pattern
-                    .description[
-                    currentLocale
-                  ]
-                }
+              <p className="mt-4 max-w-xl text-[15px] leading-7 text-white/65 md:text-base">
+                {patternSummary}
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-2">
 
-                <span className="rounded-full bg-[#F28C28] px-4 py-2 text-sm font-black text-[#0E1B2A]">
+                <span className="rounded-full bg-[#F28C28] px-3.5 py-2 text-xs font-black text-[#0E1B2A]">
                   {
                     pattern.axle[
                       currentLocale
@@ -759,7 +761,7 @@ export default async function ProductPatternPage({
                   }
                 </span>
 
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-black text-white/70">
+                <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-black text-white/70">
                   {
                     pattern
                       .application[
@@ -768,7 +770,7 @@ export default async function ProductPatternPage({
                   }
                 </span>
 
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-black text-white/70">
+                <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-black text-white/70">
                   {
                     pattern.variants
                       .length
@@ -778,139 +780,15 @@ export default async function ProductPatternPage({
 
               </div>
 
-              {/* QUICK SPECS */}
-              <div className="mt-8 max-w-2xl">
-
-                <p className="text-sm font-black text-white/45">
-                  {t.quickSpecs}
-                </p>
-
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-
-                  <QuickSpec
-                    label={t.pr}
-                    value={
-                      formatSpecValues(
-                        prValues
-                      )
-                    }
-                  />
-
-                  <QuickSpec
-                    label={t.loadIndex}
-                    value={
-                      formatSpecValues(
-                        loadIndexValues
-                      )
-                    }
-                  />
-
-                  <QuickSpec
-                    label={t.speedRating}
-                    value={
-                      formatSpecValues(
-                        speedRatingValues
-                      )
-                    }
-                  />
-
-                  <QuickSpec
-                    label={t.rim}
-                    value={
-                      formatSpecValues(
-                        rimValues
-                      )
-                    }
-                  />
-
-                </div>
-
-              </div>
-
-              {/* AVAILABLE SIZES */}
-              <div className="mt-8">
-
-                <p className="text-sm font-black text-white/45">
-                  {t.available}
-                </p>
-
-                <div
-                  className="mt-3 flex flex-wrap gap-2"
-                  dir="ltr"
-                >
-
-                  {pattern.sizes.map(
-                    (size) => (
-                      <span
-                        key={size}
-                        className="rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-black"
-                      >
-                        {size}
-                      </span>
-                    )
-                  )}
-
-                </div>
-
-              </div>
-
               {/* PRIMARY CTA */}
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6">
 
                 <a
                   href="#variants"
-                  className="inline-flex min-h-[58px] items-center justify-center rounded-xl bg-[#F28C28] px-7 text-center text-sm font-black text-[#0E1B2A] shadow-[0_16px_45px_rgba(242,140,40,0.22)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                  className="inline-flex min-h-[50px] items-center justify-center rounded-xl bg-[#F28C28] px-6 text-center text-sm font-black text-[#0E1B2A] shadow-[0_14px_36px_rgba(242,140,40,0.18)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
                 >
                   {t.chooseVariant}
                 </a>
-
-                <a
-                  href="#variants"
-                  className="inline-flex min-h-[58px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-7 text-center text-sm font-black text-white transition hover:border-white/30 hover:bg-white/10"
-                >
-                  {t.viewSpecs}
-                </a>
-
-              </div>
-
-              {/* B2B TAGS */}
-              <div className="mt-8 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
-
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-
-                  <span className="text-[#F28C28]">
-                    ✓
-                  </span>
-
-                  <p className="mt-2 text-sm font-black">
-                    {t.wholesale}
-                  </p>
-
-                </div>
-
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-
-                  <span className="text-[#F28C28]">
-                    ✓
-                  </span>
-
-                  <p className="mt-2 text-sm font-black">
-                    {t.container}
-                  </p>
-
-                </div>
-
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-
-                  <span className="text-[#F28C28]">
-                    ✓
-                  </span>
-
-                  <p className="mt-2 text-sm font-black">
-                    {t.commercial}
-                  </p>
-
-                </div>
 
               </div>
 
@@ -919,7 +797,7 @@ export default async function ProductPatternPage({
             {/* IMAGE */}
             <div className="relative">
 
-              <div className="relative min-h-[520px] overflow-hidden rounded-[32px] border border-white/10 bg-[#F7F4EE] shadow-[0_35px_100px_rgba(0,0,0,0.3)]">
+              <div className="relative min-h-[400px] overflow-hidden rounded-[28px] border border-white/10 bg-[#F7F4EE] shadow-[0_30px_80px_rgba(0,0,0,0.28)] md:min-h-[440px]">
 
                 <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/70 to-transparent" />
 
@@ -935,17 +813,8 @@ export default async function ProductPatternPage({
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain p-8 md:p-10"
+                  className="object-contain p-7 md:p-8"
                 />
-
-                <div className="absolute bottom-5 left-5 rounded-full border border-[#0E1B2A]/10 bg-white/90 px-4 py-2 text-xs font-black text-[#0E1B2A] shadow-sm backdrop-blur">
-                  {
-                    pattern.brand
-                  }{" "}
-                  {
-                    pattern.model
-                  }
-                </div>
 
               </div>
 
@@ -958,7 +827,7 @@ export default async function ProductPatternPage({
       </section>
 
       {/* VARIANTS */}
-      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-14 md:py-16">
+      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-5 md:py-7">
 
         <div className="mx-auto max-w-7xl px-6">
 
@@ -985,27 +854,3 @@ export default async function ProductPatternPage({
   );
 }
 
-function QuickSpec({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-
-      <p className="text-[11px] font-bold text-white/45">
-        {label}
-      </p>
-
-      <p
-        dir="ltr"
-        className="mt-2 text-left text-sm font-black text-white"
-      >
-        {value}
-      </p>
-
-    </div>
-  );
-}

@@ -422,183 +422,62 @@ export default function ProductVariantSelector({
     }
   }
 
-  const rows = [
-    {
-      label:
-        t.size,
 
-      value:
-        selected.size,
-    },
-
-    {
-      label:
-        t.pr,
-
-      value:
-        selected.pr,
-    },
-
-    {
-      label:
-        t.loadIndex,
-
-      value:
-        selected.technical
-          .loadIndex ||
-        t.notAvailable,
-    },
-
-    {
-      label:
-        t.speed,
-
-      value:
-        selected.technical
-          .speedRating ||
-        t.notAvailable,
-    },
-
-    {
-      label:
-        t.rim,
-
-      value:
-        selected.technical
-          .rim ||
-        t.notAvailable,
-    },
-
-    {
-      label:
-        t.width,
-
-      value:
-        selected.technical
-          .sectionWidthMm !==
-        null
-          ? `${selected.technical.sectionWidthMm} mm`
-          : t.notAvailable,
-    },
-
-    {
-      label:
-        t.diameter,
-
-      value:
-        selected.technical
-          .overallDiameterMm !==
-        null
-          ? `${selected.technical.overallDiameterMm} mm`
-          : t.notAvailable,
-    },
-
-    {
-      label:
-        t.tread,
-
-      value:
-        selected.technical
-          .treadDepthMm !==
-        null
-          ? `${selected.technical.treadDepthMm} mm`
-          : t.notAvailable,
-    },
-  ];
 
   return (
     <div>
 
-      <div className="rounded-[22px] border border-black/5 bg-white p-3.5 shadow-sm md:p-4">
+      <div className="flex flex-wrap items-center gap-2 rounded-[18px] border border-black/5 bg-white px-3.5 py-3 shadow-sm">
 
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <span className="me-1 text-[11px] font-black text-[#52606D]">
+          {visibleVariants.length} {t.available}
+        </span>
 
-          <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() =>
+            changeSize("all")
+          }
+          className={`rounded-full border px-3.5 py-2 text-[11px] font-black transition ${
+            sizeFilter === "all"
+              ? "border-[#0E1B2A] bg-[#0E1B2A] text-white"
+              : "border-[#0E1B2A]/10 bg-[#F7F4EE] text-[#0E1B2A] hover:border-[#F28C28]"
+          }`}
+        >
+          {t.allSizes}
+        </button>
 
-            <span className="rounded-full bg-[#0E1B2A] px-3.5 py-2 text-[11px] font-black text-white">
-              {
-                visibleVariants.length
-              }{" "}
-              {t.available}
-            </span>
-
-            {sizes.map(
-              (size) => (
-                <button
-                  key={size}
-                  type="button"
-                  onClick={() =>
-                    changeSize(
-                      size
-                    )
-                  }
-                  dir="ltr"
-                  className={`rounded-full border px-3.5 py-2 text-[11px] font-black transition ${
-                    sizeFilter ===
-                    size
-                      ? "border-[#F28C28] bg-[#F28C28] text-[#0E1B2A]"
-                      : "border-[#0E1B2A]/10 bg-[#F7F4EE] hover:border-[#F28C28]"
-                  }`}
-                >
-                  {size}
-                </button>
-              )
-            )}
-
-          </div>
-
-          <label className="w-full text-[11px] font-black lg:max-w-[260px]">
-
-            <span className="sr-only">
-              {t.sizeFilter}
-            </span>
-
-            <select
-              value={
-                sizeFilter
-              }
-              onChange={(
-                event
-              ) =>
+        {sizes.map(
+          (size) => (
+            <button
+              key={size}
+              type="button"
+              onClick={() =>
                 changeSize(
-                  event.target
-                    .value
+                  size
                 )
               }
               dir="ltr"
-              aria-label={t.sizeFilter}
-              className="w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-3.5 py-2.5 text-xs font-black text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10"
+              className={`rounded-full border px-3.5 py-2 text-[11px] font-black transition ${
+                sizeFilter ===
+                size
+                  ? "border-[#F28C28] bg-[#F28C28] text-[#0E1B2A]"
+                  : "border-[#0E1B2A]/10 bg-[#F7F4EE] text-[#0E1B2A] hover:border-[#F28C28]"
+              }`}
             >
-
-              <option value="all">
-                {t.allSizes}
-              </option>
-
-              {sizes.map(
-                (size) => (
-                  <option
-                    key={size}
-                    value={size}
-                  >
-                    {size}
-                  </option>
-                )
-              )}
-
-            </select>
-
-          </label>
-
-        </div>
+              {size}
+            </button>
+          )
+        )}
 
       </div>
 
       {/* DESKTOP */}
-      <div className="mt-4 hidden overflow-hidden rounded-[22px] border border-black/5 bg-white shadow-sm md:block">
+      <div className="mt-3 hidden overflow-hidden rounded-[20px] border border-black/5 bg-white shadow-sm md:block">
 
-        <div className="bg-[#0E1B2A] px-5 py-4 text-white">
+        <div className="bg-[#0E1B2A] px-5 py-3.5 text-white">
 
-          <h3 className="text-lg font-black">
+          <h3 className="text-base font-black">
             {t.compare}
           </h3>
 
@@ -678,7 +557,7 @@ export default function ProductVariantSelector({
                     >
 
                       <td
-                        className="px-5 py-5 font-black"
+                        className="px-5 py-4 font-black"
                         dir="ltr"
                       >
                         {
@@ -687,7 +566,7 @@ export default function ProductVariantSelector({
                       </td>
 
                       <td
-                        className="px-5 py-5"
+                        className="px-5 py-4"
                         dir="ltr"
                       >
                         {
@@ -696,7 +575,7 @@ export default function ProductVariantSelector({
                       </td>
 
                       <td
-                        className="px-5 py-5"
+                        className="px-5 py-4"
                         dir="ltr"
                       >
                         {variant
@@ -706,7 +585,7 @@ export default function ProductVariantSelector({
                       </td>
 
                       <td
-                        className="px-5 py-5"
+                        className="px-5 py-4"
                         dir="ltr"
                       >
                         {variant
@@ -716,7 +595,7 @@ export default function ProductVariantSelector({
                       </td>
 
                       <td
-                        className="px-5 py-5"
+                        className="px-5 py-4"
                         dir="ltr"
                       >
                         {variant
@@ -726,7 +605,7 @@ export default function ProductVariantSelector({
                       </td>
 
                       <td
-                        className="px-5 py-5"
+                        className="px-5 py-4"
                         dir="ltr"
                       >
                         {variant
@@ -738,7 +617,7 @@ export default function ProductVariantSelector({
                       </td>
 
                       <td
-                        className="px-5 py-5"
+                        className="px-5 py-4"
                         dir="ltr"
                       >
                         {variant
@@ -750,7 +629,7 @@ export default function ProductVariantSelector({
                       </td>
 
                       <td
-                        className="px-5 py-5"
+                        className="px-5 py-4"
                         dir="ltr"
                       >
                         {variant
@@ -761,7 +640,7 @@ export default function ProductVariantSelector({
                           : t.notAvailable}
                       </td>
 
-                      <td className="px-5 py-5 text-center">
+                      <td className="px-5 py-4 text-center">
 
                         <button
                           type="button"
@@ -801,7 +680,7 @@ export default function ProductVariantSelector({
       </div>
 
       {/* MOBILE */}
-      <div className="mt-8 grid gap-4 md:hidden">
+      <div className="mt-3 grid gap-3 md:hidden">
 
         {visibleVariants.map(
           (variant) => {
@@ -920,201 +799,157 @@ export default function ProductVariantSelector({
 
       </div>
 
-      {/* SELECTED VARIANT + RFQ — MERGED */}
-      <div className="mt-7 overflow-hidden rounded-[26px] border border-black/5 bg-white shadow-[0_16px_45px_rgba(14,27,42,0.07)]">
+      {/* ORDER ACTIONS — NO DUPLICATED TECHNICAL SPECS */}
+      <div className="mt-3 overflow-hidden rounded-[20px] bg-[#0E1B2A] text-white shadow-[0_14px_38px_rgba(14,27,42,0.12)]">
 
-        <div className="flex flex-col gap-3 border-b border-black/5 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center">
 
-          <div>
-            <p className="text-[11px] font-black tracking-[0.08em] text-[#14757A]">
-              KD TIRE
+          <div className="min-w-0">
+
+            <p className="text-[10px] font-black tracking-[0.1em] text-[#F28C28]">
+              {t.selectedVariant}
             </p>
 
-            <h3 className="mt-1 text-xl font-black md:text-2xl">
-              {t.selectedTitle}
-            </h3>
-          </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
 
-          <div
-            className="flex flex-wrap gap-2"
-            dir="ltr"
-          >
-            <span className="rounded-lg bg-[#F7F4EE] px-3 py-2 text-xs font-black text-[#0E1B2A]">
-              {selected.size}
-            </span>
+              <strong className="text-lg font-black">
+                {selected.brand} {selected.model}
+              </strong>
 
-            <span className="rounded-lg bg-[#E9F7F6] px-3 py-2 text-xs font-black text-[#14757A]">
-              {selected.pr}
-            </span>
-          </div>
+              <span
+                dir="ltr"
+                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-black"
+              >
+                {selected.size}
+              </span>
 
-        </div>
-
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_390px]">
-
-          {/* SELECTED TECHNICAL DETAILS */}
-          <div className="p-5 md:p-6">
-
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-
-              {rows.slice(2).map(
-                (row) => (
-                  <SelectedSpec
-                    key={row.label}
-                    label={row.label}
-                    value={row.value}
-                  />
-                )
-              )}
+              <span
+                dir="ltr"
+                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-black"
+              >
+                {selected.pr}
+              </span>
 
             </div>
 
             {selected.source && (
-              <div className="mt-4 flex flex-col gap-1.5 rounded-xl border border-[#14757A]/15 bg-[#14757A]/5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-
-                <p className="text-xs font-black text-[#14757A]">
-                  {t.source}
-                </p>
-
-                <p className="text-xs text-[#52606D]">
-                  {selected.source.document}
-                  {" · "}
-                  {t.cataloguePage}
-                  {": "}
-                  {selected.source.catalogPage}
-                </p>
-
-              </div>
+              <p className="mt-1.5 text-[10px] text-white/40">
+                {t.source}: {selected.source.document}
+                {" · "}
+                {t.cataloguePage}: {selected.source.catalogPage}
+              </p>
             )}
 
           </div>
 
-          {/* COMPACT RFQ PANEL */}
-          <aside className="bg-[#0E1B2A] p-5 text-white md:p-6">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 lg:min-w-[210px]">
 
-            <p className="text-[10px] font-black tracking-[0.12em] text-[#F28C28]">
-              KD TIRE
-            </p>
+            <div>
+              <p className="text-xs font-black">
+                {t.quantity}
+              </p>
+              <p className="mt-0.5 text-[9px] text-white/35">
+                {t.quantityHint}
+              </p>
+            </div>
 
-            <h3 className="mt-1.5 text-2xl font-black">
-              {t.quoteTitle}
-            </h3>
+            <div
+              dir="ltr"
+              className="flex overflow-hidden rounded-lg border border-white/10 bg-white/5"
+            >
 
-            <p className="mt-2 text-sm leading-6 text-white/55">
-              {t.quoteDescription}
-            </p>
-
-            <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-
-              <div>
-                <p className="text-sm font-black">
-                  {t.quantity}
-                </p>
-
-                <p className="mt-0.5 text-[10px] text-white/40">
-                  {t.quantityHint}
-                </p>
-              </div>
-
-              <div
-                dir="ltr"
-                className="flex overflow-hidden rounded-lg border border-white/10 bg-white/5"
-              >
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setQuantity(
-                      (current) =>
-                        Math.max(
-                          1,
-                          current - 1
-                        )
-                    )
-                  }
-                  className="h-10 w-10 text-base font-black transition hover:bg-white/10"
-                >
-                  −
-                </button>
-
-                <input
-                  type="number"
-                  min="1"
-                  value={quantity}
-                  onChange={(event) => {
-                    const next =
-                      Number(
-                        event.target.value
-                      );
-
-                    if (
-                      Number.isFinite(
-                        next
+              <button
+                type="button"
+                onClick={() =>
+                  setQuantity(
+                    (current) =>
+                      Math.max(
+                        1,
+                        current - 1
                       )
-                    ) {
-                      setQuantity(
-                        Math.max(
-                          1,
-                          Math.floor(
-                            next
-                          )
-                        )
-                      );
-                    }
-                  }}
-                  className="h-10 w-16 border-x border-white/10 bg-transparent px-1 text-center text-sm font-black text-white outline-none"
-                />
+                  )
+                }
+                className="h-9 w-9 text-sm font-black transition hover:bg-white/10"
+              >
+                −
+              </button>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    setQuantity(
-                      (current) =>
-                        current + 1
+              <input
+                type="number"
+                min="1"
+                value={quantity}
+                onChange={(event) => {
+                  const next =
+                    Number(
+                      event.target.value
+                    );
+
+                  if (
+                    Number.isFinite(
+                      next
                     )
+                  ) {
+                    setQuantity(
+                      Math.max(
+                        1,
+                        Math.floor(
+                          next
+                        )
+                      )
+                    );
                   }
-                  className="h-10 w-10 text-base font-black transition hover:bg-white/10"
-                >
-                  +
-                </button>
+                }}
+                className="h-9 w-12 border-x border-white/10 bg-transparent px-1 text-center text-xs font-black text-white outline-none"
+              />
 
-              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setQuantity(
+                    (current) =>
+                      current + 1
+                  )
+                }
+                className="h-9 w-9 text-sm font-black transition hover:bg-white/10"
+              >
+                +
+              </button>
 
             </div>
 
-            <div className="mt-4 space-y-2.5">
+          </div>
 
-              <RfqAddButton
-                locale={locale}
-                brand={selected.brand}
-                model={selected.model}
-                size={selected.size}
-                pr={selected.pr}
-                loadIndex={selected.technical.loadIndex}
-                speedRating={selected.technical.speedRating}
-                rim={selected.technical.rim}
-                treadDepthMm={selected.technical.treadDepthMm}
-                productRef={selected.slug}
-                quantity={quantity}
-              />
+          <div className="grid gap-2 sm:grid-cols-2 lg:min-w-[360px]">
 
-              <ProductQuoteButton
-                locale={locale}
-                brand={selected.brand}
-                model={selected.model}
-                size={selected.size}
-                pr={selected.pr}
-                loadIndex={selected.technical.loadIndex}
-                speedRating={selected.technical.speedRating}
-                rim={selected.technical.rim}
-                treadDepthMm={selected.technical.treadDepthMm}
-                productRef={selected.slug}
-                label={t.directQuote}
-              />
+            <RfqAddButton
+              locale={locale}
+              brand={selected.brand}
+              model={selected.model}
+              size={selected.size}
+              pr={selected.pr}
+              loadIndex={selected.technical.loadIndex}
+              speedRating={selected.technical.speedRating}
+              rim={selected.technical.rim}
+              treadDepthMm={selected.technical.treadDepthMm}
+              productRef={selected.slug}
+              quantity={quantity}
+            />
 
-            </div>
+            <ProductQuoteButton
+              locale={locale}
+              brand={selected.brand}
+              model={selected.model}
+              size={selected.size}
+              pr={selected.pr}
+              loadIndex={selected.technical.loadIndex}
+              speedRating={selected.technical.speedRating}
+              rim={selected.technical.rim}
+              treadDepthMm={selected.technical.treadDepthMm}
+              productRef={selected.slug}
+              label={t.directQuote}
+            />
 
-          </aside>
+          </div>
 
         </div>
 
@@ -1123,32 +958,6 @@ export default function ProductVariantSelector({
     </div>
   );
 }
-
-function SelectedSpec({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="rounded-xl border border-[#0E1B2A]/6 bg-[#F7F4EE] px-3 py-2.5">
-
-      <p className="text-[9px] font-bold leading-4 text-[#52606D]">
-        {label}
-      </p>
-
-      <strong
-        dir="ltr"
-        className="mt-1 block text-left text-[12px] font-black text-[#0E1B2A]"
-      >
-        {value || "—"}
-      </strong>
-
-    </div>
-  );
-}
-
 
 function MobileValue({
   label,
