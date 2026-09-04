@@ -210,7 +210,7 @@ export default async function BrandsPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-10 pt-24 text-white md:pb-12 md:pt-28">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-8 pt-[88px] text-white md:pb-10 md:pt-24">
 
         <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
 
@@ -225,32 +225,32 @@ export default async function BrandsPage({
             ← {t.back}
           </Link>
 
-          <div className="mt-4 grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-end">
+          <div className="mt-3 grid gap-5 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-end">
 
-            <div className="grid grid-cols-3 gap-2.5 rounded-[20px] border border-white/10 bg-white/[0.03] p-3">
-              <div className="rounded-xl bg-white/[0.04] px-4 py-3">
-                <p className="text-2xl font-black text-[#F28C28]">
+            <div className="grid grid-cols-3 gap-2 rounded-[18px] border border-white/10 bg-white/[0.03] p-2.5">
+              <div className="rounded-xl bg-white/[0.04] px-3 py-2.5">
+                <p className="text-xl font-black text-[#F28C28]">
                   {brandData.length}
                 </p>
-                <p className="mt-1 text-xs font-bold text-white/70">
+                <p className="mt-1 text-[11px] font-bold text-white/70">
                   {t.brands}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-white/[0.04] px-4 py-3">
-                <p className="text-2xl font-black text-[#F28C28]">
+              <div className="rounded-xl bg-white/[0.04] px-3 py-2.5">
+                <p className="text-xl font-black text-[#F28C28]">
                   {totalPatterns}
                 </p>
-                <p className="mt-1 text-xs font-bold text-white/70">
+                <p className="mt-1 text-[11px] font-bold text-white/70">
                   {t.patterns}
                 </p>
               </div>
 
-              <div className="rounded-xl bg-white/[0.04] px-4 py-3">
-                <p className="text-2xl font-black text-[#F28C28]">
+              <div className="rounded-xl bg-white/[0.04] px-3 py-2.5">
+                <p className="text-xl font-black text-[#F28C28]">
                   {totalVariants}
                 </p>
-                <p className="mt-1 text-xs font-bold text-white/70">
+                <p className="mt-1 text-[11px] font-bold text-white/70">
                   {t.variants}
                 </p>
               </div>
@@ -261,11 +261,11 @@ export default async function BrandsPage({
                 {t.eyebrow}
               </p>
 
-              <h1 className="mt-2 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-[56px]">
+              <h1 className="mt-2 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-[52px]">
                 {t.title}
               </h1>
 
-              <p className="mt-3 max-w-3xl text-base leading-7 text-white/75 md:text-[17px] md:leading-7">
+              <p className="mt-2.5 max-w-3xl text-base leading-7 text-white/75 md:text-[16px] md:leading-7">
                 {t.description}
               </p>
             </div>
@@ -276,22 +276,22 @@ export default async function BrandsPage({
       </section>
 
       {/* BRANDS */}
-      <section className="py-10 md:py-12">
+      <section className="py-8 md:py-10">
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 
             {brandData.map(
               (brand) => (
                 <article
                   key={brand.brand}
-                  className="group overflow-hidden rounded-[30px] border border-black/5 bg-white shadow-[0_18px_60px_rgba(14,27,42,0.08)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_28px_80px_rgba(14,27,42,0.14)]"
+                  className="group overflow-hidden rounded-[26px] border border-black/5 bg-white shadow-[0_16px_48px_rgba(14,27,42,0.07)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_28px_80px_rgba(14,27,42,0.14)]"
                 >
 
                   <Link
                     href={`/${currentLocale}/brands/${brand.slug}`}
-                    className="relative block h-[280px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
+                    className="relative block h-[250px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
                   >
 
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_65%)]" />
@@ -302,27 +302,27 @@ export default async function BrandsPage({
                         alt={`${brand.brand} truck tires`}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-contain p-8 transition duration-500 group-hover:scale-110"
+                        className="object-contain p-7 transition duration-500 group-hover:scale-[1.06]"
                       />
                     )}
 
                   </Link>
 
-                  <div className="p-6">
+                  <div className="p-5">
 
                     <p className="text-xs font-black tracking-[0.18em] text-[#14757A]">
                       TRUCK TIRE BRAND
                     </p>
 
-                    <h2 className="mt-2 text-3xl font-black">
+                    <h2 className="mt-1.5 text-[28px] font-black">
                       {brand.brand}
                     </h2>
 
-                    <div className="mt-5 grid grid-cols-3 gap-2.5">
+                    <div className="mt-4 grid grid-cols-3 gap-2">
 
-                      <div className="rounded-xl bg-[#F7F4EE] p-4 text-center">
+                      <div className="rounded-xl bg-[#F7F4EE] p-3 text-center">
 
-                        <p className="text-xl font-black">
+                        <p className="text-lg font-black">
                           {brand.patterns}
                         </p>
 
@@ -332,9 +332,9 @@ export default async function BrandsPage({
 
                       </div>
 
-                      <div className="rounded-xl bg-[#F7F4EE] p-4 text-center">
+                      <div className="rounded-xl bg-[#F7F4EE] p-3 text-center">
 
-                        <p className="text-xl font-black">
+                        <p className="text-lg font-black">
                           {brand.variants}
                         </p>
 
@@ -344,9 +344,9 @@ export default async function BrandsPage({
 
                       </div>
 
-                      <div className="rounded-xl bg-[#F7F4EE] p-4 text-center">
+                      <div className="rounded-xl bg-[#F7F4EE] p-3 text-center">
 
-                        <p className="text-xl font-black">
+                        <p className="text-lg font-black">
                           {brand.sizes.length}
                         </p>
 
@@ -360,7 +360,7 @@ export default async function BrandsPage({
 
                     <div
                       dir="ltr"
-                      className="mt-6 flex flex-wrap gap-2"
+                      className="mt-4 flex flex-wrap gap-1.5"
                     >
 
                       {brand.sizes
@@ -369,7 +369,7 @@ export default async function BrandsPage({
                           (size) => (
                             <span
                               key={size}
-                              className="rounded-lg border border-[#0E1B2A]/10 px-3 py-2 text-xs font-black"
+                              className="rounded-lg border border-[#0E1B2A]/10 px-2.5 py-1.5 text-[11px] font-black"
                             >
                               {size}
                             </span>
@@ -380,7 +380,7 @@ export default async function BrandsPage({
 
                     <Link
                       href={`/${currentLocale}/brands/${brand.slug}`}
-                      className="mt-7 flex min-h-[56px] items-center justify-center rounded-xl bg-[#0E1B2A] px-5 text-center font-black text-white transition hover:-translate-y-0.5 hover:bg-[#172B40]"
+                      className="mt-5 flex min-h-[48px] items-center justify-center rounded-xl bg-[#0E1B2A] px-5 text-center text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-[#172B40]"
                     >
                       {t.viewBrand}
                     </Link>

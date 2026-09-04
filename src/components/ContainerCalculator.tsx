@@ -456,32 +456,32 @@ export default function ContainerCalculator({
   }
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3.5 font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
+    "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3 font-bold text-[#0E1B2A] outline-none transition focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   return (
-    <section className="bg-[#F7F4EE] pb-16 pt-28 md:pb-20 md:pt-32">
+    <section className="bg-[#F7F4EE] pb-12 pt-[96px] md:pb-16 md:pt-[108px]">
 
       <div className="mx-auto max-w-7xl px-6">
 
-        <div className="max-w-4xl">
+        <div className="max-w-3xl">
 
           <p className="text-sm font-black tracking-[0.15em] text-[#14757A]">
             {t.eyebrow}
           </p>
 
-          <h1 className="mt-3 text-4xl font-black leading-tight md:text-6xl">
+          <h1 className="mt-2 text-4xl font-black leading-tight md:text-[52px]">
             {t.title}
           </h1>
 
-          <p className="mt-4 max-w-3xl text-base leading-7 text-[#52606D] md:text-lg md:leading-8">
+          <p className="mt-3 max-w-2xl text-base leading-7 text-[#52606D] md:text-[16px] md:leading-7">
             {t.description}
           </p>
 
         </div>
 
-        <div className="mt-10 grid gap-6 xl:grid-cols-[0.92fr_1.08fr]">
+        <div className="mt-8 grid gap-5 xl:grid-cols-[0.95fr_1.05fr]">
 
-          <div className="rounded-[28px] border border-black/5 bg-white p-6 shadow-[0_18px_50px_rgba(14,27,42,0.07)] md:p-7">
+          <div className="rounded-[26px] border border-black/5 bg-white p-5 shadow-[0_16px_44px_rgba(14,27,42,0.07)] md:p-6">
 
             <div>
 
@@ -489,7 +489,7 @@ export default function ContainerCalculator({
                 {t.container}
               </p>
 
-              <div className="mt-3 grid grid-cols-2 gap-2.5">
+              <div className="mt-2.5 grid grid-cols-2 gap-2">
 
                 {(
                   [
@@ -506,7 +506,7 @@ export default function ContainerCalculator({
                           type
                         )
                       }
-                      className={`rounded-xl border px-4 py-3 text-base font-black transition ${
+                      className={`rounded-xl border px-4 py-2.5 text-sm font-black transition ${
                         containerType ===
                         type
                           ? "border-[#F28C28] bg-[#F28C28] text-[#0E1B2A]"
@@ -522,7 +522,7 @@ export default function ContainerCalculator({
 
             </div>
 
-            <label className="mt-6 block text-sm font-black">
+            <label className="mt-5 block text-sm font-black">
 
               {t.size}
 
@@ -565,7 +565,7 @@ export default function ContainerCalculator({
 
             {selectedSize ===
               "custom" && (
-              <label className="mt-4 block text-sm font-black">
+              <label className="mt-3.5 block text-sm font-black">
 
                 {t.customSize}
 
@@ -591,7 +591,7 @@ export default function ContainerCalculator({
               </label>
             )}
 
-            <label className="mt-6 block text-sm font-black">
+            <label className="mt-5 block text-sm font-black">
 
               {t.quantity}
 
@@ -619,7 +619,7 @@ export default function ContainerCalculator({
 
             </label>
 
-            <label className="mt-6 block text-sm font-black">
+            <label className="mt-5 block text-sm font-black">
 
               {t.capacity}
 
@@ -651,13 +651,13 @@ export default function ContainerCalculator({
 
             </label>
 
-            <div className="mt-6 rounded-2xl border border-[#F28C28]/20 bg-[#FFF7EC] p-4">
+            <div className="mt-5 rounded-2xl border border-[#F28C28]/20 bg-[#FFF7EC] p-3.5">
 
               <p className="font-black text-[#0E1B2A]">
                 {t.warningTitle}
               </p>
 
-              <p className="mt-2 text-sm leading-7 text-[#52606D]">
+              <p className="mt-1.5 text-xs leading-6 text-[#52606D]">
                 {t.warning}
               </p>
 
@@ -665,9 +665,9 @@ export default function ContainerCalculator({
 
           </div>
 
-          <div className="rounded-[28px] bg-[#0E1B2A] p-6 text-white shadow-[0_22px_60px_rgba(14,27,42,0.16)] md:p-7">
+          <div className="rounded-[26px] bg-[#0E1B2A] p-5 text-white shadow-[0_20px_54px_rgba(14,27,42,0.15)] md:p-6">
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 
               <div>
 
@@ -675,7 +675,7 @@ export default function ContainerCalculator({
                   {t.result}
                 </p>
 
-                <h2 className="mt-2 text-[28px] font-black md:text-[34px]">
+                <h2 className="mt-1.5 text-[26px] font-black md:text-[32px]">
                   {finalSize || "—"}
                 </h2>
 
@@ -689,9 +689,9 @@ export default function ContainerCalculator({
               </div>
 
               {calculation && (
-                <div className="rounded-2xl bg-[#F28C28] px-5 py-3 text-center text-[#0E1B2A]">
+                <div className="rounded-xl bg-[#F28C28] px-4 py-2.5 text-center text-[#0E1B2A]">
 
-                  <p className="text-3xl font-black">
+                  <p className="text-2xl font-black">
                     {
                       calculation.containersRequired
                     }
@@ -707,9 +707,9 @@ export default function ContainerCalculator({
             </div>
 
             {!calculation ? (
-              <div className="mt-8 flex min-h-[260px] items-center justify-center rounded-[24px] border border-dashed border-white/15 bg-white/[0.03] p-8 text-center">
+              <div className="mt-6 flex min-h-[150px] items-center justify-center rounded-[20px] border border-dashed border-white/15 bg-white/[0.03] p-5 text-center">
 
-                <p className="max-w-md leading-8 text-white/60">
+                <p className="max-w-sm text-sm leading-7 text-white/65">
                   {t.invalid}
                 </p>
 
@@ -717,7 +717,7 @@ export default function ContainerCalculator({
             ) : (
               <>
 
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
 
                   <ResultCard
                     label={
@@ -765,7 +765,7 @@ export default function ContainerCalculator({
 
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
 
                   <div className="flex items-center justify-between">
 
@@ -785,7 +785,7 @@ export default function ContainerCalculator({
 
                   </div>
 
-                  <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/10">
+                  <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/10">
 
                     <div
                       className="h-full rounded-full bg-[#F28C28] transition-all duration-500"
@@ -802,7 +802,7 @@ export default function ContainerCalculator({
 
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
 
                   <p
                     dir="ltr"
@@ -822,14 +822,14 @@ export default function ContainerCalculator({
 
                 </div>
 
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
 
                   <button
                     type="button"
                     onClick={
                       sendToQuote
                     }
-                    className="flex min-h-[52px] items-center justify-center rounded-xl bg-[#F28C28] px-5 text-center font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
+                    className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#F28C28] px-5 text-center text-sm font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
                   >
                     {t.quote}
                   </button>
@@ -838,7 +838,7 @@ export default function ContainerCalculator({
                     href={`/${locale}/products?size=${encodeURIComponent(
                       finalSize
                     )}`}
-                    className="flex min-h-[52px] items-center justify-center rounded-xl border border-white/15 px-5 text-center font-black text-white transition hover:bg-white/10"
+                    className="flex min-h-[48px] items-center justify-center rounded-xl border border-white/15 px-5 text-center text-sm font-black text-white transition hover:bg-white/10"
                   >
                     {t.catalogue}
                   </Link>
@@ -866,15 +866,15 @@ function ResultCard({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
 
-      <p className="text-[11px] leading-5 text-white/60">
+      <p className="text-[10px] leading-5 text-white/65">
         {label}
       </p>
 
       <p
         dir="ltr"
-        className="mt-1.5 text-left text-[22px] font-black"
+        className="mt-1 text-left text-[20px] font-black"
       >
         {value}
       </p>
