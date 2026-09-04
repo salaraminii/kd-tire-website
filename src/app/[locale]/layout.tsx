@@ -10,7 +10,9 @@ const locales = ["fa", "en", "ar"] as const;
 type Locale = (typeof locales)[number];
 
 function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  return (
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ).replace(/\/+$/, "");
 }
 
 function getLocaleMetadata(locale: Locale) {
@@ -81,22 +83,21 @@ export async function generateMetadata({
       "truck tire distributor",
     ],
 
-    alternates: {
-      canonical: `/${currentLocale}`,
-      languages: {
-        fa: "/fa",
-        en: "/en",
-        ar: "/ar",
-        "x-default": "/en",
-      },
-    },
+    /*
+      Canonical and hreflang are intentionally NOT defined here.
+
+      This layout wraps every page under /[locale]. If canonical were set to
+      /fa, /en or /ar here, internal pages that do not override it could point
+      to the language homepage by mistake.
+
+      Each indexable page should define its own canonical + hreflang.
+    */
 
     openGraph: {
       type: "website",
       siteName: "KD Tire",
       title: seo.title,
       description: seo.description,
-      url: `/${currentLocale}`,
       locale: seo.locale,
       alternateLocale:
         currentLocale === "fa"
@@ -148,16 +149,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const currentLocale =
-    locale as Locale;
-
-  const messages =
-    await getMessages();
-
-  const direction =
-    currentLocale === "en"
-      ? "ltr"
-      : "rtl";
+  const currentLocale = locale as Locale;
+  const messages = await getMessages();
+  const direction = currentLocale === "en" ? "ltr" : "rtl";
 
   return (
     <NextIntlClientProvider messages={messages}>
@@ -168,11 +162,7 @@ export default async function LocaleLayout({
       >
         {children}
 
-        <FloatingContact
-          locale={
-            currentLocale
-          }
-        />
+        <FloatingContact locale={currentLocale} />
       </div>
     </NextIntlClientProvider>
   );

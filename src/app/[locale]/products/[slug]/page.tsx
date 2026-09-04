@@ -41,7 +41,7 @@ function getSiteUrl() {
     process.env
       .NEXT_PUBLIC_SITE_URL ||
     "http://localhost:3000"
-  );
+  ).replace(/\/+$/, "");
 }
 
 function getUniqueValues(
@@ -318,7 +318,9 @@ export async function generateMetadata({
     metadataBase:
       new URL(siteUrl),
 
-    title,
+    title: {
+      absolute: title,
+    },
 
     description,
 
@@ -345,6 +347,20 @@ export async function generateMetadata({
 
       siteName:
         "KD Tire",
+
+      locale:
+        currentLocale === "fa"
+          ? "fa_IR"
+          : currentLocale === "ar"
+            ? "ar"
+            : "en_US",
+
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
 
       title,
 
