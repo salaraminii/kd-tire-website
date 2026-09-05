@@ -86,7 +86,7 @@ export default async function Footer({
   return (
     <footer className="bg-[#0B1622] text-white">
 
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-12">
 
         <div className="grid gap-9 sm:gap-12 md:grid-cols-2 lg:grid-cols-4">
 
@@ -143,13 +143,13 @@ export default async function Footer({
 
             </Link>
 
-            <p className="mt-5 max-w-xs leading-7 text-white/50">
+            <p className="mt-3.5 max-w-xs text-sm leading-6 text-white/50">
               {t("footerText")}
             </p>
 
             <Link
               href={`/${currentLocale}/quote`}
-              className="mt-6 inline-flex rounded-xl bg-[#F28C28] px-5 py-3 text-sm font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
+              className="mt-4 inline-flex rounded-xl bg-[#F28C28] px-4 py-2.5 text-xs font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
             >
               {l.quote}
             </Link>
@@ -162,7 +162,7 @@ export default async function Footer({
               {t("products")}
             </h3>
 
-            <div className="mt-5 flex flex-col gap-3 text-white/55">
+            <div className="mt-3.5 flex flex-col gap-2.5 text-sm text-white/55">
 
               <Link
                 href={`/${currentLocale}/products`}
@@ -285,7 +285,7 @@ export default async function Footer({
 
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 sm:mt-14 sm:pt-7">
+        <div className="mt-8 border-t border-white/10 pt-5 sm:mt-10 sm:pt-5">
 
           <div className="flex flex-col gap-4 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between">
 

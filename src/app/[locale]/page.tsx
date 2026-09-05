@@ -496,7 +496,7 @@ export default async function Home({
       {/* HERO — shorter and cleaner */}
       <section className="bg-[#071421] pt-[66px] text-white sm:pt-[74px]">
 
-        <div className="relative min-h-[450px] overflow-hidden md:min-h-[500px]">
+        <div className="relative min-h-[410px] overflow-hidden md:min-h-[455px]">
 
           <Image
             src="/images/hero/kd-tire-hero-bright.png"
@@ -511,7 +511,7 @@ export default async function Home({
 
           <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071421]/45 to-transparent" />
 
-          <div className="relative z-10 mx-auto flex min-h-[450px] max-w-7xl items-center px-5 py-8 sm:px-6 md:min-h-[500px]">
+          <div className="relative z-10 mx-auto flex min-h-[410px] max-w-7xl items-center px-5 py-7 sm:px-6 md:min-h-[455px]">
 
             <div
               className={`w-full max-w-[650px] ${
@@ -538,7 +538,7 @@ export default async function Home({
                 </p>
               )}
 
-              <h1 className="mt-3 text-[36px] font-black leading-[1.14] text-white min-[390px]:text-[40px] sm:text-5xl md:text-[56px]">
+              <h1 className="mt-2.5 text-[34px] font-black leading-[1.12] text-white min-[390px]:text-[38px] sm:text-[46px] md:text-[52px]">
                 {t(
                   "heroTitle1"
                 )}
@@ -548,13 +548,13 @@ export default async function Home({
                 )}
               </h1>
 
-              <p className="mt-4 max-w-[580px] text-[14px] leading-7 text-white/75 sm:text-[15px]">
+              <p className="mt-3.5 max-w-[560px] text-[13px] leading-6 text-white/72 sm:text-[14px] sm:leading-7">
                 {t(
                   "heroDescription"
                 )}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-2.5">
+              <div className="mt-5 flex flex-wrap gap-2.5">
 
                 <Link
                   href={`/${currentLocale}/quote`}
@@ -589,7 +589,7 @@ export default async function Home({
       </section>
 
       {/* SEARCH + QUICK SIZE — replaces the old standalone sizes block */}
-      <section className="relative z-20 -mt-8">
+      <section className="relative z-20 -mt-6">
 
         <div className="mx-auto max-w-5xl px-5 sm:px-6">
 
@@ -610,11 +610,11 @@ export default async function Home({
       </section>
 
       {/* COMPACT APPLICATION DISCOVERY */}
-      <section className="py-10 md:py-12">
+      <section className="py-8 md:py-10">
 
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
 
             <div>
 
@@ -657,7 +657,7 @@ export default async function Home({
                   href={
                     category.href
                   }
-                  className="group relative min-h-[138px] overflow-hidden rounded-[18px] border border-black/5 bg-[#0E1B2A] shadow-[0_10px_30px_rgba(14,27,42,0.07)]"
+                  className="group relative min-h-[118px] overflow-hidden rounded-[16px] border border-black/5 bg-[#102130] shadow-[0_8px_24px_rgba(14,27,42,0.06)]"
                 >
 
                   <Image
@@ -669,12 +669,12 @@ export default async function Home({
                     }
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-contain object-left p-2.5 opacity-70 transition duration-300 group-hover:scale-105 group-hover:opacity-90"
+                    className="object-contain object-left p-2 opacity-82 transition duration-300 group-hover:scale-[1.035] group-hover:opacity-100"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-l from-[#0E1B2A] via-[#0E1B2A]/88 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-l from-[#0E1B2A]/95 via-[#0E1B2A]/72 to-transparent" />
 
-                  <div className="absolute inset-y-0 end-0 flex w-[65%] flex-col justify-center p-4 text-end text-white">
+                  <div className="absolute inset-y-0 end-0 flex w-[62%] flex-col justify-center p-3.5 text-end text-white">
 
                     <span className="text-[9px] font-black tracking-[0.12em] text-[#F28C28]">
                       {
@@ -682,7 +682,7 @@ export default async function Home({
                       }
                     </span>
 
-                    <strong className="mt-1.5 text-base font-black sm:text-lg">
+                    <strong className="mt-1 text-sm font-black sm:text-base">
                       {
                         category.title
                       }
@@ -701,11 +701,11 @@ export default async function Home({
       </section>
 
       {/* FEATURED — only 3 compact cards */}
-      <section className="bg-white py-10 md:py-12">
+      <section className="bg-white py-8 md:py-10">
 
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <div className="mb-5 flex items-end justify-between gap-4">
+          <div className="mb-4 flex items-end justify-between gap-4">
 
             <div>
 
@@ -734,7 +734,7 @@ export default async function Home({
 
           </div>
 
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid gap-2 md:grid-cols-3">
 
             {featuredPatterns.map(
               (
@@ -744,15 +744,15 @@ export default async function Home({
                   key={
                     pattern.slug
                   }
-                  className="overflow-hidden rounded-[18px] border border-black/5 bg-[#F7F4EE] shadow-[0_8px_26px_rgba(14,27,42,0.05)]"
+                  className="overflow-hidden rounded-[16px] border border-black/5 bg-[#F7F4EE] shadow-[0_7px_22px_rgba(14,27,42,0.045)]"
                 >
 
                   <Link
                     href={`/${currentLocale}/products/${pattern.slug}`}
-                    className="grid grid-cols-[120px_minmax(0,1fr)] items-center"
+                    className="grid grid-cols-[106px_minmax(0,1fr)] items-center"
                   >
 
-                    <div className="relative h-[145px] bg-[#101E2A]">
+                    <div className="relative h-[126px] bg-[#101E2A]">
 
                       <Image
                         src={
@@ -764,13 +764,13 @@ export default async function Home({
                           ]
                         }
                         fill
-                        sizes="120px"
+                        sizes="106px"
                         className="object-contain p-3"
                       />
 
                     </div>
 
-                    <div className="min-w-0 p-4">
+                    <div className="min-w-0 p-3.5">
 
                       <p className="text-[9px] font-black tracking-[0.08em] text-[#14757A]">
                         {
@@ -780,14 +780,14 @@ export default async function Home({
 
                       <h3
                         dir="ltr"
-                        className="mt-1 text-left text-xl font-black"
+                        className="mt-0.5 text-left text-lg font-black"
                       >
                         {
                           pattern.model
                         }
                       </h3>
 
-                      <p className="mt-2 line-clamp-2 text-xs leading-5 text-[#6F7782]">
+                      <p className="mt-1.5 line-clamp-2 text-[11px] leading-5 text-[#6F7782]">
                         {
                           pattern.application[
                             currentLocale
@@ -797,7 +797,7 @@ export default async function Home({
 
                       <div
                         dir="ltr"
-                        className="mt-3 flex flex-wrap gap-1"
+                        className="mt-2.5 flex flex-wrap gap-1"
                       >
 
                         {pattern.sizes
@@ -839,11 +839,11 @@ export default async function Home({
       </section>
 
       {/* MERGED WHY + WHOLESALE + VOLUME */}
-      <section className="bg-[#0E1B2A] py-10 text-white md:py-12">
+      <section className="bg-[#0E1B2A] py-8 text-white md:py-10">
 
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <div className="grid gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
 
             <div>
 
@@ -853,19 +853,19 @@ export default async function Home({
                 }
               </p>
 
-              <h2 className="mt-2 max-w-xl text-3xl font-black leading-tight md:text-4xl">
+              <h2 className="mt-1.5 max-w-xl text-2xl font-black leading-tight md:text-3xl">
                 {
                   c.b2bTitle
                 }
               </h2>
 
-              <p className="mt-3 max-w-xl text-sm leading-7 text-white/55">
+              <p className="mt-2.5 max-w-xl text-[13px] leading-6 text-white/52 sm:text-sm">
                 {
                   c.b2bDescription
                 }
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
 
                 <Link
                   href={`/${currentLocale}/wholesale`}
@@ -910,7 +910,7 @@ export default async function Home({
 
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
 
               {advantages.map(
                 (
@@ -920,7 +920,7 @@ export default async function Home({
                     key={
                       item.number
                     }
-                    className="rounded-[16px] border border-white/10 bg-white/[0.045] p-4"
+                    className="rounded-[14px] border border-white/10 bg-white/[0.04] p-3.5"
                   >
 
                     <span className="text-[9px] font-black text-[#F28C28]">
@@ -929,13 +929,13 @@ export default async function Home({
                       }
                     </span>
 
-                    <h3 className="mt-1.5 text-sm font-black sm:text-base">
+                    <h3 className="mt-1 text-[13px] font-black sm:text-sm">
                       {
                         item.title
                       }
                     </h3>
 
-                    <p className="mt-1.5 line-clamp-2 text-[11px] leading-5 text-white/45 sm:text-xs">
+                    <p className="mt-1 line-clamp-1 text-[10px] leading-4 text-white/42 sm:text-[11px]">
                       {
                         item.text
                       }
@@ -954,11 +954,11 @@ export default async function Home({
       </section>
 
       {/* GUIDES — compact SEO/internal-link strip */}
-      <section className="bg-[#F2EFE8] py-9 md:py-10">
+      <section className="bg-[#F2EFE8] py-7 md:py-8">
 
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <div className="mb-4">
+          <div className="mb-3.5">
 
             <p className="text-[10px] font-black tracking-[0.1em] text-[#14757A]">
               {
@@ -990,10 +990,18 @@ export default async function Home({
                       guide.slug
                     }
                     href={`/${currentLocale}/guides/${guide.slug}`}
-                    className="rounded-[16px] border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-sm"
+                    className="group rounded-[14px] border border-black/5 bg-white p-3.5 transition hover:-translate-y-0.5 hover:shadow-sm"
                   >
 
-                    <h3 className="text-sm font-black leading-6">
+                    <span className="text-[9px] font-black tracking-[0.08em] text-[#F28C28]">
+                      {
+                        guide.eyebrow[
+                          currentLocale
+                        ]
+                      }
+                    </span>
+
+                    <h3 className="mt-1 text-[13px] font-black leading-6">
                       {
                         guide.title[
                           currentLocale
@@ -1001,7 +1009,7 @@ export default async function Home({
                       }
                     </h3>
 
-                    <span className="mt-2 inline-block text-[10px] font-black text-[#14757A]">
+                    <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-black text-[#14757A] transition group-hover:gap-1.5">
                       {
                         c.read
                       }{" "}
@@ -1019,19 +1027,19 @@ export default async function Home({
       </section>
 
       {/* FINAL CTA — replaces the large homepage inquiry form */}
-      <section className="bg-[#F28C28] py-8 md:py-9">
+      <section className="bg-gradient-to-l from-[#F28C28] to-[#F6A64A] py-6.5 md:py-7">
 
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 sm:px-6 md:flex-row md:items-center md:justify-between">
 
           <div>
 
-            <h2 className="text-2xl font-black text-[#0E1B2A] md:text-3xl">
+            <h2 className="text-xl font-black text-[#0E1B2A] md:text-2xl">
               {
                 c.finalTitle
               }
             </h2>
 
-            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[#0E1B2A]/65">
+            <p className="mt-1 max-w-2xl text-[13px] leading-6 text-[#0E1B2A]/62">
               {
                 c.finalText
               }

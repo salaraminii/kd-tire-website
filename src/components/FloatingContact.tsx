@@ -105,7 +105,7 @@ export default function FloatingContact({
   return (
     <>
       <div
-        className="fixed bottom-4 left-4 z-[70] sm:bottom-7 sm:left-7"
+        className="fixed bottom-5 left-5 z-[70] sm:bottom-8 sm:left-7"
         dir={
           locale === "en"
             ? "ltr"
@@ -215,7 +215,7 @@ export default function FloatingContact({
         aria-label={t.top}
         title={t.top}
         onClick={goTop}
-        className={`fixed bottom-5 right-5 z-[65] flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#0B1622] text-2xl font-black text-white shadow-[0_16px_50px_rgba(0,0,0,0.25)] transition duration-300 hover:-translate-y-1 hover:bg-[#132536] sm:bottom-7 sm:right-7 ${
+        className={`fixed bottom-6 right-5 z-[65] flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#0B1622] text-2xl font-black text-white shadow-[0_16px_50px_rgba(0,0,0,0.25)] transition duration-300 hover:-translate-y-1 hover:bg-[#132536] sm:bottom-8 sm:right-7 ${
           showTop
             ? "visible translate-y-0 opacity-100"
             : "invisible translate-y-3 opacity-0"

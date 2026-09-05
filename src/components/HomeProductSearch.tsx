@@ -238,14 +238,14 @@ export default function HomeProductSearch({
   }
 
   return (
-    <div className="rounded-[22px] border border-black/5 bg-white p-4 shadow-[0_20px_60px_rgba(14,27,42,0.12)] sm:p-5">
+    <div className="rounded-[18px] border border-black/5 bg-white p-3.5 shadow-[0_16px_44px_rgba(14,27,42,0.10)] sm:p-4">
 
       <form
         onSubmit={submit}
         className="relative"
       >
 
-        <label className="mb-2 block text-[11px] font-black tracking-[0.08em] text-[#14757A]">
+        <label className="mb-1.5 block text-[10px] font-black tracking-[0.08em] text-[#14757A]">
           {t.label}
         </label>
 
@@ -269,13 +269,13 @@ export default function HomeProductSearch({
               placeholder={
                 t.placeholder
               }
-              className="min-h-[48px] w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] py-3 pe-4 ps-11 text-left text-sm font-bold text-[#0E1B2A] outline-none transition placeholder:font-normal placeholder:text-[#75808C] focus:border-[#F28C28] focus:bg-white focus:ring-4 focus:ring-[#F28C28]/10"
+              className="min-h-[44px] w-full rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] py-2.5 pe-4 ps-10 text-left text-[13px] font-bold text-[#0E1B2A] outline-none transition placeholder:font-normal placeholder:text-[#75808C] focus:border-[#F28C28] focus:bg-white focus:ring-4 focus:ring-[#F28C28]/10"
             />
 
             {query.trim() &&
               suggestions.length >
                 0 && (
-                <div className="absolute inset-x-0 top-[54px] z-40 overflow-hidden rounded-xl border border-black/5 bg-white shadow-[0_18px_50px_rgba(14,27,42,0.16)]">
+                <div className="absolute inset-x-0 top-[49px] z-40 overflow-hidden rounded-xl border border-black/5 bg-white shadow-[0_16px_44px_rgba(14,27,42,0.15)]">
 
                   {suggestions.map(
                     (
@@ -328,7 +328,7 @@ export default function HomeProductSearch({
 
           <button
             type="submit"
-            className="min-h-[48px] shrink-0 rounded-xl bg-[#F28C28] px-6 text-sm font-black text-[#0E1B2A] shadow-[0_10px_24px_rgba(242,140,40,0.18)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+            className="min-h-[44px] shrink-0 rounded-xl bg-[#F28C28] px-5 text-[13px] font-black text-[#0E1B2A] shadow-[0_8px_20px_rgba(242,140,40,0.16)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
           >
             {t.button}
           </button>
@@ -337,7 +337,7 @@ export default function HomeProductSearch({
 
       </form>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
 
         <span className="me-1 text-[10px] font-bold text-[#7A8592]">
           {t.quick}
@@ -352,7 +352,7 @@ export default function HomeProductSearch({
               onClick={() =>
                 goToSize(size)
               }
-              className="rounded-lg border border-[#0E1B2A]/8 bg-[#F7F4EE] px-3 py-2 text-[11px] font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:bg-[#FFF7EC]"
+              className="rounded-lg border border-[#0E1B2A]/8 bg-[#F7F4EE] px-2.5 py-1.5 text-[10px] font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:bg-[#FFF7EC]"
             >
               {size}
             </button>
