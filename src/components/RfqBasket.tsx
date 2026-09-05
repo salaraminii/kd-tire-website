@@ -1471,11 +1471,11 @@ export default function RfqBasket({
 
   if (!loaded) {
     return (
-      <section className="min-h-[700px] bg-[#F7F4EE] pb-24 pt-40">
+      <section className="min-h-[520px] bg-[#F7F4EE] pb-16 pt-28">
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <div className="h-[500px] animate-pulse rounded-[30px] bg-white" />
+          <div className="h-[360px] animate-pulse rounded-[24px] bg-white" />
 
         </div>
 
@@ -1490,7 +1490,7 @@ export default function RfqBasket({
       "success"
   ) {
     return (
-      <section className="min-h-[760px] bg-[#F7F4EE] pb-24 pt-40">
+      <section className="min-h-[560px] bg-[#F7F4EE] pb-16 pt-28">
 
         <div className="mx-auto max-w-4xl px-6 text-center">
 
@@ -1530,7 +1530,7 @@ export default function RfqBasket({
       "success"
   ) {
     return (
-      <section className="min-h-[760px] bg-[#F7F4EE] pb-24 pt-40">
+      <section className="min-h-[560px] bg-[#F7F4EE] pb-16 pt-28">
 
         <div className="mx-auto max-w-4xl px-6 text-center">
 
@@ -1556,7 +1556,7 @@ export default function RfqBasket({
   }
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3.5 text-[#0E1B2A] outline-none transition placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
+    "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3 text-[#0E1B2A] outline-none transition placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   const utilizationTone =
     containerPlan
@@ -1575,21 +1575,21 @@ export default function RfqBasket({
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-20 pt-40 text-white">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-10 pt-28 text-white">
 
         <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#14757A]/20 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl px-6">
 
-          <p className="text-sm font-black tracking-[0.15em] text-[#F28C28]">
+          <p className="text-[11px] font-black tracking-[0.14em] text-[#F28C28]">
             {t.eyebrow}
           </p>
 
-          <h1 className="mt-4 max-w-5xl text-5xl font-black leading-tight md:text-7xl">
+          <h1 className="mt-2 max-w-4xl text-3xl font-black leading-tight md:text-5xl">
             {t.title}
           </h1>
 
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/60">
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-white/60 md:text-[15px]">
             {t.description}
           </p>
 
@@ -1598,9 +1598,9 @@ export default function RfqBasket({
       </section>
 
       <section className="border-b border-[#0E1B2A]/5 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-5">
+        <div className="mx-auto max-w-7xl px-6 py-3.5">
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-2 sm:grid-cols-3">
 
             <FlowStep
               number="01"
@@ -1637,7 +1637,7 @@ export default function RfqBasket({
         </div>
       </section>
 
-      <section className="bg-[#F7F4EE] py-20">
+      <section className="bg-[#F7F4EE] py-10 md:py-12">
 
         <div className="mx-auto max-w-7xl px-6">
 
@@ -1665,7 +1665,7 @@ export default function RfqBasket({
                     className="rounded-2xl bg-[#F28C28] px-6 py-4 text-center text-[#0E1B2A]"
                   >
 
-                    <p className="text-3xl font-black">
+                    <p className="text-2xl font-black">
                       {containerPlan.containers}
                     </p>
 
@@ -1769,7 +1769,7 @@ export default function RfqBasket({
 
                       <p
                         dir="ltr"
-                        className="text-xs font-bold text-[#6F7782]"
+                        className="text-[10px] font-bold text-[#6F7782]"
                       >
                         {containerPlan.capacity} {t.pcs} / {containerPlan.containerType}
                       </p>
@@ -2081,7 +2081,7 @@ export default function RfqBasket({
                   <div className="max-w-2xl">
 
                     <p
-                      className={`text-sm font-black ${
+                      className={`text-xs font-black ${
                         quantityValidation.type ===
                         "match"
                           ? "text-[#14757A]"
@@ -2232,11 +2232,11 @@ export default function RfqBasket({
               </section>
             )}
 
-          <div className="grid gap-10 xl:grid-cols-[1.25fr_0.75fr]">
+          <div className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
 
             <div>
 
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 
                 <div>
 
@@ -2295,7 +2295,7 @@ export default function RfqBasket({
 
                 </div>
               ) : (
-                <div className="mt-7 space-y-5">
+                <div className="mt-4 space-y-3">
 
                   {items.map(
                     (
@@ -2304,16 +2304,16 @@ export default function RfqBasket({
                     ) => (
                       <article
                         key={item.id}
-                        className="group rounded-[26px] border border-black/5 bg-white p-6 shadow-[0_14px_45px_rgba(14,27,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_55px_rgba(14,27,42,0.09)]"
+                        className="group rounded-[20px] border border-black/5 bg-white p-4 shadow-[0_10px_34px_rgba(14,27,42,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_42px_rgba(14,27,42,0.08)]"
                       >
 
-                        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+                        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 
                           <div className="flex-1">
 
                             <div className="flex items-center gap-3">
 
-                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0E1B2A] text-xs font-black text-white">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0E1B2A] text-[10px] font-black text-white">
                                 {index + 1}
                               </span>
 
@@ -2325,20 +2325,20 @@ export default function RfqBasket({
 
                                 <h3
                                   dir="ltr"
-                                  className="text-left text-2xl font-black"
+                                  className="text-left text-xl font-black"
                                 >
                                   {item.model}
                                 </h3>
 
                                 <div
                                   dir="ltr"
-                                  className="mt-2 flex flex-wrap gap-2"
+                                  className="mt-1.5 flex flex-wrap gap-1.5"
                                 >
-                                  <span className="rounded-lg bg-[#0E1B2A] px-3 py-1.5 text-xs font-black text-white">
+                                  <span className="rounded-lg bg-[#0E1B2A] px-2.5 py-1 text-[10px] font-black text-white">
                                     {item.size}
                                   </span>
 
-                                  <span className="rounded-lg bg-[#FFF0D8] px-3 py-1.5 text-xs font-black text-[#9A4C00]">
+                                  <span className="rounded-lg bg-[#FFF0D8] px-2.5 py-1 text-[10px] font-black text-[#9A4C00]">
                                     PR {item.pr}
                                   </span>
                                 </div>
@@ -2347,17 +2347,7 @@ export default function RfqBasket({
 
                             </div>
 
-                            <div className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
-
-                              <Spec
-                                label={t.size}
-                                value={item.size}
-                              />
-
-                              <Spec
-                                label={t.pr}
-                                value={item.pr}
-                              />
+                            <div className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
 
                               <Spec
                                 label={t.loadIndex}
@@ -2393,7 +2383,7 @@ export default function RfqBasket({
 
                           </div>
 
-                          <div className="min-w-[160px]">
+                          <div className="min-w-[150px]">
 
                             <label className="text-xs font-black text-[#6F7782]">
 
@@ -2434,7 +2424,7 @@ export default function RfqBasket({
                                       )
                                     )
                                   }
-                                  className="w-20 border-x border-[#0E1B2A]/10 bg-white px-2 py-3 text-center font-black outline-none"
+                                  className="w-16 border-x border-[#0E1B2A]/10 bg-white px-2 py-2.5 text-center text-sm font-black outline-none"
                                 />
 
                                 <button
@@ -2462,7 +2452,7 @@ export default function RfqBasket({
                                   item.id
                                 )
                               }
-                              className="mt-4 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-black text-red-700 transition hover:bg-red-100"
+                              className="mt-2.5 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-black text-red-700 transition hover:bg-red-100"
                             >
                               {t.remove}
                             </button>
@@ -2482,7 +2472,7 @@ export default function RfqBasket({
 
             <aside>
 
-              <div className="sticky top-28 rounded-[28px] bg-[#0E1B2A] p-7 text-white shadow-[0_25px_80px_rgba(14,27,42,0.2)]">
+              <div className="sticky top-24 rounded-[22px] bg-[#0E1B2A] p-5 text-white shadow-[0_20px_60px_rgba(14,27,42,0.18)]">
 
                 <p className="text-sm font-black text-[#F28C28]">
                   {t.summary}
@@ -2514,9 +2504,9 @@ export default function RfqBasket({
 
                 </div>
 
-                <div className="mt-6 space-y-5">
+                <div className="mt-4 space-y-3.5">
 
-                  <div className="flex items-center justify-between border-b border-white/10 pb-5">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
 
                     <span className="text-white/50">
                       {t.differentItems}
@@ -2528,13 +2518,13 @@ export default function RfqBasket({
 
                   </div>
 
-                  <div className="flex items-center justify-between border-b border-white/10 pb-5">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
 
                     <span className="text-white/50">
                       {t.totalTires}
                     </span>
 
-                    <strong className="text-3xl text-[#F28C28]">
+                    <strong className="text-2xl text-[#F28C28]">
                       {totalQuantity}
                     </strong>
 
@@ -2605,9 +2595,20 @@ export default function RfqBasket({
 
                 <a
                   href="#buyer-information"
-                  className="mt-7 flex w-full items-center justify-center rounded-xl bg-[#F28C28] px-5 py-4 text-center text-sm font-black text-[#0E1B2A] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#F28C28] px-5 py-3.5 text-center text-sm font-black text-[#0E1B2A] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                  style={{
+                    color: "#0E1B2A",
+                    WebkitTextFillColor: "#0E1B2A",
+                  }}
                 >
-                  {t.jumpToBuyer}
+                  <span
+                    style={{
+                      color: "#0E1B2A",
+                      WebkitTextFillColor: "#0E1B2A",
+                    }}
+                  >
+                    {t.jumpToBuyer}
+                  </span>
                 </a>
 
                 {items.length >
@@ -2627,7 +2628,7 @@ export default function RfqBasket({
 
           </div>
 
-          <div id="buyer-information" className="scroll-mt-28 mt-16 rounded-[32px] border border-black/5 bg-white p-6 shadow-[0_22px_80px_rgba(14,27,42,0.08)] md:p-10">
+          <div id="buyer-information" className="scroll-mt-24 mt-8 rounded-[24px] border border-black/5 bg-white p-5 shadow-[0_18px_60px_rgba(14,27,42,0.07)] md:p-7">
 
             <div className="max-w-3xl">
 
@@ -2635,11 +2636,11 @@ export default function RfqBasket({
                 KD TIRE
               </p>
 
-              <h2 className="mt-3 text-3xl font-black md:text-4xl">
+              <h2 className="mt-1.5 text-2xl font-black md:text-3xl">
                 {t.formTitle}
               </h2>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2">
 
                 <span className="rounded-full bg-[#F7F4EE] px-4 py-2 text-xs font-black text-[#0E1B2A]">
                   {items.length} {t.differentItems}
@@ -2664,7 +2665,7 @@ export default function RfqBasket({
 
             <form
               onSubmit={handleSubmit}
-              className="mt-8 grid gap-6 md:grid-cols-2"
+              className="mt-5 grid gap-4 md:grid-cols-2"
             >
 
               <label className="text-sm font-bold">
@@ -2727,7 +2728,7 @@ export default function RfqBasket({
 
                 <textarea
                   name="message"
-                  rows={6}
+                  rows={4}
                   className={`${inputClass} resize-none`}
                   placeholder={t.messagePlaceholder}
                 />
@@ -2792,7 +2793,7 @@ function FlowStep({
 }) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${
+      className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 ${
         active
           ? "border-[#14757A]/20 bg-[#EAF5F2]"
           : "border-[#0E1B2A]/5 bg-[#F7F4EE]"
@@ -2800,7 +2801,7 @@ function FlowStep({
     >
       <span
         dir="ltr"
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-black ${
+        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-black ${
           active
             ? "bg-[#14757A] text-white"
             : "bg-white text-[#6F7782]"
@@ -2840,7 +2841,7 @@ function Spec({
 
       <p
         dir="ltr"
-        className="mt-1 text-left font-black"
+        className="mt-0.5 text-left text-sm font-black"
       >
         {value || "—"}
       </p>
