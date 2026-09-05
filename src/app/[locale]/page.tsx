@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {SITE_CONFIG} from "@/config/site";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -47,21 +48,21 @@ export async function generateMetadata({
   const metadata = {
     fa: {
       title:
-        "KD Tire | فروش عمده و تأمین لاستیک کامیون",
+        `${SITE_CONFIG.brandName} | فروش عمده و تأمین لاستیک کامیون`,
       description:
         "کاتالوگ و تأمین عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری؛ بررسی برند، سایز، محور، مشخصات فنی و ارسال درخواست قیمت.",
       locale: "fa_IR",
     },
     en: {
       title:
-        "KD Tire | Wholesale Truck Tire Supplier",
+        `${SITE_CONFIG.brandName} | Wholesale Truck Tire Supplier`,
       description:
         "Wholesale truck tire catalogue and B2B sourcing for distributors, transport companies and commercial fleets. Compare brands, sizes and technical variants and request a quote.",
       locale: "en_US",
     },
     ar: {
       title:
-        "KD Tire | توريد إطارات الشاحنات بالجملة",
+        `${SITE_CONFIG.brandName} | توريد إطارات الشاحنات بالجملة`,
       description:
         "كتالوج وتوريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع مقارنة المقاسات والمواصفات وطلب عرض سعر.",
       locale: "ar",
@@ -93,7 +94,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: SITE_CONFIG.brandName,
       title: seo.title,
       description:
         seo.description,
@@ -114,7 +115,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt:
-            "KD Tire wholesale truck tire supply",
+            `${SITE_CONFIG.brandName} wholesale truck tire supply`,
         },
       ],
     },
@@ -250,8 +251,8 @@ export default async function Home({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
-    name: "KD Tire",
-    alternateName: "KDTIRE",
+    name: SITE_CONFIG.brandName,
+    alternateName: SITE_CONFIG.brandMark,
     url: siteUrl,
     description: t("heroDescription"),
   };
@@ -260,8 +261,8 @@ export default async function Home({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
-    name: "KD Tire",
-    alternateName: "KDTIRE",
+    name: SITE_CONFIG.brandName,
+    alternateName: SITE_CONFIG.brandMark,
     url: siteUrl,
     publisher: {
       "@id": `${siteUrl}/#organization`,
@@ -299,7 +300,7 @@ export default async function Home({
 
           <Image
             src="/images/hero/kd-tire-hero-bright.png"
-            alt="KD Tire wholesale truck tire supply"
+            alt=`${SITE_CONFIG.brandName} wholesale truck tire supply`
             fill
             priority
             sizes="100vw"

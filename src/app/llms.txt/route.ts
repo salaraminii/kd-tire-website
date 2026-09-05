@@ -1,17 +1,12 @@
 import {
   tirePatterns,
 } from "@/data/tires";
+import {SITE_CONFIG} from "@/config/site";
 
-function getSiteUrl() {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3000"
-  ).replace(/\/+$/, "");
-}
 
 export function GET() {
   const siteUrl =
-    getSiteUrl();
+    SITE_CONFIG.siteUrl;
 
   const brands =
     Array.from(
@@ -31,9 +26,9 @@ export function GET() {
       )
       .join("\n");
 
-  const body = `# KD Tire
+  const body = `# ${SITE_CONFIG.brandName}
 
-KD Tire is a B2B wholesale truck tire catalogue and sourcing website.
+${SITE_CONFIG.brandName} is a B2B wholesale truck tire catalogue and sourcing website.
 
 ## Canonical website
 ${siteUrl}

@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {SITE_CONFIG} from "@/config/site";
 import {NextIntlClientProvider} from "next-intl";
 import {getMessages} from "next-intl/server";
 import {notFound} from "next/navigation";
@@ -18,26 +19,26 @@ function getSiteUrl() {
 function getLocaleMetadata(locale: Locale) {
   if (locale === "en") {
     return {
-      title: "KD Tire | Wholesale Truck Tire Supplier",
+      title: `${SITE_CONFIG.brandName} | Wholesale Truck Tire Supplier`,
       description:
-        "KD Tire supplies wholesale truck tires for distributors, transport companies and commercial fleets with a focus on reliable sourcing, competitive pricing and international logistics.",
+        `${SITE_CONFIG.brandName} supplies wholesale truck tires for distributors, transport companies and commercial fleets with a focus on reliable sourcing, competitive pricing and international logistics.`,
       locale: "en_US",
     };
   }
 
   if (locale === "ar") {
     return {
-      title: "KD Tire | توريد إطارات الشاحنات بالجملة",
+      title: `${SITE_CONFIG.brandName} | توريد إطارات الشاحنات بالجملة`,
       description:
-        "توفر KD Tire إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع التركيز على التوريد الموثوق والأسعار التنافسية والخدمات اللوجستية الدولية.",
+        `${SITE_CONFIG.brandName} توفر إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع التركيز على التوريد الموثوق والأسعار التنافسية والخدمات اللوجستية الدولية.`,
       locale: "ar",
     };
   }
 
   return {
-    title: "KD Tire | فروش عمده لاستیک کامیون",
+    title: `${SITE_CONFIG.brandName} | فروش عمده لاستیک کامیون`,
     description:
-      "KD Tire تأمین‌کننده و فروشنده عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری با تمرکز بر تأمین مطمئن، قیمت رقابتی و حمل بین‌المللی.",
+      `${SITE_CONFIG.brandName} تأمین‌کننده و فروشنده عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری با تمرکز بر تأمین مطمئن، قیمت رقابتی و حمل بین‌المللی.`,
     locale: "fa_IR",
   };
 }
@@ -62,18 +63,18 @@ export async function generateMetadata({
 
     title: {
       default: seo.title,
-      template: "%s | KD Tire",
+      template: `${"%s"} | ${SITE_CONFIG.brandName}`,
     },
 
     description: seo.description,
 
-    applicationName: "KD Tire",
-    creator: "KD Tire",
-    publisher: "KD Tire",
+    applicationName: SITE_CONFIG.brandName,
+    creator: SITE_CONFIG.brandName,
+    publisher: SITE_CONFIG.brandName,
     category: "business",
 
     keywords: [
-      "KD Tire",
+      SITE_CONFIG.brandName,
       "truck tires",
       "truck tyres",
       "wholesale truck tires",
@@ -100,7 +101,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: SITE_CONFIG.brandName,
       title: seo.title,
       description: seo.description,
       locale: seo.locale,
@@ -115,7 +116,7 @@ export async function generateMetadata({
           url: `${siteUrl}/images/hero/truck-hero.jpg`,
           width: 1200,
           height: 630,
-          alt: "KD Tire wholesale truck tire supply",
+          alt: `${SITE_CONFIG.brandName} wholesale truck tire supply`,
         },
       ],
     },

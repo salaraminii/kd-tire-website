@@ -1,17 +1,12 @@
 import {
   tirePatterns,
 } from "@/data/tires";
+import {SITE_CONFIG} from "@/config/site";
 
-function getSiteUrl() {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3000"
-  ).replace(/\/+$/, "");
-}
 
 export function GET() {
   const siteUrl =
-    getSiteUrl();
+    SITE_CONFIG.siteUrl;
 
   const brands =
     Array.from(
@@ -25,7 +20,7 @@ export function GET() {
 
   return Response.json({
     site: {
-      name: "KD Tire",
+      name: SITE_CONFIG.brandName,
       url: siteUrl,
       type:
         "B2B wholesale truck tire supplier and catalogue",

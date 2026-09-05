@@ -11,6 +11,7 @@ import {
 } from "next/navigation";
 
 import RfqHeaderButton from "@/components/RfqHeaderButton";
+import {SITE_CONFIG} from "@/config/site";
 
 const locales = [
   "fa",
@@ -205,31 +206,19 @@ export default function Header() {
             className="relative z-50"
           >
 
-            <div className="text-[20px] font-black tracking-tight text-white sm:text-[24px]">
-
+            <div
+              className="text-[20px] font-black tracking-tight text-white sm:text-[24px]"
+              aria-label={SITE_CONFIG.brandName}
+            >
               <span
                 style={{
-                  color:
-                    "#ffffff",
+                  color: "#ffffff",
                   WebkitTextFillColor:
                     "#ffffff",
                 }}
               >
-                KD
+                {SITE_CONFIG.brandMark}
               </span>
-
-              <span
-                className="ms-1"
-                style={{
-                  color:
-                    "#F28C28",
-                  WebkitTextFillColor:
-                    "#F28C28",
-                }}
-              >
-                TIRE
-              </span>
-
             </div>
 
           </Link>

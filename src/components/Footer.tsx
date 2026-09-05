@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {SITE_CONFIG} from "@/config/site";
 import {
   getLocale,
   getTranslations,
@@ -88,11 +89,7 @@ export default async function Footer({
               href={`/${currentLocale}`}
               className="inline-block text-2xl font-black tracking-tight"
             >
-              KD
-
-              <span className="ms-1 text-[#F28C28]">
-                TIRE
-              </span>
+              {SITE_CONFIG.brandMark}
             </Link>
 
             <p className="mt-5 max-w-xs leading-7 text-white/50">
@@ -235,12 +232,12 @@ export default async function Footer({
           <div className="flex flex-col gap-4 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between">
 
             <p>
-              © 2026 KD Tire.{" "}
+              © 2026 {SITE_CONFIG.brandName}.{" "}
               {l.rights}
             </p>
 
             <p>
-              B2B Truck Tire Supply
+              {SITE_CONFIG.businessType}
             </p>
 
           </div>
