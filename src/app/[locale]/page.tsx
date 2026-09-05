@@ -1,19 +1,30 @@
-import type {Metadata} from "next";
-import {SITE_CONFIG} from "@/config/site";
+import type {
+  Metadata,
+} from "next";
+
 import Image from "next/image";
 import Link from "next/link";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import InquiryForm from "@/components/InquiryForm";
-import BrandOverview from "@/components/BrandOverview";
+import HomeProductSearch from "@/components/HomeProductSearch";
+
+import {
+  SITE_CONFIG,
+} from "@/config/site";
 
 import {
   tirePatterns,
   type TireLocale,
 } from "@/data/tires";
 
-import {getTranslations} from "next-intl/server";
+import {
+  tireGuides,
+} from "@/data/guides";
+
+import {
+  getTranslations,
+} from "next-intl/server";
 
 const sizes = [
   "315/80R22.5",
@@ -23,6 +34,124 @@ const sizes = [
   "13R22.5",
 ];
 
+const homeCopy = {
+  fa: {
+    categoryEyebrow:
+      "انتخاب بر اساس کاربرد",
+    categoryTitle:
+      "مسیر سریع برای پیدا کردن لاستیک مناسب",
+    featuredEyebrow:
+      "منتخب کاتالوگ",
+    featuredTitle:
+      "مدل‌های قابل بررسی",
+    allProducts:
+      "مشاهده کاتالوگ کامل",
+    b2bEyebrow:
+      "تأمین عمده حرفه‌ای",
+    b2bTitle:
+      "خرید فنی، شفاف و مناسب سفارش تجاری",
+    b2bDescription:
+      "از مقایسه Variant تا برنامه‌ریزی سفارش عمده؛ اطلاعات فنی و مسیر استعلام در یک تجربه ساده و مستقیم.",
+    wholesale:
+      "فرآیند فروش عمده",
+    calculator:
+      "محاسبه کانتینر",
+    guides:
+      "راهنماهای خرید",
+    guideEyebrow:
+      "مرکز دانش",
+    guideTitle:
+      "راهنماهای کاربردی قبل از سفارش",
+    read:
+      "مطالعه",
+    finalTitle:
+      "برای استعلام عمده آماده‌اید؟",
+    finalText:
+      "مدل و Variant موردنظر را انتخاب کنید و درخواست قیمت خود را مستقیم ارسال کنید.",
+    quote:
+      "درخواست قیمت",
+    contact:
+      "تماس با ما",
+  },
+
+  en: {
+    categoryEyebrow:
+      "Shop by Application",
+    categoryTitle:
+      "A faster route to the right truck tire",
+    featuredEyebrow:
+      "Catalogue Selection",
+    featuredTitle:
+      "Patterns Worth Reviewing",
+    allProducts:
+      "View Full Catalogue",
+    b2bEyebrow:
+      "Professional B2B Supply",
+    b2bTitle:
+      "Technical, transparent and built for wholesale buying",
+    b2bDescription:
+      "From exact variant comparison to wholesale order planning, keep technical information and RFQ actions in one direct workflow.",
+    wholesale:
+      "Wholesale Process",
+    calculator:
+      "Container Calculator",
+    guides:
+      "Buying Guides",
+    guideEyebrow:
+      "Knowledge Center",
+    guideTitle:
+      "Useful guides before you order",
+    read:
+      "Read",
+    finalTitle:
+      "Ready for a wholesale quote?",
+    finalText:
+      "Choose the exact model and variant, then send your price request directly.",
+    quote:
+      "Request Quote",
+    contact:
+      "Contact Us",
+  },
+
+  ar: {
+    categoryEyebrow:
+      "اختيار حسب الاستخدام",
+    categoryTitle:
+      "طريق أسرع للوصول إلى إطار الشاحنة المناسب",
+    featuredEyebrow:
+      "مختارات الكتالوج",
+    featuredTitle:
+      "نماذج تستحق المراجعة",
+    allProducts:
+      "عرض الكتالوج الكامل",
+    b2bEyebrow:
+      "توريد احترافي بالجملة",
+    b2bTitle:
+      "شراء فني وواضح ومناسب للطلبات التجارية",
+    b2bDescription:
+      "من مقارنة الخيار الفني الدقيق إلى تخطيط الطلب بالجملة، اجمع المعلومات الفنية وطلب السعر في مسار مباشر.",
+    wholesale:
+      "عملية البيع بالجملة",
+    calculator:
+      "حاسبة الحاوية",
+    guides:
+      "أدلة الشراء",
+    guideEyebrow:
+      "مركز المعرفة",
+    guideTitle:
+      "أدلة مفيدة قبل الطلب",
+    read:
+      "قراءة",
+    finalTitle:
+      "هل أنت مستعد لطلب سعر بالجملة؟",
+    finalText:
+      "اختر الموديل والخيار الفني الدقيق ثم أرسل طلب السعر مباشرة.",
+    quote:
+      "طلب سعر",
+    contact:
+      "اتصل بنا",
+  },
+} as const;
 
 function getSiteUrl() {
   return (
@@ -38,10 +167,13 @@ export async function generateMetadata({
     locale: string;
   }>;
 }): Promise<Metadata> {
-  const {locale} = await params;
+  const {
+    locale,
+  } = await params;
 
   const currentLocale: TireLocale =
-    locale === "en" || locale === "ar"
+    locale === "en" ||
+    locale === "ar"
       ? locale
       : "fa";
 
@@ -50,31 +182,39 @@ export async function generateMetadata({
       title:
         `${SITE_CONFIG.brandNameFa} | ${SITE_CONFIG.brandName} | فروش عمده و تأمین لاستیک کامیون`,
       description:
-        "کاتالوگ و تأمین عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری؛ بررسی برند، سایز، محور، مشخصات فنی و ارسال درخواست قیمت.",
-      locale: "fa_IR",
+        "کاتالوگ و تأمین عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری؛ جستجو بر اساس سایز و مدل، بررسی مشخصات فنی و ارسال درخواست قیمت.",
+      locale:
+        "fa_IR",
     },
+
     en: {
       title:
         `${SITE_CONFIG.brandName} | Wholesale Truck Tire Supplier`,
       description:
-        "Wholesale truck tire catalogue and B2B sourcing for distributors, transport companies and commercial fleets. Compare brands, sizes and technical variants and request a quote.",
-      locale: "en_US",
+        "Wholesale truck tire catalogue and B2B sourcing for distributors, transport companies and commercial fleets. Search by size or model, compare technical variants and request a quote.",
+      locale:
+        "en_US",
     },
+
     ar: {
       title:
         `${SITE_CONFIG.brandName} | توريد إطارات الشاحنات بالجملة`,
       description:
-        "كتالوج وتوريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع مقارنة المقاسات والمواصفات وطلب عرض سعر.",
-      locale: "ar",
+        "كتالوج وتوريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع البحث بالمقاس أو الموديل ومقارنة المواصفات وطلب عرض سعر.",
+      locale:
+        "ar",
     },
   } as const;
 
   const seo =
-    metadata[currentLocale];
+    metadata[
+      currentLocale
+    ];
 
   return {
     title: {
-      absolute: seo.title,
+      absolute:
+        seo.title,
     },
 
     description:
@@ -85,35 +225,38 @@ export async function generateMetadata({
         `/${currentLocale}`,
 
       languages: {
-        fa: "/fa",
-        en: "/en",
-        ar: "/ar",
-        "x-default": "/en",
+        fa:
+          "/fa",
+        en:
+          "/en",
+        ar:
+          "/ar",
+        "x-default":
+          "/en",
       },
     },
 
     openGraph: {
-      type: "website",
-      siteName: SITE_CONFIG.brandName,
-      title: seo.title,
+      type:
+        "website",
+      siteName:
+        SITE_CONFIG.brandName,
+      title:
+        seo.title,
       description:
         seo.description,
       url:
         `/${currentLocale}`,
       locale:
         seo.locale,
-      alternateLocale:
-        currentLocale === "fa"
-          ? ["en_US", "ar"]
-          : currentLocale === "ar"
-            ? ["fa_IR", "en_US"]
-            : ["fa_IR", "ar"],
       images: [
         {
           url:
             "/images/hero/kd-tire-hero-bright.png",
-          width: 1200,
-          height: 630,
+          width:
+            1200,
+          height:
+            630,
           alt:
             `${SITE_CONFIG.brandName} wholesale truck tire supply`,
         },
@@ -133,8 +276,10 @@ export async function generateMetadata({
     },
 
     robots: {
-      index: true,
-      follow: true,
+      index:
+        true,
+      follow:
+        true,
     },
   };
 }
@@ -146,126 +291,175 @@ export default async function Home({
     locale: string;
   }>;
 }) {
-  const {locale} = await params;
+  const {
+    locale,
+  } = await params;
 
   const currentLocale: TireLocale =
-    locale === "en" || locale === "ar"
+    locale === "en" ||
+    locale === "ar"
       ? locale
       : "fa";
 
-  const t = await getTranslations({
-    locale: currentLocale,
-  });
+  const t =
+    await getTranslations({
+      locale:
+        currentLocale,
+    });
+
+  const c =
+    homeCopy[
+      currentLocale
+    ];
 
   const categories = [
     {
-      title: t("steer"),
-      code: "STEER",
-      description: t("steerDesc"),
-      accent: "01",
-      href: `/${currentLocale}/products?axle=MULTI_POSITION&application=LONG_HAUL_HIGH_SPEED`,
+      title:
+        t("steer"),
+      code:
+        "STEER",
+      href:
+        `/${currentLocale}/products?axle=MULTI_POSITION&application=LONG_HAUL_HIGH_SPEED`,
       image:
         "/images/tires/copartner/cp963.jpg",
       imageAlt:
-        "COPARTNER CP963 truck tire",
+        "Steer and multi-position truck tire",
     },
-
     {
-      title: t("drive"),
-      code: "DRIVE",
-      description: t("driveDesc"),
-      accent: "02",
-      href: `/${currentLocale}/products?axle=DRIVE`,
+      title:
+        t("drive"),
+      code:
+        "DRIVE",
+      href:
+        `/${currentLocale}/products?axle=DRIVE`,
       image:
         "/images/tires/copartner/cp157a.jpg",
       imageAlt:
-        "COPARTNER CP157A drive axle truck tire",
+        "Drive axle truck tire",
     },
-
     {
-      title: t("trailer"),
-      code: "TRAILER",
-      description: t("trailerDesc"),
-      accent: "03",
-      href: `/${currentLocale}/products?axle=TRAILER`,
+      title:
+        t("trailer"),
+      code:
+        "TRAILER",
+      href:
+        `/${currentLocale}/products?axle=TRAILER`,
       image:
         "/images/tires/copartner/cp586.jpg",
       imageAlt:
-        "COPARTNER CP586 trailer truck tire",
+        "Trailer truck tire",
     },
-
     {
-      title: t("offroad"),
-      code: "ON / OFF ROAD",
-      description: t("offroadDesc"),
-      accent: "04",
-      href: `/${currentLocale}/products?application=MINING_BUILDING`,
+      title:
+        t("offroad"),
+      code:
+        "ON / OFF ROAD",
+      href:
+        `/${currentLocale}/products?application=MINING_BUILDING`,
       image:
         "/images/tires/copartner/cp776.jpg",
       imageAlt:
-        "COPARTNER CP776 on and off road truck tire",
+        "On and off road truck tire",
     },
   ];
+
+  const featuredPatterns =
+    tirePatterns.slice(
+      0,
+      3
+    );
+
+  const searchPatterns =
+    tirePatterns.map(
+      (pattern) => ({
+        slug:
+          pattern.slug,
+        brand:
+          pattern.brand,
+        model:
+          pattern.model,
+        sizes:
+          pattern.sizes,
+      })
+    );
 
   const advantages = [
     {
-      number: "01",
-      title: t("adv1"),
-      text: t("adv1Text"),
+      number:
+        "01",
+      title:
+        t("adv1"),
+      text:
+        t("adv1Text"),
     },
     {
-      number: "02",
-      title: t("adv2"),
-      text: t("adv2Text"),
+      number:
+        "02",
+      title:
+        t("adv2"),
+      text:
+        t("adv2Text"),
     },
     {
-      number: "03",
-      title: t("adv3"),
-      text: t("adv3Text"),
+      number:
+        "03",
+      title:
+        t("adv3"),
+      text:
+        t("adv3Text"),
     },
     {
-      number: "04",
-      title: t("adv4"),
-      text: t("adv4Text"),
+      number:
+        "04",
+      title:
+        t("adv4"),
+      text:
+        t("adv4Text"),
     },
   ];
-
-  // IMPORTANT:
-  // Do not call this variable "process"
-  // because Node.js uses process.env
-  const processSteps = [
-    t("process1"),
-    t("process2"),
-    t("process3"),
-    t("process4"),
-    t("process5"),
-    t("process6"),
-  ];
-
-  const featuredPatterns = tirePatterns.slice(0, 6);
 
   const siteUrl =
     getSiteUrl();
 
   const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${siteUrl}/#organization`,
-    name: SITE_CONFIG.brandName,
-    alternateName: [SITE_CONFIG.brandNameFa, "RAHVAR TIRE"],
-    url: siteUrl,
-    description: t("heroDescription"),
+    "@context":
+      "https://schema.org",
+    "@type":
+      "Organization",
+    "@id":
+      `${siteUrl}/#organization`,
+    name:
+      SITE_CONFIG.brandName,
+    alternateName: [
+      SITE_CONFIG.brandNameFa,
+      "RAHVAR TIRE",
+    ],
+    url:
+      siteUrl,
+    description:
+      t(
+        "heroDescription"
+      ),
   };
 
   const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${siteUrl}/#website`,
-    name: SITE_CONFIG.brandName,
-    alternateName: [SITE_CONFIG.brandNameFa, "RAHVAR TIRE"],
-    url: siteUrl,
+    "@context":
+      "https://schema.org",
+    "@type":
+      "WebSite",
+    "@id":
+      `${siteUrl}/#website`,
+    name:
+      SITE_CONFIG.brandName,
+    alternateName: [
+      SITE_CONFIG.brandNameFa,
+      "RAHVAR TIRE",
+    ],
+    url:
+      siteUrl,
     publisher: {
-      "@id": `${siteUrl}/#organization`,
+      "@id":
+        `${siteUrl}/#organization`,
     },
     inLanguage: [
       "fa-IR",
@@ -280,23 +474,29 @@ export default async function Home({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema),
+          __html:
+            JSON.stringify(
+              organizationSchema
+            ),
         }}
       />
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteSchema),
+          __html:
+            JSON.stringify(
+              websiteSchema
+            ),
         }}
       />
 
       <Header />
 
-      {/* HERO */}
+      {/* HERO — shorter and cleaner */}
       <section className="bg-[#071421] pt-[66px] text-white sm:pt-[74px]">
 
-        <div className="relative min-h-[510px] overflow-hidden sm:min-h-[560px] md:min-h-[640px]">
+        <div className="relative min-h-[450px] overflow-hidden md:min-h-[500px]">
 
           <Image
             src="/images/hero/kd-tire-hero-bright.png"
@@ -307,58 +507,75 @@ export default async function Home({
             className="object-cover object-[left_center]"
           />
 
-          {/* Darken only the text side, keep the truck bright and visible */}
-          <div className="absolute inset-0 bg-[#071421]/28 sm:bg-transparent sm:bg-gradient-to-l sm:from-[#071421]/98 sm:via-[#071421]/78 sm:to-transparent" />
+          <div className="absolute inset-0 bg-[#071421]/38 md:bg-gradient-to-l md:from-[#071421]/98 md:via-[#071421]/78 md:to-transparent" />
 
-          {/* Very light bottom fade for a clean transition into the trust bar */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071421]/35 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071421]/45 to-transparent" />
 
-          <div className="relative z-10 mx-auto flex min-h-[510px] max-w-7xl items-center px-5 py-8 sm:min-h-[560px] sm:px-6 sm:py-10 md:min-h-[640px] md:py-12">
+          <div className="relative z-10 mx-auto flex min-h-[450px] max-w-7xl items-center px-5 py-8 sm:px-6 md:min-h-[500px]">
 
             <div
-              className={`w-full max-w-[700px] ${
-                currentLocale === "en"
+              className={`w-full max-w-[650px] ${
+                currentLocale ===
+                "en"
                   ? "ml-auto text-left"
                   : "ml-auto text-right"
               }`}
             >
 
-              <p className="mb-3 text-xs font-black tracking-[0.06em] text-[#F28C28] sm:mb-5 sm:text-sm sm:tracking-[0.08em]">
-                {t("heroEyebrow")}
+              <p className="text-xs font-black tracking-[0.08em] text-[#F28C28]">
+                {t(
+                  "heroEyebrow"
+                )}
               </p>
 
-              {currentLocale === "fa" && (
-                <p className="-mt-1 mb-3 text-[11px] font-bold tracking-[0.03em] text-white/55 sm:mb-4">
-                  RAHVAR TIRE · {SITE_CONFIG.brandNameFa}
+              {currentLocale ===
+                "fa" && (
+                <p className="mt-1.5 text-[10px] font-bold tracking-[0.05em] text-white/50">
+                  RAHVAR TIRE ·{" "}
+                  {
+                    SITE_CONFIG.brandNameFa
+                  }
                 </p>
               )}
 
-              <h1 className="text-[38px] font-black leading-[1.16] text-white min-[390px]:text-[42px] sm:text-5xl md:text-6xl xl:text-7xl">
-                {t("heroTitle1")}
-
+              <h1 className="mt-3 text-[36px] font-black leading-[1.14] text-white min-[390px]:text-[40px] sm:text-5xl md:text-[56px]">
+                {t(
+                  "heroTitle1"
+                )}
                 <br />
-
-                {t("heroTitle2")}
+                {t(
+                  "heroTitle2"
+                )}
               </h1>
 
-              <p className="mt-4 max-w-[620px] text-[14px] leading-7 text-white/80 sm:mt-5 sm:text-base sm:leading-8 md:text-lg">
-                {t("heroDescription")}
+              <p className="mt-4 max-w-[580px] text-[14px] leading-7 text-white/75 sm:text-[15px]">
+                {t(
+                  "heroDescription"
+                )}
               </p>
 
-              <div className="mt-6 grid max-w-[520px] grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:mt-8">
+              <div className="mt-6 flex flex-wrap gap-2.5">
 
                 <Link
-                  href={`/${currentLocale}/contact`}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#F28C28] px-5 text-sm font-black sm:min-h-[54px] sm:px-7 sm:text-base text-[#0E1B2A] shadow-[0_14px_34px_rgba(242,140,40,0.20)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                  href={`/${currentLocale}/quote`}
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#F28C28] px-5 text-sm font-black text-[#0E1B2A] shadow-[0_12px_30px_rgba(242,140,40,0.20)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
                 >
-                  {t("quote")}
+                  {c.quote}
                 </Link>
 
                 <Link
                   href={`/${currentLocale}/products`}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/25 bg-[#071421]/35 px-5 text-sm font-black sm:min-h-[54px] sm:px-7 sm:text-base text-white backdrop-blur-sm transition hover:bg-white/10"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/20 bg-white/5 px-5 text-sm font-black text-white backdrop-blur-sm transition hover:bg-white/10"
+                  style={{
+                    color:
+                      "#ffffff",
+                    WebkitTextFillColor:
+                      "#ffffff",
+                  }}
                 >
-                  {t("viewProducts")}
+                  {t(
+                    "viewProducts"
+                  )}
                 </Link>
 
               </div>
@@ -371,319 +588,249 @@ export default async function Home({
 
       </section>
 
-      {/* TRUST */}
-      <section className="bg-[#12304A] text-white">
+      {/* SEARCH + QUICK SIZE — replaces the old standalone sizes block */}
+      <section className="relative z-20 -mt-8">
 
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-6 py-7 text-center md:grid-cols-4">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6">
 
-          {[
-            t("trustQuality"),
-            t("trustShipping"),
-            t("trustDirect"),
-            t("trustWholesale"),
-          ].map((item, index) => (
-            <div key={item}>
-
-              <p className="mb-1 text-xs text-white/40">
-                0{index + 1}
-              </p>
-
-              <strong>
-                {item}
-              </strong>
-
-            </div>
-          ))}
+          <HomeProductSearch
+            locale={
+              currentLocale
+            }
+            patterns={
+              searchPatterns
+            }
+            quickSizes={
+              sizes
+            }
+          />
 
         </div>
 
       </section>
 
-      {/* CATEGORIES */}
-      <section
-        id="categories"
-        className="bg-[#F7F4EE] py-28"
-      >
+      {/* COMPACT APPLICATION DISCOVERY */}
+      <section className="py-10 md:py-12">
 
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <div className="mb-14 max-w-3xl">
-
-            <p className="mb-3 text-sm font-bold text-[#14757A]">
-              {t("categoryEyebrow")}
-            </p>
-
-            <h2 className="text-4xl font-black leading-tight md:text-5xl">
-              {t("categoryTitle")}
-            </h2>
-
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
-            {categories.map((category) => (
-              <Link
-                key={category.code}
-                href={category.href}
-                className="group overflow-hidden rounded-[28px] border border-black/5 bg-white shadow-[0_16px_50px_rgba(14,27,42,0.08)] transition duration-300 hover:-translate-y-2"
-              >
-
-                <div className="relative h-[250px] overflow-hidden bg-gradient-to-br from-[#162532] via-[#0F1A24] to-[#0A1219]">
-
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_65%)]" />
-
-                  <div className="absolute inset-5 overflow-hidden rounded-[22px] bg-white shadow-[0_24px_55px_rgba(0,0,0,0.32)]">
-
-                    <Image
-                      src={category.image}
-                      alt={category.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                      className="object-contain p-3 transition duration-500 group-hover:scale-105"
-                    />
-
-                  </div>
-
-                  <span className="absolute left-6 top-6 z-10 rounded-full bg-[#0E1B2A]/85 px-3 py-2 text-xs font-black text-white shadow-sm backdrop-blur">
-                    {category.accent}
-                  </span>
-
-                  <span className="absolute bottom-6 right-6 z-10 rounded-full bg-[#F28C28] px-3 py-2 text-[10px] font-black tracking-[0.12em] text-[#0E1B2A] shadow-sm">
-                    {category.code}
-                  </span>
-
-                </div>
-
-                <div className="p-7">
-
-                  <p className="text-xs font-black tracking-[0.18em] text-[#F28C28]">
-                    {category.code}
-                  </p>
-
-                  <h3 className="mt-3 text-2xl font-black">
-                    {category.title}
-                  </h3>
-
-                  <p className="mt-3 min-h-[84px] leading-7 text-[#6F7782]">
-                    {category.description}
-                  </p>
-
-                  <div className="mt-6 font-black">
-                    {t("viewModels")} →
-                  </div>
-
-                </div>
-
-              </Link>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* SIZES */}
-      <section className="bg-white py-20">
-
-        <div className="mx-auto max-w-7xl px-6">
-
-          <p className="mb-3 text-sm font-bold text-[#14757A]">
-            {t("sizesEyebrow")}
-          </p>
-
-          <h2 className="text-4xl font-black">
-            {t("sizesTitle")}
-          </h2>
-
-          <div className="mt-10 flex flex-wrap gap-4">
-
-            {sizes.map((size) => (
-              <Link
-                key={size}
-                href={`/${currentLocale}/products?size=${encodeURIComponent(
-                  size
-                )}`}
-                dir="ltr"
-                className="rounded-2xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-7 py-4 text-lg font-black transition hover:-translate-y-1 hover:border-[#F28C28]"
-              >
-                {size}
-              </Link>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* BRAND OVERVIEW */}
-      <BrandOverview
-        locale={currentLocale}
-      />
-
-      {/* FEATURED PRODUCTS */}
-      <section
-        id="products"
-        className="bg-[#F2EFE8] py-28"
-      >
-
-        <div className="mx-auto max-w-7xl px-6">
-
-          <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
 
             <div>
 
-              <p className="mb-3 text-sm font-bold text-[#14757A]">
-                {t("featuredEyebrow")}
+              <p className="text-[10px] font-black tracking-[0.1em] text-[#14757A]">
+                {
+                  c.categoryEyebrow
+                }
               </p>
 
-              <h2 className="text-4xl font-black md:text-5xl">
-                {t("featuredTitle")}
+              <h2 className="mt-1.5 text-2xl font-black md:text-3xl">
+                {
+                  c.categoryTitle
+                }
               </h2>
 
             </div>
 
             <Link
               href={`/${currentLocale}/products`}
-              className="rounded-xl border border-[#0E1B2A]/10 bg-white px-5 py-3 text-sm font-black"
+              className="text-xs font-black text-[#14757A]"
             >
-              {t("viewProducts")}
+              {
+                c.allProducts
+              }{" "}
+              →
             </Link>
 
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
 
-            {featuredPatterns.map((pattern) => (
-              <article
-                key={pattern.slug}
-                className="group overflow-hidden rounded-[28px] border border-black/5 bg-white shadow-[0_18px_60px_rgba(14,27,42,0.08)] transition duration-300 hover:-translate-y-2"
-              >
-
+            {categories.map(
+              (
+                category
+              ) => (
                 <Link
-                  href={`/${currentLocale}/products/${pattern.slug}`}
-                  className="relative block h-[390px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
+                  key={
+                    category.code
+                  }
+                  href={
+                    category.href
+                  }
+                  className="group relative min-h-[138px] overflow-hidden rounded-[18px] border border-black/5 bg-[#0E1B2A] shadow-[0_10px_30px_rgba(14,27,42,0.07)]"
                 >
 
                   <Image
-                    src={pattern.image}
+                    src={
+                      category.image
+                    }
                     alt={
-                      pattern.alt[
-                        currentLocale
-                      ]
+                      category.imageAlt
                     }
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-contain p-8 transition duration-500 group-hover:scale-110"
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-contain object-left p-2.5 opacity-70 transition duration-300 group-hover:scale-105 group-hover:opacity-90"
                   />
 
-                  <span className="absolute right-5 top-5 rounded-full bg-[#F28C28] px-4 py-2 text-xs font-black text-[#0E1B2A]">
-                    {
-                      pattern.axle[
-                        currentLocale
-                      ]
-                    }
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-l from-[#0E1B2A] via-[#0E1B2A]/88 to-transparent" />
 
-                </Link>
+                  <div className="absolute inset-y-0 end-0 flex w-[65%] flex-col justify-center p-4 text-end text-white">
 
-                <div className="p-8">
+                    <span className="text-[9px] font-black tracking-[0.12em] text-[#F28C28]">
+                      {
+                        category.code
+                      }
+                    </span>
 
-                  <p className="text-sm font-black text-[#14757A]">
-                    {pattern.brand}
-                  </p>
-
-                  <Link
-                    href={`/${currentLocale}/products/${pattern.slug}`}
-                  >
-                    <h3 className="mt-1 text-3xl font-black">
-                      {pattern.model}
-                    </h3>
-                  </Link>
-
-                  <p className="mt-4 leading-7 text-[#6F7782]">
-                    {
-                      pattern.application[
-                        currentLocale
-                      ]
-                    }
-                  </p>
-
-                  <div
-                    className="mt-5 flex flex-wrap gap-2"
-                    dir="ltr"
-                  >
-
-                    {pattern.sizes
-                      .slice(0, 4)
-                      .map((size) => (
-                        <span
-                          key={size}
-                          className="rounded-lg bg-[#F7F4EE] px-3 py-2 text-xs font-black"
-                        >
-                          {size}
-                        </span>
-                      ))}
+                    <strong className="mt-1.5 text-base font-black sm:text-lg">
+                      {
+                        category.title
+                      }
+                    </strong>
 
                   </div>
 
+                </Link>
+              )
+            )}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* FEATURED — only 3 compact cards */}
+      <section className="bg-white py-10 md:py-12">
+
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+
+          <div className="mb-5 flex items-end justify-between gap-4">
+
+            <div>
+
+              <p className="text-[10px] font-black tracking-[0.1em] text-[#14757A]">
+                {
+                  c.featuredEyebrow
+                }
+              </p>
+
+              <h2 className="mt-1.5 text-2xl font-black md:text-3xl">
+                {
+                  c.featuredTitle
+                }
+              </h2>
+
+            </div>
+
+            <Link
+              href={`/${currentLocale}/products`}
+              className="hidden rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE] px-4 py-2.5 text-xs font-black sm:inline-flex"
+            >
+              {
+                c.allProducts
+              }
+            </Link>
+
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-3">
+
+            {featuredPatterns.map(
+              (
+                pattern
+              ) => (
+                <article
+                  key={
+                    pattern.slug
+                  }
+                  className="overflow-hidden rounded-[18px] border border-black/5 bg-[#F7F4EE] shadow-[0_8px_26px_rgba(14,27,42,0.05)]"
+                >
+
                   <Link
                     href={`/${currentLocale}/products/${pattern.slug}`}
-                    className="mt-6 flex min-h-[56px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center font-black text-white"
+                    className="grid grid-cols-[120px_minmax(0,1fr)] items-center"
                   >
-                    {t("specs")}
+
+                    <div className="relative h-[145px] bg-[#101E2A]">
+
+                      <Image
+                        src={
+                          pattern.image
+                        }
+                        alt={
+                          pattern.alt[
+                            currentLocale
+                          ]
+                        }
+                        fill
+                        sizes="120px"
+                        className="object-contain p-3"
+                      />
+
+                    </div>
+
+                    <div className="min-w-0 p-4">
+
+                      <p className="text-[9px] font-black tracking-[0.08em] text-[#14757A]">
+                        {
+                          pattern.brand
+                        }
+                      </p>
+
+                      <h3
+                        dir="ltr"
+                        className="mt-1 text-left text-xl font-black"
+                      >
+                        {
+                          pattern.model
+                        }
+                      </h3>
+
+                      <p className="mt-2 line-clamp-2 text-xs leading-5 text-[#6F7782]">
+                        {
+                          pattern.application[
+                            currentLocale
+                          ]
+                        }
+                      </p>
+
+                      <div
+                        dir="ltr"
+                        className="mt-3 flex flex-wrap gap-1"
+                      >
+
+                        {pattern.sizes
+                          .slice(
+                            0,
+                            2
+                          )
+                          .map(
+                            (
+                              size
+                            ) => (
+                              <span
+                                key={
+                                  size
+                                }
+                                className="rounded-md bg-white px-2 py-1 text-[9px] font-black"
+                              >
+                                {
+                                  size
+                                }
+                              </span>
+                            )
+                          )}
+
+                      </div>
+
+                    </div>
+
                   </Link>
 
-                </div>
-
-              </article>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* WHY */}
-      <section
-        id="about"
-        className="bg-[#0E1B2A] py-28 text-white"
-      >
-
-        <div className="mx-auto max-w-7xl px-6">
-
-          <p className="mb-3 text-sm font-bold text-[#F28C28]">
-            {t("whyEyebrow")}
-          </p>
-
-          <h2 className="mb-14 text-4xl font-black md:text-5xl">
-            {t("whyTitle")}
-          </h2>
-
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-
-            {advantages.map((item) => (
-              <article
-                key={item.number}
-                className="rounded-[24px] border border-white/10 bg-white/[0.04] p-7"
-              >
-
-                <p className="text-[#F28C28]">
-                  {item.number}
-                </p>
-
-                <h3 className="mt-5 text-2xl font-black">
-                  {item.title}
-                </h3>
-
-                <p className="mt-4 leading-7 text-white/60">
-                  {item.text}
-                </p>
-
-              </article>
-            ))}
+                </article>
+              )
+            )}
 
           </div>
 
@@ -691,40 +838,114 @@ export default async function Home({
 
       </section>
 
-      {/* PROCESS */}
-      <section
-        id="wholesale"
-        className="bg-white py-28"
-      >
+      {/* MERGED WHY + WHOLESALE + VOLUME */}
+      <section className="bg-[#0E1B2A] py-10 text-white md:py-12">
 
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <p className="mb-3 text-sm font-bold text-[#14757A]">
-            {t("processEyebrow")}
-          </p>
+          <div className="grid gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
 
-          <h2 className="mb-14 text-4xl font-black md:text-5xl">
-            {t("processTitle")}
-          </h2>
+            <div>
 
-          <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
+              <p className="text-[10px] font-black tracking-[0.1em] text-[#F28C28]">
+                {
+                  c.b2bEyebrow
+                }
+              </p>
 
-            {processSteps.map((step, index) => (
-              <div
-                key={step}
-                className="rounded-[22px] bg-[#F7F4EE] p-6"
-              >
+              <h2 className="mt-2 max-w-xl text-3xl font-black leading-tight md:text-4xl">
+                {
+                  c.b2bTitle
+                }
+              </h2>
 
-                <span className="font-black text-[#F28C28]">
-                  0{index + 1}
-                </span>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-white/55">
+                {
+                  c.b2bDescription
+                }
+              </p>
 
-                <h3 className="mt-4 font-black">
-                  {step}
-                </h3>
+              <div className="mt-5 flex flex-wrap gap-2">
+
+                <Link
+                  href={`/${currentLocale}/wholesale`}
+                  className="rounded-xl bg-[#F28C28] px-4 py-3 text-xs font-black text-[#0E1B2A]"
+                >
+                  {
+                    c.wholesale
+                  }
+                </Link>
+
+                <Link
+                  href={`/${currentLocale}/container-calculator`}
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-black text-white"
+                  style={{
+                    color:
+                      "#ffffff",
+                    WebkitTextFillColor:
+                      "#ffffff",
+                  }}
+                >
+                  {
+                    c.calculator
+                  }
+                </Link>
+
+                <Link
+                  href={`/${currentLocale}/guides`}
+                  className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-black text-white"
+                  style={{
+                    color:
+                      "#ffffff",
+                    WebkitTextFillColor:
+                      "#ffffff",
+                  }}
+                >
+                  {
+                    c.guides
+                  }
+                </Link>
 
               </div>
-            ))}
+
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+
+              {advantages.map(
+                (
+                  item
+                ) => (
+                  <div
+                    key={
+                      item.number
+                    }
+                    className="rounded-[16px] border border-white/10 bg-white/[0.045] p-4"
+                  >
+
+                    <span className="text-[9px] font-black text-[#F28C28]">
+                      {
+                        item.number
+                      }
+                    </span>
+
+                    <h3 className="mt-1.5 text-sm font-black sm:text-base">
+                      {
+                        item.title
+                      }
+                    </h3>
+
+                    <p className="mt-1.5 line-clamp-2 text-[11px] leading-5 text-white/45 sm:text-xs">
+                      {
+                        item.text
+                      }
+                    </p>
+
+                  </div>
+                )
+              )}
+
+            </div>
 
           </div>
 
@@ -732,42 +953,117 @@ export default async function Home({
 
       </section>
 
-      {/* VOLUME */}
-      <section className="bg-[#12304A] py-28 text-white">
+      {/* GUIDES — compact SEO/internal-link strip */}
+      <section className="bg-[#F2EFE8] py-9 md:py-10">
 
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+
+          <div className="mb-4">
+
+            <p className="text-[10px] font-black tracking-[0.1em] text-[#14757A]">
+              {
+                c.guideEyebrow
+              }
+            </p>
+
+            <h2 className="mt-1.5 text-2xl font-black">
+              {
+                c.guideTitle
+              }
+            </h2>
+
+          </div>
+
+          <div className="grid gap-2.5 md:grid-cols-3">
+
+            {tireGuides
+              .slice(
+                0,
+                3
+              )
+              .map(
+                (
+                  guide
+                ) => (
+                  <Link
+                    key={
+                      guide.slug
+                    }
+                    href={`/${currentLocale}/guides/${guide.slug}`}
+                    className="rounded-[16px] border border-black/5 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-sm"
+                  >
+
+                    <h3 className="text-sm font-black leading-6">
+                      {
+                        guide.title[
+                          currentLocale
+                        ]
+                      }
+                    </h3>
+
+                    <span className="mt-2 inline-block text-[10px] font-black text-[#14757A]">
+                      {
+                        c.read
+                      }{" "}
+                      →
+                    </span>
+
+                  </Link>
+                )
+              )}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* FINAL CTA — replaces the large homepage inquiry form */}
+      <section className="bg-[#F28C28] py-8 md:py-9">
+
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 sm:px-6 md:flex-row md:items-center md:justify-between">
 
           <div>
 
-            <p className="font-bold text-[#F28C28]">
-              {t("volumeEyebrow")}
-            </p>
-
-            <h2 className="mt-3 text-4xl font-black md:text-5xl">
-              {t("volumeTitle")}
+            <h2 className="text-2xl font-black text-[#0E1B2A] md:text-3xl">
+              {
+                c.finalTitle
+              }
             </h2>
 
-            <p className="mt-6 leading-8 text-white/65">
-              {t("volumeText")}
+            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-[#0E1B2A]/65">
+              {
+                c.finalText
+              }
             </p>
 
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex shrink-0 flex-wrap gap-2">
 
-            {[
-              t("containerOrders"),
-              t("mixedSizes"),
-              t("wholesalePricing"),
-              t("distributorSupply"),
-            ].map((item) => (
-              <div
-                key={item}
-                className="rounded-2xl border border-white/10 bg-white/5 p-7 text-center font-black"
-              >
-                {item}
-              </div>
-            ))}
+            <Link
+              href={`/${currentLocale}/quote`}
+              className="rounded-xl bg-[#0E1B2A] px-5 py-3 text-sm font-black text-white"
+              style={{
+                color:
+                  "#ffffff",
+                WebkitTextFillColor:
+                  "#ffffff",
+              }}
+            >
+              {
+                c.quote
+              }
+            </Link>
+
+            <Link
+              href={`/${currentLocale}/contact`}
+              className="rounded-xl border border-[#0E1B2A]/20 bg-white/35 px-5 py-3 text-sm font-black text-[#0E1B2A]"
+            >
+              {
+                c.contact
+              }
+            </Link>
 
           </div>
 
@@ -775,12 +1071,10 @@ export default async function Home({
 
       </section>
 
-      <InquiryForm
-        locale={currentLocale}
-      />
-
       <Footer
-        locale={currentLocale}
+        locale={
+          currentLocale
+        }
       />
 
     </main>
