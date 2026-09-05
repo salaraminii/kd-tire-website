@@ -1556,7 +1556,7 @@ export default function RfqBasket({
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3 text-[#0E1B2A] outline-none transition placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
+    "mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-3.5 py-2.5 text-sm font-medium text-[#0E1B2A] outline-none transition placeholder:font-normal placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:bg-white focus:ring-4 focus:ring-[#F28C28]/10";
 
   const utilizationTone =
     containerPlan
@@ -2640,36 +2640,72 @@ export default function RfqBasket({
 
           </div>
 
-          <div id="buyer-information" className="scroll-mt-24 mt-3.5 rounded-[22px] border border-black/5 bg-white p-5 shadow-[0_16px_52px_rgba(14,27,42,0.06)] md:p-6">
+          <div
+            id="buyer-information"
+            className="scroll-mt-24 mt-3.5 overflow-hidden rounded-[24px] border border-black/5 bg-white shadow-[0_18px_58px_rgba(14,27,42,0.07)]"
+          >
 
-            <div className="max-w-3xl">
+            <div className="border-b border-[#0E1B2A]/6 bg-gradient-to-l from-[#F7F4EE] via-white to-white px-5 py-5 md:px-7">
 
-              <p className="text-sm font-black text-[#14757A]">
-                KD TIRE
-              </p>
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 
-              <h2 className="mt-1.5 text-2xl font-black md:text-3xl">
-                {t.formTitle}
-              </h2>
+                <div>
 
-              <div className="mt-3 flex flex-wrap gap-2">
+                  <p className="text-[10px] font-black tracking-[0.14em] text-[#14757A]">
+                    KD TIRE
+                  </p>
 
-                <span className="rounded-full bg-[#F7F4EE] px-4 py-2 text-xs font-black text-[#0E1B2A]">
-                  {items.length} {t.differentItems}
-                </span>
+                  <h2 className="mt-1.5 text-2xl font-black md:text-3xl">
+                    {t.formTitle}
+                  </h2>
 
-                <span className="rounded-full bg-[#FFF0D8] px-4 py-2 text-xs font-black text-[#9A4C00]">
-                  {totalQuantity} {t.pcs}
-                </span>
+                  <p className="mt-1.5 max-w-2xl text-xs leading-6 text-[#6F7782] md:text-sm">
+                    {t.description}
+                  </p>
 
-                {containerPlan && (
-                  <span
-                    dir="ltr"
-                    className="rounded-full bg-[#EAF5F2] px-4 py-2 text-xs font-black text-[#14757A]"
-                  >
-                    {containerPlan.containers} × {containerPlan.containerType}
-                  </span>
-                )}
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+
+                  <div className="rounded-xl border border-[#0E1B2A]/8 bg-white px-3.5 py-2.5 shadow-sm">
+                    <p className="text-[9px] font-bold text-[#8A94A1]">
+                      {t.differentItems}
+                    </p>
+                    <p
+                      dir="ltr"
+                      className="mt-0.5 text-left text-base font-black text-[#0E1B2A]"
+                    >
+                      {items.length}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-[#F28C28]/20 bg-[#FFF7ED] px-3.5 py-2.5 shadow-sm">
+                    <p className="text-[9px] font-bold text-[#9A6B3D]">
+                      {t.totalTires}
+                    </p>
+                    <p
+                      dir="ltr"
+                      className="mt-0.5 text-left text-base font-black text-[#F28C28]"
+                    >
+                      {totalQuantity}
+                    </p>
+                  </div>
+
+                  {containerPlan && (
+                    <div className="rounded-xl border border-[#14757A]/15 bg-[#EAF5F2] px-3.5 py-2.5 shadow-sm">
+                      <p className="text-[9px] font-bold text-[#14757A]/70">
+                        {t.containerPlanning}
+                      </p>
+                      <p
+                        dir="ltr"
+                        className="mt-0.5 text-left text-sm font-black text-[#14757A]"
+                      >
+                        {containerPlan.containers} × {containerPlan.containerType}
+                      </p>
+                    </div>
+                  )}
+
+                </div>
 
               </div>
 
@@ -2677,109 +2713,142 @@ export default function RfqBasket({
 
             <form
               onSubmit={handleSubmit}
-              className="mt-4 grid gap-3.5 md:grid-cols-2"
+              className="p-5 md:p-7"
             >
 
-              <label className="text-sm font-bold">
-                {t.company}
+              <div className="grid gap-4 md:grid-cols-2">
 
-                <input
-                  name="company"
-                  className={inputClass}
-                  placeholder={t.companyPlaceholder}
-                />
-              </label>
+                <label className="block rounded-2xl border border-[#0E1B2A]/7 bg-[#FBFBFC] p-3.5">
+                  <span className="flex items-center justify-between gap-2 text-xs font-black text-[#0E1B2A]">
+                    {t.company}
+                    <span className="text-[9px] font-medium text-[#98A1AC]">B2B</span>
+                  </span>
 
-              <label className="text-sm font-bold">
-                {t.name} *
+                  <input
+                    name="company"
+                    autoComplete="organization"
+                    className={inputClass}
+                    placeholder={t.companyPlaceholder}
+                  />
+                </label>
 
-                <input
-                  required
-                  name="name"
-                  className={inputClass}
-                  placeholder={t.namePlaceholder}
-                />
-              </label>
+                <label className="block rounded-2xl border border-[#0E1B2A]/7 bg-[#FBFBFC] p-3.5">
+                  <span className="flex items-center gap-1.5 text-xs font-black text-[#0E1B2A]">
+                    {t.name}
+                    <span className="text-[#F28C28]">*</span>
+                  </span>
 
-              <label className="text-sm font-bold">
-                {t.email} *
+                  <input
+                    required
+                    name="name"
+                    autoComplete="name"
+                    className={inputClass}
+                    placeholder={t.namePlaceholder}
+                  />
+                </label>
 
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  dir="ltr"
-                  className={inputClass}
-                  placeholder={t.emailPlaceholder}
-                />
-              </label>
+                <label className="block rounded-2xl border border-[#0E1B2A]/7 bg-[#FBFBFC] p-3.5">
+                  <span className="flex items-center gap-1.5 text-xs font-black text-[#0E1B2A]">
+                    {t.email}
+                    <span className="text-[#F28C28]">*</span>
+                  </span>
 
-              <label className="text-sm font-bold">
-                {t.phone}
+                  <input
+                    required
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    dir="ltr"
+                    className={inputClass}
+                    placeholder={t.emailPlaceholder}
+                  />
+                </label>
 
-                <input
-                  name="phone"
-                  dir="ltr"
-                  className={inputClass}
-                  placeholder={t.phonePlaceholder}
-                />
-              </label>
+                <label className="block rounded-2xl border border-[#0E1B2A]/7 bg-[#FBFBFC] p-3.5">
+                  <span className="text-xs font-black text-[#0E1B2A]">
+                    {t.phone}
+                  </span>
 
-              <label className="text-sm font-bold md:col-span-2">
-                {t.destination}
+                  <input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    dir="ltr"
+                    className={inputClass}
+                    placeholder={t.phonePlaceholder}
+                  />
+                </label>
 
-                <input
-                  name="destination"
-                  className={inputClass}
-                  placeholder={t.destinationPlaceholder}
-                />
-              </label>
+                <label className="block rounded-2xl border border-[#0E1B2A]/7 bg-[#FBFBFC] p-3.5 md:col-span-2">
+                  <span className="text-xs font-black text-[#0E1B2A]">
+                    {t.destination}
+                  </span>
 
-              <label className="text-sm font-bold md:col-span-2">
-                {t.message}
+                  <input
+                    name="destination"
+                    autoComplete="country-name"
+                    className={inputClass}
+                    placeholder={t.destinationPlaceholder}
+                  />
+                </label>
 
-                <textarea
-                  name="message"
-                  rows={4}
-                  className={`${inputClass} resize-none`}
-                  placeholder={t.messagePlaceholder}
-                />
-              </label>
+                <label className="block rounded-2xl border border-[#0E1B2A]/7 bg-[#FBFBFC] p-3.5 md:col-span-2">
+                  <span className="text-xs font-black text-[#0E1B2A]">
+                    {t.message}
+                  </span>
 
-              <div className="md:col-span-2">
+                  <textarea
+                    name="message"
+                    rows={3}
+                    className={`${inputClass} resize-none`}
+                    placeholder={t.messagePlaceholder}
+                  />
+                </label>
+
+              </div>
+
+              <div className="mt-5 border-t border-[#0E1B2A]/7 pt-5">
 
                 {hasMismatch &&
                   !allowMismatchSubmit && (
-                    <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
+                    <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-bold text-red-700">
                       {t.reviewWarning}
                     </div>
                   )}
 
                 {status ===
                   "error" && (
-                  <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
+                  <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-bold text-red-700">
                     {t.error}
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={
-                    status ===
-                      "sending" ||
-                    (items.length ===
-                      0 &&
-                      !containerPlan) ||
-                    (hasMismatch &&
-                      !allowMismatchSubmit)
-                  }
-                  className="w-full rounded-xl bg-[#F28C28] px-7 py-4 font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {status ===
-                  "sending"
-                    ? t.sending
-                    : t.submit}
-                </button>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
+                  <p className="max-w-xl text-[11px] leading-5 text-[#7A8592]">
+                    {t.description}
+                  </p>
+
+                  <button
+                    type="submit"
+                    disabled={
+                      status ===
+                        "sending" ||
+                      (items.length ===
+                        0 &&
+                        !containerPlan) ||
+                      (hasMismatch &&
+                        !allowMismatchSubmit)
+                    }
+                    className="min-h-[50px] shrink-0 rounded-xl bg-[#F28C28] px-7 py-3 text-sm font-black text-[#0E1B2A] shadow-[0_12px_28px_rgba(242,140,40,0.2)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    {status ===
+                    "sending"
+                      ? t.sending
+                      : t.submit}
+                  </button>
+
+                </div>
 
               </div>
 
