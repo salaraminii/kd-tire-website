@@ -48,7 +48,7 @@ export async function generateMetadata({
   const metadata = {
     fa: {
       title:
-        `${SITE_CONFIG.brandName} | فروش عمده و تأمین لاستیک کامیون`,
+        `${SITE_CONFIG.brandNameFa} | ${SITE_CONFIG.brandName} | فروش عمده و تأمین لاستیک کامیون`,
       description:
         "کاتالوگ و تأمین عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری؛ بررسی برند، سایز، محور، مشخصات فنی و ارسال درخواست قیمت.",
       locale: "fa_IR",
@@ -252,7 +252,7 @@ export default async function Home({
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     name: SITE_CONFIG.brandName,
-    alternateName: "RAHVAR TIRE",
+    alternateName: [SITE_CONFIG.brandNameFa, "RAHVAR TIRE"],
     url: siteUrl,
     description: t("heroDescription"),
   };
@@ -262,7 +262,7 @@ export default async function Home({
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     name: SITE_CONFIG.brandName,
-    alternateName: "RAHVAR TIRE",
+    alternateName: [SITE_CONFIG.brandNameFa, "RAHVAR TIRE"],
     url: siteUrl,
     publisher: {
       "@id": `${siteUrl}/#organization`,
@@ -294,9 +294,9 @@ export default async function Home({
       <Header />
 
       {/* HERO */}
-      <section className="bg-[#071421] pt-[88px] text-white">
+      <section className="bg-[#071421] pt-[66px] text-white sm:pt-[74px]">
 
-        <div className="relative min-h-[560px] overflow-hidden md:min-h-[660px]">
+        <div className="relative min-h-[510px] overflow-hidden sm:min-h-[560px] md:min-h-[640px]">
 
           <Image
             src="/images/hero/kd-tire-hero-bright.png"
@@ -308,12 +308,12 @@ export default async function Home({
           />
 
           {/* Darken only the text side, keep the truck bright and visible */}
-          <div className="absolute inset-0 bg-gradient-to-l from-[#071421]/98 via-[#071421]/78 to-transparent" />
+          <div className="absolute inset-0 bg-[#071421]/28 sm:bg-transparent sm:bg-gradient-to-l sm:from-[#071421]/98 sm:via-[#071421]/78 sm:to-transparent" />
 
           {/* Very light bottom fade for a clean transition into the trust bar */}
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071421]/35 to-transparent" />
 
-          <div className="relative z-10 mx-auto flex min-h-[560px] max-w-7xl items-center px-5 py-10 sm:px-6 md:min-h-[660px] md:py-14">
+          <div className="relative z-10 mx-auto flex min-h-[510px] max-w-7xl items-center px-5 py-8 sm:min-h-[560px] sm:px-6 sm:py-10 md:min-h-[640px] md:py-12">
 
             <div
               className={`w-full max-w-[700px] ${
@@ -323,11 +323,17 @@ export default async function Home({
               }`}
             >
 
-              <p className="mb-5 text-sm font-black tracking-[0.08em] text-[#F28C28]">
+              <p className="mb-3 text-xs font-black tracking-[0.06em] text-[#F28C28] sm:mb-5 sm:text-sm sm:tracking-[0.08em]">
                 {t("heroEyebrow")}
               </p>
 
-              <h1 className="text-5xl font-black leading-[1.12] text-white md:text-6xl xl:text-7xl">
+              {currentLocale === "fa" && (
+                <p className="-mt-1 mb-3 text-[11px] font-bold tracking-[0.03em] text-white/55 sm:mb-4">
+                  RAHVAR TIRE · {SITE_CONFIG.brandNameFa}
+                </p>
+              )}
+
+              <h1 className="text-[38px] font-black leading-[1.16] text-white min-[390px]:text-[42px] sm:text-5xl md:text-6xl xl:text-7xl">
                 {t("heroTitle1")}
 
                 <br />
@@ -335,28 +341,22 @@ export default async function Home({
                 {t("heroTitle2")}
               </h1>
 
-              <p className="mt-4 max-w-[680px] text-[15px] leading-7 text-white/82 sm:mt-6 sm:text-lg sm:leading-8">
+              <p className="mt-4 max-w-[620px] text-[14px] leading-7 text-white/80 sm:mt-5 sm:text-base sm:leading-8 md:text-lg">
                 {t("heroDescription")}
               </p>
 
-              <div
-                className={`mt-9 flex flex-wrap gap-4 ${
-                  currentLocale === "en"
-                    ? "justify-start"
-                    : "justify-start"
-                }`}
-              >
+              <div className="mt-6 grid max-w-[520px] grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:mt-8">
 
                 <Link
                   href={`/${currentLocale}/contact`}
-                  className="inline-flex min-h-[50px] items-center justify-center rounded-xl bg-[#F28C28] px-6 text-sm font-black sm:min-h-[56px] sm:rounded-2xl sm:px-8 sm:text-base text-[#0E1B2A] shadow-[0_14px_34px_rgba(242,140,40,0.20)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#F28C28] px-5 text-sm font-black sm:min-h-[54px] sm:px-7 sm:text-base text-[#0E1B2A] shadow-[0_14px_34px_rgba(242,140,40,0.20)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
                 >
                   {t("quote")}
                 </Link>
 
                 <Link
                   href={`/${currentLocale}/products`}
-                  className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-white/25 bg-[#071421]/20 px-6 text-sm font-black sm:min-h-[56px] sm:rounded-2xl sm:px-8 sm:text-base text-white backdrop-blur-sm transition hover:bg-white/10"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/25 bg-[#071421]/35 px-5 text-sm font-black sm:min-h-[54px] sm:px-7 sm:text-base text-white backdrop-blur-sm transition hover:bg-white/10"
                 >
                   {t("viewProducts")}
                 </Link>

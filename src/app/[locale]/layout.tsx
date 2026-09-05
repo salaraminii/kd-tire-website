@@ -36,7 +36,7 @@ function getLocaleMetadata(locale: Locale) {
   }
 
   return {
-    title: `${SITE_CONFIG.brandName} | فروش عمده لاستیک کامیون`,
+    title: `${SITE_CONFIG.brandNameFa} | ${SITE_CONFIG.brandName} | فروش عمده لاستیک کامیون`,
     description:
       `${SITE_CONFIG.brandName} تأمین‌کننده و فروشنده عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری با تمرکز بر تأمین مطمئن، قیمت رقابتی و حمل بین‌المللی.`,
     locale: "fa_IR",

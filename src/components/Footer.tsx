@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {SITE_CONFIG} from "@/config/site";
 import {
@@ -93,28 +94,53 @@ export default async function Footer({
 
             <Link
               href={`/${currentLocale}`}
-              className="inline-block text-2xl font-black tracking-tight"
+              className="inline-flex items-center gap-2.5"
+              aria-label={SITE_CONFIG.brandName}
             >
-              <span
-                style={{
-                  color: "#ffffff",
-                  WebkitTextFillColor:
-                    "#ffffff",
-                }}
-              >
-                RAHVAR
-              </span>
 
-              <span
-                className="ms-1"
-                style={{
-                  color: "#F28C28",
-                  WebkitTextFillColor:
-                    "#F28C28",
-                }}
-              >
-                TIRE
-              </span>
+              <Image
+                src="/images/brand/rahvar-tire-mark.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-xl object-cover"
+              />
+
+              <div>
+
+                <div className="text-xl font-black tracking-tight">
+
+                  <span
+                    style={{
+                      color: "#ffffff",
+                      WebkitTextFillColor:
+                        "#ffffff",
+                    }}
+                  >
+                    RAHVAR
+                  </span>
+
+                  <span
+                    className="ms-1"
+                    style={{
+                      color: "#F28C28",
+                      WebkitTextFillColor:
+                        "#F28C28",
+                    }}
+                  >
+                    TIRE
+                  </span>
+
+                </div>
+
+                {currentLocale === "fa" && (
+                  <p className="mt-1 text-[11px] font-bold text-white/45">
+                    {SITE_CONFIG.brandNameFa}
+                  </p>
+                )}
+
+              </div>
+
             </Link>
 
             <p className="mt-5 max-w-xs leading-7 text-white/50">

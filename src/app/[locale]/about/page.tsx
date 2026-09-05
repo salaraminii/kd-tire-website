@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {SITE_CONFIG} from "@/config/site";
 import Link from "next/link";
 
 import Header from "@/components/Header";
@@ -276,6 +277,11 @@ export default async function AboutPage({
           <p className="text-sm font-black text-[#F28C28]">
             KD TIRE
           </p>
+            {currentLocale === "fa" && (
+              <p className="mt-2 text-xs font-bold text-white/55">
+                RAHVAR TIRE · {SITE_CONFIG.brandNameFa}
+              </p>
+            )}
 
           <h2 className="mt-3 text-3xl font-black md:text-4xl">
             {t.valuesTitle}

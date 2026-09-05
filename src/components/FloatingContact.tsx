@@ -105,7 +105,7 @@ export default function FloatingContact({
   return (
     <>
       <div
-        className="fixed bottom-5 left-5 z-[70] sm:bottom-7 sm:left-7"
+        className="fixed bottom-4 left-4 z-[70] sm:bottom-7 sm:left-7"
         dir={
           locale === "en"
             ? "ltr"
@@ -119,7 +119,7 @@ export default function FloatingContact({
 
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#F28C28]">
-                  KD TIRE
+                  RAHVAR TIRE
                 </p>
 
                 <h3 className="mt-0.5 text-base font-black">
@@ -196,9 +196,9 @@ export default function FloatingContact({
             onClick={() =>
               setOpen(true)
             }
-            className="flex min-h-[48px] items-center gap-2.5 rounded-xl border border-white/10 bg-[#0B1622] px-3.5 py-2.5 font-black text-white shadow-[0_16px_50px_rgba(0,0,0,0.28)] transition hover:-translate-y-0.5 hover:bg-[#132536]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#0B1622] p-0 font-black text-white shadow-[0_14px_40px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:bg-[#132536] sm:min-h-[48px] sm:w-auto sm:gap-2.5 sm:px-3.5 sm:py-2.5"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F28C28] text-[#0E1B2A]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F28C28] text-[#0E1B2A] sm:h-8 sm:w-8">
               <PhoneIcon />
             </span>
 

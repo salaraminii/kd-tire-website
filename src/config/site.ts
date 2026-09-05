@@ -17,6 +17,11 @@ export const SITE_CONFIG = {
       .NEXT_PUBLIC_BRAND_NAME ||
     "RAHVAR TIRE",
 
+  brandNameFa:
+    process.env
+      .NEXT_PUBLIC_BRAND_NAME_FA ||
+    "راهور تایر",
+
   brandMark:
     process.env
       .NEXT_PUBLIC_BRAND_MARK ||
