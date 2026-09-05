@@ -36,6 +36,8 @@ export default async function Footer({
         "کاتالوگ محصولات",
       brands:
         "برندها",
+      guides:
+        "راهنماها",
       calculator:
         "محاسبه کانتینر",
       quote:
@@ -49,6 +51,8 @@ export default async function Footer({
         "Product Catalogue",
       brands:
         "Brands",
+      guides:
+        "Guides",
       calculator:
         "Container Calculator",
       quote:
@@ -62,6 +66,8 @@ export default async function Footer({
         "كتالوج المنتجات",
       brands:
         "العلامات التجارية",
+      guides:
+        "الأدلة",
       calculator:
         "حاسبة الحاويات",
       quote:
@@ -158,6 +164,13 @@ export default async function Footer({
                 className="transition hover:text-[#F28C28]"
               >
                 {l.brands}
+              </Link>
+
+              <Link
+                href={`/${currentLocale}/guides`}
+                className="transition hover:text-[#F28C28]"
+              >
+                {l.guides}
               </Link>
 
               <Link

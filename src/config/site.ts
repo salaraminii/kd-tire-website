@@ -3,7 +3,7 @@ export type SiteLocale =
   | "en"
   | "ar";
 
-function getSiteUrl() {
+function resolveSiteUrl() {
   return (
     process.env
       .NEXT_PUBLIC_SITE_URL ||
@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
     "KDTIRE",
 
   siteUrl:
-    getSiteUrl(),
+    resolveSiteUrl(),
 
   businessType:
     "B2B Truck Tire Supply",

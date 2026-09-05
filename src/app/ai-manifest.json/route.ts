@@ -38,6 +38,8 @@ export function GET() {
         `${siteUrl}/en/products`,
       brands:
         `${siteUrl}/en/brands`,
+      guides:
+        `${siteUrl}/en/guides`,
       calculator:
         `${siteUrl}/en/container-calculator`,
       wholesale:

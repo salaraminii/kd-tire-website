@@ -5,6 +5,9 @@ import type {
 import {
   tirePatterns,
 } from "@/data/tires";
+import {
+  tireGuides,
+} from "@/data/guides";
 import {SITE_CONFIG} from "@/config/site";
 
 
@@ -34,6 +37,12 @@ export default function sitemap():
     },
     {
       path: "/brands",
+      priority: 0.9,
+      changeFrequency:
+        "weekly" as const,
+    },
+    {
+      path: "/guides",
       priority: 0.9,
       changeFrequency:
         "weekly" as const,
@@ -93,6 +102,21 @@ export default function sitemap():
 
         priority:
           page.priority,
+      });
+    }
+
+    for (
+      const guide of tireGuides
+    ) {
+      pages.push({
+        url:
+          `${siteUrl}/${locale}/guides/${guide.slug}`,
+
+        changeFrequency:
+          "monthly",
+
+        priority:
+          0.85,
       });
     }
 

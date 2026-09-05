@@ -41,6 +41,7 @@ ${siteUrl}
 ## Main resources
 - Truck tire catalogue: ${siteUrl}/en/products
 - Brands: ${siteUrl}/en/brands
+- Truck tire guides: ${siteUrl}/en/guides
 - Container calculator: ${siteUrl}/en/container-calculator
 - Wholesale process: ${siteUrl}/en/wholesale
 - About: ${siteUrl}/en/about

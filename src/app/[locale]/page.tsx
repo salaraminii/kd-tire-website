@@ -300,7 +300,7 @@ export default async function Home({
 
           <Image
             src="/images/hero/kd-tire-hero-bright.png"
-            alt=`${SITE_CONFIG.brandName} wholesale truck tire supply`
+            alt={`${SITE_CONFIG.brandName} wholesale truck tire supply`}
             fill
             priority
             sizes="100vw"
