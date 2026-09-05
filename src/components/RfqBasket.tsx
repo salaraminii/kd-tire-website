@@ -2376,16 +2376,16 @@ export default function RfqBasket({
 
                                 </div>
 
-                                <div className="mt-2.5 rounded-xl border border-[#0E1B2A]/8 bg-[#FBFBFC] px-3.5 py-2.5">
+                                <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
                                   <p className="text-[9px] font-black uppercase tracking-[0.08em] text-[#95A0AC]">
                                     {t.reference}
                                   </p>
 
                                   <p
                                     dir="ltr"
-                                    className="mt-1 break-all text-left text-[12px] font-bold leading-5 text-[#5C6672]"
+                                    className="inline-flex max-w-full rounded-lg border border-[#0E1B2A]/8 bg-[#FBFBFC] px-3 py-1.5 text-left text-[12px] font-bold leading-5 text-[#5C6672] shadow-[0_1px_2px_rgba(14,27,42,0.04)]"
                                   >
-                                    {item.productRef}
+                                    <span className="break-all">{item.productRef}</span>
                                   </p>
                                 </div>
 
