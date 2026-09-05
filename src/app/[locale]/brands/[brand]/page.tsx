@@ -133,7 +133,7 @@ export async function generateMetadata({
   if (!brandName) {
     return {
       title:
-        "Brand Not Found | KD Tire",
+        "Brand Not Found | RAHVAR TIRE",
 
       robots: {
         index: false,
@@ -144,17 +144,17 @@ export async function generateMetadata({
 
   const description =
     currentLocale === "fa"
-      ? `مدل‌ها، سایزها و مشخصات لاستیک کامیون ${brandName} را برای فروش و سفارش عمده در KD Tire بررسی کنید.`
+      ? `مدل‌ها، سایزها و مشخصات لاستیک کامیون ${brandName} را برای فروش و سفارش عمده در RAHVAR TIRE بررسی کنید.`
       : currentLocale === "ar"
-        ? `استعرض موديلات ومقاسات ومواصفات إطارات الشاحنات ${brandName} لطلبات الجملة عبر KD Tire.`
-        : `Explore ${brandName} truck tire patterns, sizes and technical variants available for wholesale supply through KD Tire.`;
+        ? `استعرض موديلات ومقاسات ومواصفات إطارات الشاحنات ${brandName} لطلبات الجملة عبر RAHVAR TIRE.`
+        : `Explore ${brandName} truck tire patterns, sizes and technical variants available for wholesale supply through RAHVAR TIRE.`;
 
   const title =
     currentLocale === "fa"
-      ? `لاستیک کامیون ${brandName} | KD Tire`
+      ? `لاستیک کامیون ${brandName} | RAHVAR TIRE`
       : currentLocale === "ar"
-        ? `إطارات الشاحنات ${brandName} | KD Tire`
-        : `${brandName} Truck Tires | KD Tire`;
+        ? `إطارات الشاحنات ${brandName} | RAHVAR TIRE`
+        : `${brandName} Truck Tires | RAHVAR TIRE`;
 
   const normalizedBrand =
     brandName.toLowerCase();
@@ -187,7 +187,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: "RAHVAR TIRE",
       title,
       description,
       url:
@@ -205,7 +205,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt:
-            `${brandName} truck tires at KD Tire`,
+            `${brandName} truck tires at RAHVAR TIRE`,
         },
       ],
     },

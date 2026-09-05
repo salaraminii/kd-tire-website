@@ -29,21 +29,21 @@ export async function generateMetadata({
 
   const metadata = {
     fa: {
-      title: "تماس با KD Tire | استعلام قیمت لاستیک کامیون",
+      title: "تماس با RAHVAR TIRE | استعلام قیمت لاستیک کامیون",
       description:
-        "برای دریافت قیمت عمده لاستیک کامیون، شرایط سفارش و همکاری تجاری با KD Tire تماس بگیرید.",
+        "برای دریافت قیمت عمده لاستیک کامیون، شرایط سفارش و همکاری تجاری با RAHVAR TIRE تماس بگیرید.",
     },
 
     en: {
-      title: "Contact KD Tire | Wholesale Truck Tire Inquiry",
+      title: "Contact RAHVAR TIRE | Wholesale Truck Tire Inquiry",
       description:
-        "Contact KD Tire for wholesale truck tire pricing, commercial orders and distributor supply inquiries.",
+        "Contact RAHVAR TIRE for wholesale truck tire pricing, commercial orders and distributor supply inquiries.",
     },
 
     ar: {
-      title: "اتصل بـ KD Tire | طلب أسعار إطارات الشاحنات",
+      title: "اتصل بـ RAHVAR TIRE | طلب أسعار إطارات الشاحنات",
       description:
-        "تواصل مع KD Tire للحصول على أسعار الجملة وطلبات إطارات الشاحنات والتعاون التجاري.",
+        "تواصل مع RAHVAR TIRE للحصول على أسعار الجملة وطلبات إطارات الشاحنات والتعاون التجاري.",
     },
   };
 
@@ -69,7 +69,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: "RAHVAR TIRE",
       title: seo.title,
       description: seo.description,
       url: `/${currentLocale}/contact`,
@@ -90,7 +90,7 @@ export async function generateMetadata({
           url: "/images/hero/kd-tire-hero-bright.png",
           width: 1200,
           height: 630,
-          alt: "KD Tire wholesale truck tire supply",
+          alt: "RAHVAR TIRE wholesale truck tire supply",
         },
       ],
     },

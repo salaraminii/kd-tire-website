@@ -56,7 +56,7 @@ const text = {
     eyebrow: "درخواست قیمت عمده",
     title: "لیست درخواست قیمت شما",
     description:
-      "محصولات و مشخصات مورد نیاز را بررسی کنید، تعداد هر مورد را مشخص کنید و همه را در یک درخواست قیمت برای KD Tire ارسال کنید.",
+      "محصولات و مشخصات مورد نیاز را بررسی کنید، تعداد هر مورد را مشخص کنید و همه را در یک درخواست قیمت برای RAHVAR TIRE ارسال کنید.",
 
     emptyTitle: "لیست درخواست قیمت خالی است",
     emptyText:
@@ -113,7 +113,7 @@ const text = {
     quickFillHelp: "درصد مورد نظر را انتخاب کنید تا تعداد سفارش بر اساس ظرفیت کانتینر آخر به‌صورت خودکار تنظیم شود.",
     fullCapacity: "پر کامل",
     optimizationTitle: "پیشنهاد بهینه‌سازی کانتینر",
-    optimizationHelp: "KD Tire نزدیک‌ترین حالت به ظرفیت کامل کانتینر را بر اساس Quantity فعلی پیشنهاد می‌دهد.",
+    optimizationHelp: "RAHVAR TIRE نزدیک‌ترین حالت به ظرفیت کامل کانتینر را بر اساس Quantity فعلی پیشنهاد می‌دهد.",
     alreadyOptimized: "این برنامه از نظر ظرفیت کانتینر بهینه است.",
     alreadyOptimizedHelp: "کانتینر آخر 100٪ پر است و فضای خالی ثبت نشده است.",
     recommended: "پیشنهاد بهتر",
@@ -176,7 +176,7 @@ const text = {
     eyebrow: "Wholesale RFQ",
     title: "Your Quote Request",
     description:
-      "Review the required tire variants, set quantities and send the complete request to KD Tire in one wholesale inquiry.",
+      "Review the required tire variants, set quantities and send the complete request to RAHVAR TIRE in one wholesale inquiry.",
 
     emptyTitle: "Your quote request is empty",
     emptyText:
@@ -234,7 +234,7 @@ const text = {
     quickFillHelp: "Choose a target utilization and the planned quantity will be adjusted automatically for the last container.",
     fullCapacity: "Full",
     optimizationTitle: "Container Optimization Suggestion",
-    optimizationHelp: "KD Tire suggests the nearest full-container quantity based on the current planned quantity.",
+    optimizationHelp: "RAHVAR TIRE suggests the nearest full-container quantity based on the current planned quantity.",
     alreadyOptimized: "This container plan is already optimized.",
     alreadyOptimizedHelp: "The last container is 100% utilized with no free capacity.",
     recommended: "Best Suggestion",
@@ -297,7 +297,7 @@ const text = {
     eyebrow: "طلب سعر بالجملة",
     title: "قائمة طلب السعر",
     description:
-      "راجع الإطارات المطلوبة وحدد كمية كل خيار ثم أرسل جميع المنتجات في طلب واحد إلى KD Tire.",
+      "راجع الإطارات المطلوبة وحدد كمية كل خيار ثم أرسل جميع المنتجات في طلب واحد إلى RAHVAR TIRE.",
 
     emptyTitle: "قائمة طلب السعر فارغة",
     emptyText:
@@ -354,7 +354,7 @@ const text = {
     quickFillHelp: "اختر نسبة الاستخدام ليتم تعديل الكمية المخططة تلقائيًا حسب سعة الحاوية الأخيرة.",
     fullCapacity: "ممتلئة",
     optimizationTitle: "اقتراح تحسين الحاوية",
-    optimizationHelp: "تقترح KD Tire أقرب كمية للوصول إلى حاوية ممتلئة بناءً على الكمية الحالية.",
+    optimizationHelp: "تقترح RAHVAR TIRE أقرب كمية للوصول إلى حاوية ممتلئة بناءً على الكمية الحالية.",
     alreadyOptimized: "خطة الحاوية محسّنة بالفعل.",
     alreadyOptimizedHelp: "الحاوية الأخيرة مستخدمة بنسبة 100٪ ولا توجد سعة فارغة.",
     recommended: "الاقتراح الأفضل",

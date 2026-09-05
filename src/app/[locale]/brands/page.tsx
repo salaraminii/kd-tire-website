@@ -25,7 +25,7 @@ function getLocale(locale: string): TireLocale {
 const content = {
   fa: {
     eyebrow: "برندهای لاستیک کامیون",
-    title: "برندهای موجود در KD Tire",
+    title: "برندهای موجود در RAHVAR TIRE",
     description:
       "برندهای لاستیک کامیون موجود برای سفارش‌های عمده را بررسی کنید و مدل‌ها، سایزها و Variantهای هر برند را مشاهده کنید.",
     brands: "برند",
@@ -38,7 +38,7 @@ const content = {
 
   en: {
     eyebrow: "Truck Tire Brands",
-    title: "Brands Available at KD Tire",
+    title: "Brands Available at RAHVAR TIRE",
     description:
       "Explore truck tire brands available for wholesale supply and review their patterns, sizes and technical variants.",
     brands: "Brands",
@@ -51,7 +51,7 @@ const content = {
 
   ar: {
     eyebrow: "علامات إطارات الشاحنات",
-    title: "العلامات المتاحة لدى KD Tire",
+    title: "العلامات المتاحة لدى RAHVAR TIRE",
     description:
       "استعرض علامات إطارات الشاحنات المتاحة لطلبات الجملة وشاهد الأنماط والمقاسات والخيارات الفنية لكل علامة.",
     brands: "علامة",
@@ -73,10 +73,10 @@ export async function generateMetadata({
 
   const title =
     currentLocale === "fa"
-      ? "برندهای لاستیک کامیون | KD Tire"
+      ? "برندهای لاستیک کامیون | RAHVAR TIRE"
       : currentLocale === "ar"
-        ? "علامات إطارات الشاحنات | KD Tire"
-        : "Truck Tire Brands | KD Tire";
+        ? "علامات إطارات الشاحنات | RAHVAR TIRE"
+        : "Truck Tire Brands | RAHVAR TIRE";
 
   return {
     title: {
@@ -99,7 +99,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: "RAHVAR TIRE",
       title: title,
       description: t.description,
       url: `/${currentLocale}/brands`,
@@ -120,7 +120,7 @@ export async function generateMetadata({
           url: "/images/hero/kd-tire-hero-bright.png",
           width: 1200,
           height: 630,
-          alt: "KD Tire wholesale truck tire supply",
+          alt: "RAHVAR TIRE wholesale truck tire supply",
         },
       ],
     },

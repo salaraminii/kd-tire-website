@@ -28,7 +28,7 @@ const content = {
       "تأمین لاستیک کامیون برای فروشندگان و ناوگان‌های تجاری",
 
     intro:
-      "KD Tire برای سفارش‌های عمده، تأمین فروشندگان، توزیع‌کنندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری طراحی شده است.",
+      "RAHVAR TIRE برای سفارش‌های عمده، تأمین فروشندگان، توزیع‌کنندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری طراحی شده است.",
 
     processTitle:
       "فرآیند سفارش عمده",
@@ -68,7 +68,7 @@ const content = {
       "Truck Tire Supply for Distributors and Commercial Fleets",
 
     intro:
-      "KD Tire supports wholesale orders for distributors, transport companies, dealers and commercial fleets.",
+      "RAHVAR TIRE supports wholesale orders for distributors, transport companies, dealers and commercial fleets.",
 
     processTitle:
       "Wholesale Order Process",
@@ -108,7 +108,7 @@ const content = {
       "توريد إطارات الشاحنات للموزعين والأساطيل التجارية",
 
     intro:
-      "تدعم KD Tire طلبات الجملة للموزعين وشركات النقل والتجار والأساطيل التجارية.",
+      "تدعم RAHVAR TIRE طلبات الجملة للموزعين وشركات النقل والتجار والأساطيل التجارية.",
 
     processTitle:
       "عملية طلب الجملة",
@@ -154,10 +154,10 @@ export async function generateMetadata({
   return {
     title:
       currentLocale === "fa"
-        ? "فروش عمده لاستیک کامیون | KD Tire"
+        ? "فروش عمده لاستیک کامیون | RAHVAR TIRE"
         : currentLocale === "ar"
-          ? "بيع إطارات الشاحنات بالجملة | KD Tire"
-          : "Wholesale Truck Tire Supply | KD Tire",
+          ? "بيع إطارات الشاحنات بالجملة | RAHVAR TIRE"
+          : "Wholesale Truck Tire Supply | RAHVAR TIRE",
 
     description: t.intro,
 

@@ -136,10 +136,10 @@ export async function generateMetadata({
 
   const title =
     currentLocale === "fa"
-      ? "کاتالوگ و فیلتر لاستیک کامیون | KD Tire"
+      ? "کاتالوگ و فیلتر لاستیک کامیون | RAHVAR TIRE"
       : currentLocale === "ar"
-        ? "كتالوج إطارات الشاحنات | KD Tire"
-        : "Wholesale Truck Tire Catalogue | KD Tire";
+        ? "كتالوج إطارات الشاحنات | RAHVAR TIRE"
+        : "Wholesale Truck Tire Catalogue | RAHVAR TIRE";
 
   return {
     title: {
@@ -171,7 +171,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: "RAHVAR TIRE",
       title: title,
       description: t.description,
       url: `/${currentLocale}/products`,
@@ -192,7 +192,7 @@ export async function generateMetadata({
           url: "/images/hero/kd-tire-hero-bright.png",
           width: 1200,
           height: 630,
-          alt: "KD Tire wholesale truck tire supply",
+          alt: "RAHVAR TIRE wholesale truck tire supply",
         },
       ],
     },

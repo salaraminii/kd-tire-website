@@ -95,7 +95,26 @@ export default async function Footer({
               href={`/${currentLocale}`}
               className="inline-block text-2xl font-black tracking-tight"
             >
-              {SITE_CONFIG.brandMark}
+              <span
+                style={{
+                  color: "#ffffff",
+                  WebkitTextFillColor:
+                    "#ffffff",
+                }}
+              >
+                RAHVAR
+              </span>
+
+              <span
+                className="ms-1"
+                style={{
+                  color: "#F28C28",
+                  WebkitTextFillColor:
+                    "#F28C28",
+                }}
+              >
+                TIRE
+              </span>
             </Link>
 
             <p className="mt-5 max-w-xs leading-7 text-white/50">

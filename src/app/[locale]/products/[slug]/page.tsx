@@ -286,7 +286,7 @@ export async function generateMetadata({
   if (!pattern) {
     return {
       title:
-        "Product Not Found | KD Tire",
+        "Product Not Found | RAHVAR TIRE",
 
       robots: {
         index: false,
@@ -300,11 +300,11 @@ export async function generateMetadata({
 
   const title =
     currentLocale === "fa"
-      ? `لاستیک کامیون ${pattern.brand} ${pattern.model} | KD Tire`
+      ? `لاستیک کامیون ${pattern.brand} ${pattern.model} | RAHVAR TIRE`
       : currentLocale ===
           "ar"
-        ? `إطار شاحنة ${pattern.brand} ${pattern.model} | KD Tire`
-        : `${pattern.brand} ${pattern.model} Truck Tire | KD Tire`;
+        ? `إطار شاحنة ${pattern.brand} ${pattern.model} | RAHVAR TIRE`
+        : `${pattern.brand} ${pattern.model} Truck Tire | RAHVAR TIRE`;
 
   const description =
     pattern.description[
@@ -346,7 +346,7 @@ export async function generateMetadata({
       type: "website",
 
       siteName:
-        "KD Tire",
+        "RAHVAR TIRE",
 
       locale:
         currentLocale === "fa"

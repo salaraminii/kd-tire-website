@@ -252,7 +252,7 @@ export default async function Home({
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     name: SITE_CONFIG.brandName,
-    alternateName: SITE_CONFIG.brandMark,
+    alternateName: "RAHVAR TIRE",
     url: siteUrl,
     description: t("heroDescription"),
   };
@@ -262,7 +262,7 @@ export default async function Home({
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     name: SITE_CONFIG.brandName,
-    alternateName: SITE_CONFIG.brandMark,
+    alternateName: "RAHVAR TIRE",
     url: siteUrl,
     publisher: {
       "@id": `${siteUrl}/#organization`,

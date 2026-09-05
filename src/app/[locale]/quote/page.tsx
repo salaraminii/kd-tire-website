@@ -28,7 +28,7 @@ function getLocale(
 export const metadata:
   Metadata = {
   title:
-    "Wholesale Quote Request | KD Tire",
+    "Wholesale Quote Request | RAHVAR TIRE",
 
   robots: {
     index: false,

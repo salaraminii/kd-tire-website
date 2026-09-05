@@ -22,10 +22,10 @@ function getLocale(locale: string): Locale {
 
 const content = {
   fa: {
-    title: "درباره KD Tire",
+    title: "درباره RAHVAR TIRE",
     eyebrow: "تأمین حرفه‌ای لاستیک کامیون",
     intro:
-      "KD Tire با تمرکز بر بازار B2B، تأمین و فروش عمده لاستیک کامیون را برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری دنبال می‌کند.",
+      "RAHVAR TIRE با تمرکز بر بازار B2B، تأمین و فروش عمده لاستیک کامیون را برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری دنبال می‌کند.",
 
     missionTitle: "ماموریت ما",
 
@@ -52,11 +52,11 @@ const content = {
   },
 
   en: {
-    title: "About KD Tire",
+    title: "About RAHVAR TIRE",
     eyebrow: "Professional Truck Tire Supply",
 
     intro:
-      "KD Tire focuses on B2B wholesale truck tire supply for distributors, transport companies and commercial fleets.",
+      "RAHVAR TIRE focuses on B2B wholesale truck tire supply for distributors, transport companies and commercial fleets.",
 
     missionTitle: "Our Mission",
 
@@ -81,11 +81,11 @@ const content = {
   },
 
   ar: {
-    title: "عن KD Tire",
+    title: "عن RAHVAR TIRE",
     eyebrow: "توريد احترافي لإطارات الشاحنات",
 
     intro:
-      "تركز KD Tire على توريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية.",
+      "تركز RAHVAR TIRE على توريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية.",
 
     missionTitle: "مهمتنا",
 
@@ -121,10 +121,10 @@ export async function generateMetadata({
 
   const title =
     currentLocale === "fa"
-      ? "درباره KD Tire | تأمین عمده لاستیک کامیون"
+      ? "درباره RAHVAR TIRE | تأمین عمده لاستیک کامیون"
       : currentLocale === "ar"
-        ? "عن KD Tire | توريد إطارات الشاحنات"
-        : "About KD Tire | Wholesale Truck Tire Supply";
+        ? "عن RAHVAR TIRE | توريد إطارات الشاحنات"
+        : "About RAHVAR TIRE | Wholesale Truck Tire Supply";
 
   return {
     title: {
@@ -146,7 +146,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: "RAHVAR TIRE",
       title: title,
       description: t.intro,
       url: `/${currentLocale}/about`,
@@ -167,7 +167,7 @@ export async function generateMetadata({
           url: "/images/hero/kd-tire-hero-bright.png",
           width: 1200,
           height: 630,
-          alt: "KD Tire wholesale truck tire supply",
+          alt: "RAHVAR TIRE wholesale truck tire supply",
         },
       ],
     },

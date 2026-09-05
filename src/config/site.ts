@@ -15,12 +15,12 @@ export const SITE_CONFIG = {
   brandName:
     process.env
       .NEXT_PUBLIC_BRAND_NAME ||
-    "KD Tire",
+    "RAHVAR TIRE",
 
   brandMark:
     process.env
       .NEXT_PUBLIC_BRAND_MARK ||
-    "KDTIRE",
+    "RAHVAR TIRE",
 
   siteUrl:
     resolveSiteUrl(),

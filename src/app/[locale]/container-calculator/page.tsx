@@ -36,10 +36,10 @@ export async function generateMetadata({
 
   const title =
     currentLocale === "fa"
-      ? "محاسبه کانتینر لاستیک کامیون | KD Tire"
+      ? "محاسبه کانتینر لاستیک کامیون | RAHVAR TIRE"
       : currentLocale === "ar"
-        ? "حاسبة حاويات إطارات الشاحنات | KD Tire"
-        : "Truck Tire Container Calculator | KD Tire";
+        ? "حاسبة حاويات إطارات الشاحنات | RAHVAR TIRE"
+        : "Truck Tire Container Calculator | RAHVAR TIRE";
 
   const description =
     currentLocale === "fa"
@@ -73,7 +73,7 @@ export async function generateMetadata({
 
     openGraph: {
       type: "website",
-      siteName: "KD Tire",
+      siteName: "RAHVAR TIRE",
       title,
       description,
       url:
@@ -91,7 +91,7 @@ export async function generateMetadata({
           width: 1200,
           height: 630,
           alt:
-            "KD Tire truck tire container calculator",
+            "RAHVAR TIRE truck tire container calculator",
         },
       ],
     },
