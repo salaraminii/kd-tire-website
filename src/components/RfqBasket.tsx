@@ -2295,7 +2295,7 @@ export default function RfqBasket({
 
                 </div>
               ) : (
-                <div className="mt-3 space-y-2.5">
+                <div className="mt-3 space-y-3">
 
                   {items.map(
                     (
@@ -2304,94 +2304,106 @@ export default function RfqBasket({
                     ) => (
                       <article
                         key={item.id}
-                        className="group rounded-[18px] border border-black/5 bg-white p-3.5 shadow-[0_8px_28px_rgba(14,27,42,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(14,27,42,0.08)] lg:py-3"
+                        className="group rounded-[18px] border border-black/5 bg-white p-3.5 shadow-[0_8px_28px_rgba(14,27,42,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(14,27,42,0.08)]"
                       >
 
-                        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_138px] lg:items-center">
+                        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_132px] lg:items-start">
 
-                          <div className="flex-1">
+                          <div className="min-w-0">
 
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-start gap-3">
 
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0E1B2A] text-[9px] font-black text-white">
+                              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0E1B2A] text-[10px] font-black text-white shadow-sm">
                                 {index + 1}
                               </span>
 
-                              <div>
+                              <div className="min-w-0 flex-1">
 
-                                <p className="text-sm font-black text-[#14757A]">
-                                  {item.brand}
-                                </p>
+                                <div className="flex flex-wrap items-start justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <p className="text-sm font-black uppercase tracking-[0.04em] text-[#14757A]">
+                                      {item.brand}
+                                    </p>
 
-                                <h3
-                                  dir="ltr"
-                                  className="text-left text-lg font-black"
-                                >
-                                  {item.model}
-                                </h3>
+                                    <h3
+                                      dir="ltr"
+                                      className="text-left text-[26px] leading-none font-black text-[#0E1B2A]"
+                                    >
+                                      {item.model}
+                                    </h3>
+                                  </div>
 
-                                <div
-                                  dir="ltr"
-                                  className="mt-1 flex flex-wrap gap-1.5"
-                                >
-                                  <span className="rounded-md bg-[#0E1B2A] px-2.5 py-1 text-[9px] font-black text-white">
-                                    {item.size}
-                                  </span>
+                                  <div
+                                    dir="ltr"
+                                    className="flex flex-wrap gap-1.5"
+                                  >
+                                    <span className="rounded-md bg-[#0E1B2A] px-2.5 py-1 text-[10px] font-black text-white">
+                                      {item.size}
+                                    </span>
 
-                                  <span className="rounded-md bg-[#FFF0D8] px-2.5 py-1 text-[9px] font-black text-[#9A4C00]">
-                                    PR {item.pr}
-                                  </span>
+                                    <span className="rounded-md bg-[#FFF0D8] px-2.5 py-1 text-[10px] font-black text-[#9A4C00]">
+                                      PR {item.pr}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <div className="mt-3 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+
+                                  <QuoteItemMetric
+                                    label={t.loadIndex}
+                                    value={item.loadIndex}
+                                  />
+
+                                  <QuoteItemMetric
+                                    label={t.speed}
+                                    value={item.speedRating}
+                                  />
+
+                                  <QuoteItemMetric
+                                    label={t.rim}
+                                    value={item.rim}
+                                  />
+
+                                  <QuoteItemMetric
+                                    label={t.tread}
+                                    value={
+                                      item.treadDepthMm !==
+                                      null
+                                        ? `${item.treadDepthMm} mm`
+                                        : null
+                                    }
+                                  />
+
+                                </div>
+
+                                <div className="mt-2.5 rounded-xl border border-[#0E1B2A]/8 bg-[#FBFBFC] px-3.5 py-2.5">
+                                  <p className="text-[9px] font-black uppercase tracking-[0.08em] text-[#95A0AC]">
+                                    {t.reference}
+                                  </p>
+
+                                  <p
+                                    dir="ltr"
+                                    className="mt-1 break-all text-left text-[12px] font-bold leading-5 text-[#5C6672]"
+                                  >
+                                    {item.productRef}
+                                  </p>
                                 </div>
 
                               </div>
 
                             </div>
 
-                            <div className="mt-2.5 grid gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
-
-                              <Spec
-                                label={t.loadIndex}
-                                value={item.loadIndex}
-                              />
-
-                              <Spec
-                                label={t.speed}
-                                value={item.speedRating}
-                              />
-
-                              <Spec
-                                label={t.rim}
-                                value={item.rim}
-                              />
-
-                              <Spec
-                                label={t.tread}
-                                value={
-                                  item.treadDepthMm !==
-                                  null
-                                    ? `${item.treadDepthMm} mm`
-                                    : null
-                                }
-                              />
-
-                              <Spec
-                                label={t.reference}
-                                value={item.productRef}
-                              />
-
-                            </div>
-
                           </div>
 
-                          <div className="min-w-[132px]">
+                          <div className="min-w-[132px] rounded-2xl border border-[#0E1B2A]/8 bg-[#F8F6F1] p-2.5">
 
-                            <label className="text-xs font-black text-[#6F7782]">
+                            <label className="block text-[11px] font-black text-[#6F7782]">
 
                               {t.quantity}
 
                               <div
                                 dir="ltr"
-                                className="mt-2 flex overflow-hidden rounded-xl border border-[#0E1B2A]/10 bg-[#F7F4EE]"
+                                className="mt-2 flex overflow-hidden rounded-xl border border-[#0E1B2A]/10 bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"
                               >
 
                                 <button
@@ -2403,7 +2415,7 @@ export default function RfqBasket({
                                         1
                                     )
                                   }
-                                  className="w-11 text-lg font-black transition hover:bg-white"
+                                  className="w-10 text-lg font-black text-[#7A8592] transition hover:bg-[#F7F4EE] hover:text-[#0E1B2A]"
                                 >
                                   −
                                 </button>
@@ -2424,7 +2436,7 @@ export default function RfqBasket({
                                       )
                                     )
                                   }
-                                  className="w-12 border-x border-[#0E1B2A]/10 bg-white px-1.5 py-2 text-center text-xs font-black outline-none"
+                                  className="w-12 border-x border-[#0E1B2A]/10 bg-white px-1.5 py-2 text-center text-xs font-black text-[#0E1B2A] outline-none"
                                 />
 
                                 <button
@@ -2436,7 +2448,7 @@ export default function RfqBasket({
                                         1
                                     )
                                   }
-                                  className="w-11 text-lg font-black transition hover:bg-white"
+                                  className="w-10 text-lg font-black text-[#7A8592] transition hover:bg-[#F7F4EE] hover:text-[#0E1B2A]"
                                 >
                                   +
                                 </button>
@@ -2452,7 +2464,7 @@ export default function RfqBasket({
                                   item.id
                                 )
                               }
-                              className="mt-2 w-full rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[11px] font-black text-red-700 transition hover:bg-red-100"
+                              className="mt-2.5 w-full rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11px] font-black text-red-700 transition hover:bg-red-100"
                             >
                               {t.remove}
                             </button>
