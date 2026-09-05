@@ -2835,6 +2835,31 @@ function FlowStep({
   );
 }
 
+function QuoteItemMetric({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | number | null;
+}) {
+  return (
+    <div className="rounded-xl border border-[#0E1B2A]/8 bg-[#F8F6F1] px-3 py-2.5">
+
+      <p className="text-[10px] font-bold leading-4 text-[#8A94A1]">
+        {label}
+      </p>
+
+      <p
+        dir="ltr"
+        className="mt-1.5 text-left text-[15px] font-black leading-5 text-[#0E1B2A]"
+      >
+        {value ?? "—"}
+      </p>
+
+    </div>
+  );
+}
+
 function Spec({
   label,
   value,
