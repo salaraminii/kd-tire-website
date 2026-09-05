@@ -483,7 +483,7 @@ export default function ProductVariantSelector({
 
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="-mx-1 overflow-x-auto px-1 [scrollbar-width:thin]">
 
           <table className="w-full min-w-[1000px]">
 
@@ -919,7 +919,7 @@ export default function ProductVariantSelector({
 
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2 lg:min-w-[330px]">
+          <div className="grid grid-cols-1 gap-2 min-[430px]:grid-cols-2 lg:min-w-[330px]">
 
             <RfqAddButton
               locale={locale}

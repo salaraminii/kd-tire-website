@@ -173,7 +173,7 @@ export default async function Home({
       {/* HERO */}
       <section className="bg-[#071421] pt-[88px] text-white">
 
-        <div className="relative min-h-[660px] overflow-hidden">
+        <div className="relative min-h-[560px] overflow-hidden md:min-h-[660px]">
 
           <Image
             src="/images/hero/kd-tire-hero-bright.png"
@@ -190,7 +190,7 @@ export default async function Home({
           {/* Very light bottom fade for a clean transition into the trust bar */}
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#071421]/35 to-transparent" />
 
-          <div className="relative z-10 mx-auto flex min-h-[660px] max-w-7xl items-center px-6 py-14">
+          <div className="relative z-10 mx-auto flex min-h-[560px] max-w-7xl items-center px-5 py-10 sm:px-6 md:min-h-[660px] md:py-14">
 
             <div
               className={`w-full max-w-[700px] ${
@@ -212,7 +212,7 @@ export default async function Home({
                 {t("heroTitle2")}
               </h1>
 
-              <p className="mt-6 max-w-[680px] text-lg leading-8 text-white/82">
+              <p className="mt-4 max-w-[680px] text-[15px] leading-7 text-white/82 sm:mt-6 sm:text-lg sm:leading-8">
                 {t("heroDescription")}
               </p>
 
@@ -226,14 +226,14 @@ export default async function Home({
 
                 <Link
                   href={`/${currentLocale}/contact`}
-                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl bg-[#F28C28] px-8 text-base font-black text-[#0E1B2A] shadow-[0_14px_34px_rgba(242,140,40,0.20)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                  className="inline-flex min-h-[50px] items-center justify-center rounded-xl bg-[#F28C28] px-6 text-sm font-black sm:min-h-[56px] sm:rounded-2xl sm:px-8 sm:text-base text-[#0E1B2A] shadow-[0_14px_34px_rgba(242,140,40,0.20)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
                 >
                   {t("quote")}
                 </Link>
 
                 <Link
                   href={`/${currentLocale}/products`}
-                  className="inline-flex min-h-[56px] items-center justify-center rounded-2xl border border-white/25 bg-[#071421]/20 px-8 text-base font-black text-white backdrop-blur-sm transition hover:bg-white/10"
+                  className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-white/25 bg-[#071421]/20 px-6 text-sm font-black sm:min-h-[56px] sm:rounded-2xl sm:px-8 sm:text-base text-white backdrop-blur-sm transition hover:bg-white/10"
                 >
                   {t("viewProducts")}
                 </Link>

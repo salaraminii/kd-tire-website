@@ -198,14 +198,14 @@ export default function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0B1622]/95 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-md">
 
-        <div className="mx-auto flex h-[88px] max-w-7xl items-center justify-between px-5 sm:px-6">
+        <div className="mx-auto flex h-[80px] max-w-7xl items-center justify-between px-4 sm:h-[88px] sm:px-6">
 
           <Link
             href={`/${language}`}
             className="relative z-50"
           >
 
-            <div className="text-[24px] font-black tracking-tight text-white sm:text-[27px]">
+            <div className="text-[22px] font-black tracking-tight text-white sm:text-[27px]">
 
               <span
                 style={{
@@ -332,7 +332,7 @@ export default function Header() {
 
           </div>
 
-          <div className="relative z-50 flex items-center gap-2 xl:hidden">
+          <div className="relative z-50 flex items-center gap-1.5 sm:gap-2 xl:hidden">
 
             <div className="[&_a]:!text-white [&_button]:!text-white [&_span]:!text-white">
               <RfqHeaderButton
@@ -358,7 +358,7 @@ export default function Header() {
                   !menuOpen
                 )
               }
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 sm:h-11 sm:w-11"
             >
 
               <div className="flex w-5 flex-col gap-[5px]">
@@ -405,7 +405,7 @@ export default function Header() {
         }`}
       >
 
-        <div className="flex min-h-full flex-col px-6 pb-[calc(env(safe-area-inset-bottom)+28px)] pt-24">
+        <div className="flex min-h-full flex-col px-5 pb-[calc(env(safe-area-inset-bottom)+28px)] pt-20 sm:px-6 sm:pt-24">
 
           <nav className="flex flex-col">
 
