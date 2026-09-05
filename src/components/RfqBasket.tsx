@@ -2347,7 +2347,7 @@ export default function RfqBasket({
                                   </div>
                                 </div>
 
-                                <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-2.5 xl:grid-cols-4">
+                                <div className="mt-3 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
 
                                   <QuoteItemMetric
                                     label={t.loadIndex}
@@ -2383,7 +2383,7 @@ export default function RfqBasket({
 
                                   <p
                                     dir="ltr"
-                                    className="inline-flex min-w-0 max-w-full rounded-lg border border-[#0E1B2A]/8 bg-[#FBFBFC] px-3 py-1.5 text-left text-[11px] font-bold leading-5 text-[#5C6672] sm:text-[12px] shadow-[0_1px_2px_rgba(14,27,42,0.04)]"
+                                    className="inline-flex max-w-full rounded-lg border border-[#0E1B2A]/8 bg-[#FBFBFC] px-3 py-1.5 text-left text-[12px] font-bold leading-5 text-[#5C6672] shadow-[0_1px_2px_rgba(14,27,42,0.04)]"
                                   >
                                     <span className="break-all">{item.productRef}</span>
                                   </p>

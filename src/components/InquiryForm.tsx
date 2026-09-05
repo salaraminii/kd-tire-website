@@ -483,7 +483,7 @@ export default function InquiryForm({
     );
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-4 py-3 text-[#0E1B2A] outline-none transition placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
+    "mt-1.5 w-full rounded-xl border border-[#0E1B2A]/10 bg-white px-3.5 py-2.5 text-sm font-medium text-[#0E1B2A] outline-none transition placeholder:font-normal placeholder:text-[#0E1B2A]/30 focus:border-[#F28C28] focus:ring-4 focus:ring-[#F28C28]/10";
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>
@@ -592,25 +592,25 @@ export default function InquiryForm({
   return (
     <section
       id="contact"
-      className="scroll-mt-24 bg-[#F7F4EE] py-16 md:py-20"
+      className="scroll-mt-20 bg-[#F7F4EE] py-10 md:py-12"
     >
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
+      <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
 
         <div>
-          <p className="text-sm font-black text-[#14757A]">
+          <p className="text-[11px] font-black tracking-[0.08em] text-[#14757A]">
             {t.eyebrow}
           </p>
 
-          <h2 className="mt-3 text-3xl font-black leading-tight md:text-4xl">
+          <h2 className="mt-2 text-2xl font-black leading-tight md:text-3xl">
             {t.title}
           </h2>
 
-          <p className="mt-4 max-w-xl text-base leading-7 text-[#52606D] md:text-lg md:leading-8">
+          <p className="mt-3 max-w-xl text-sm leading-7 text-[#52606D] md:text-[15px]">
             {t.description}
           </p>
 
           {hasProduct && (
-            <div className="mt-6 rounded-[24px] bg-[#0E1B2A] p-5 text-white md:p-6">
+            <div className="mt-4 rounded-[18px] bg-[#0E1B2A] p-4 text-white md:p-5">
 
               <p className="text-xs font-black text-[#F28C28]">
                 {t.product}
@@ -699,13 +699,13 @@ export default function InquiryForm({
 
         </div>
 
-        <div className="rounded-[28px] border border-black/5 bg-white p-6 shadow-[0_20px_60px_rgba(14,27,42,0.08)] sm:p-7 lg:p-8">
+        <div className="rounded-[22px] border border-black/5 bg-white p-5 shadow-[0_16px_48px_rgba(14,27,42,0.07)] sm:p-6">
 
           <form
             onSubmit={
               handleSubmit
             }
-            className="grid gap-5 md:grid-cols-2"
+            className="grid gap-4 md:grid-cols-2"
           >
 
             <label className="text-sm font-bold">
@@ -713,6 +713,7 @@ export default function InquiryForm({
 
               <input
                 name="company"
+                autoComplete="organization"
                 className={
                   inputClass
                 }
@@ -728,6 +729,7 @@ export default function InquiryForm({
               <input
                 required
                 name="name"
+                autoComplete="name"
                 className={
                   inputClass
                 }
@@ -744,6 +746,7 @@ export default function InquiryForm({
                 required
                 type="email"
                 name="email"
+                autoComplete="email"
                 dir="ltr"
                 className={
                   inputClass
@@ -759,6 +762,8 @@ export default function InquiryForm({
 
               <input
                 name="phone"
+                type="tel"
+                autoComplete="tel"
                 dir="ltr"
                 className={
                   inputClass
@@ -788,7 +793,7 @@ export default function InquiryForm({
 
               <textarea
                 name="message"
-                rows={5}
+                rows={3}
                 className={`${inputClass} resize-none`}
                 placeholder={
                   t.messagePlaceholder
@@ -804,7 +809,7 @@ export default function InquiryForm({
                   status ===
                   "sending"
                 }
-                className="w-full rounded-xl bg-[#F28C28] px-6 py-3.5 font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] disabled:opacity-60"
+                className="w-full rounded-xl bg-[#F28C28] px-6 py-3 text-sm font-black text-[#0E1B2A] shadow-[0_10px_24px_rgba(242,140,40,0.16)] transition hover:bg-[#FF9B35] disabled:opacity-60"
               >
                 {status ===
                 "sending"

@@ -194,7 +194,7 @@ export default async function AboutPage({
     <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
       <Header />
 
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-14 pt-28 text-white md:pb-16 md:pt-32">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-10 pt-24 text-white md:pb-12 md:pt-28">
         <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
         <div className="absolute -bottom-56 left-0 h-[420px] w-[420px] rounded-full bg-[#F28C28]/10 blur-[120px]" />
 
@@ -206,16 +206,16 @@ export default async function AboutPage({
                 {t.eyebrow}
               </p>
 
-              <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+              <h1 className="mt-2 max-w-4xl text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
                 {t.title}
               </h1>
 
-              <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-white/70 md:text-[15px]">
                 {t.intro}
               </p>
             </div>
 
-            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
+            <div className="rounded-[18px] border border-white/10 bg-white/5 p-4">
               <p className="text-xs font-black tracking-[0.18em] text-[#F28C28]">
                 KD TIRE
               </p>
@@ -236,19 +236,19 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <section className="py-16 md:py-20">
+      <section className="py-10 md:py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-2">
 
-          <article className="rounded-[28px] bg-white p-7 shadow-sm md:p-8">
+          <article className="rounded-[20px] border border-black/5 bg-white p-5 shadow-sm md:p-6">
             <p className="text-sm font-black text-[#14757A]">
               01
             </p>
 
-            <h2 className="mt-3 text-[28px] font-black">
+            <h2 className="mt-2 text-2xl font-black">
               {t.missionTitle}
             </h2>
 
-            <p className="mt-4 text-base leading-7 text-[#52606D] md:text-lg md:leading-8">
+            <p className="mt-3 text-sm leading-7 text-[#52606D] md:text-[15px]">
               {t.mission}
             </p>
           </article>
@@ -270,7 +270,7 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <section className="bg-[#12304A] py-16 md:py-20 text-white">
+      <section className="bg-[#12304A] py-10 text-white md:py-12">
         <div className="mx-auto max-w-7xl px-6">
 
           <p className="text-sm font-black text-[#F28C28]">
@@ -281,17 +281,17 @@ export default async function AboutPage({
             {t.valuesTitle}
           </h2>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid gap-3 md:grid-cols-2">
             {t.values.map((value, index) => (
               <div
                 key={value}
-                className="rounded-[24px] border border-white/10 bg-white/5 p-6"
+                className="rounded-[18px] border border-white/10 bg-white/5 p-4.5"
               >
                 <p className="text-sm font-black text-[#F28C28]">
                   0{index + 1}
                 </p>
 
-                <p className="mt-3 text-base font-bold leading-7 md:text-lg">
+                <p className="mt-2 text-sm font-bold leading-7 md:text-[15px]">
                   {value}
                 </p>
               </div>
@@ -300,7 +300,7 @@ export default async function AboutPage({
 
           <Link
             href={`/${currentLocale}/contact`}
-            className="mt-8 inline-block rounded-xl bg-[#F28C28] px-6 py-3.5 font-black text-[#0E1B2A]"
+            className="mt-6 inline-flex min-h-[46px] items-center rounded-xl bg-[#F28C28] px-5 py-3 text-sm font-black text-[#0E1B2A]"
           >
             {t.cta}
           </Link>

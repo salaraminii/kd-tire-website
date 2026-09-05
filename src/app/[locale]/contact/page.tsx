@@ -115,17 +115,17 @@ export default async function ContactPage({
     <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
       <Header />
 
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-12 pt-28 text-white md:pb-14 md:pt-32">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-9 pt-24 text-white md:pb-11 md:pt-28">
         <div className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-[#14757A]/20 blur-[120px]" />
         <div className="absolute -bottom-52 left-0 h-[360px] w-[360px] rounded-full bg-[#F28C28]/10 blur-[120px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6">
 
-          <p className="text-sm font-black tracking-[0.15em] text-[#F28C28]">
+          <p className="text-[11px] font-black tracking-[0.14em] text-[#F28C28]">
             KD TIRE
           </p>
 
-          <h1 className="mt-3 max-w-4xl text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+          <h1 className="mt-2 max-w-4xl text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
             {currentLocale === "fa"
               ? "تماس و استعلام قیمت"
               : currentLocale === "ar"
@@ -133,7 +133,7 @@ export default async function ContactPage({
                 : "Contact & Wholesale Inquiry"}
           </h1>
 
-          <p className="mt-4 max-w-3xl text-base leading-7 text-white/75 md:text-lg md:leading-8">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/70 md:text-[15px]">
             {currentLocale === "fa"
               ? "اطلاعات مورد نیاز خود را برای دریافت قیمت عمده، مشخصات فنی، MOQ و شرایط سفارش ارسال کنید."
               : currentLocale === "ar"

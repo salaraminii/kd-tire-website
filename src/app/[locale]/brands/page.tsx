@@ -210,7 +210,7 @@ export default async function BrandsPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-8 pt-[88px] text-white md:pb-10 md:pt-24">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-7 pt-[78px] text-white md:pb-9 md:pt-20">
 
         <div className="absolute -right-40 -top-40 h-[460px] w-[460px] rounded-full bg-[#14757A]/20 blur-[120px]" />
 
@@ -225,9 +225,9 @@ export default async function BrandsPage({
             ← {t.back}
           </Link>
 
-          <div className="mt-3 grid gap-5 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-end">
+          <div className="mt-2.5 grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-end">
 
-            <div className="grid grid-cols-3 gap-2 rounded-[18px] border border-white/10 bg-white/[0.03] p-2.5">
+            <div className="grid grid-cols-3 gap-1.5 rounded-[16px] border border-white/10 bg-white/[0.03] p-2">
               <div className="rounded-xl bg-white/[0.04] px-3 py-2.5">
                 <p className="text-xl font-black text-[#F28C28]">
                   {brandData.length}
@@ -261,11 +261,11 @@ export default async function BrandsPage({
                 {t.eyebrow}
               </p>
 
-              <h1 className="mt-2 max-w-5xl text-4xl font-black leading-tight sm:text-5xl md:text-[52px]">
+              <h1 className="mt-1.5 max-w-5xl text-3xl font-black leading-tight sm:text-4xl md:text-[44px]">
                 {t.title}
               </h1>
 
-              <p className="mt-2.5 max-w-3xl text-base leading-7 text-white/75 md:text-[16px] md:leading-7">
+              <p className="mt-2 max-w-3xl text-sm leading-7 text-white/70 md:text-[15px]">
                 {t.description}
               </p>
             </div>
@@ -276,22 +276,22 @@ export default async function BrandsPage({
       </section>
 
       {/* BRANDS */}
-      <section className="py-8 md:py-10">
+      <section className="py-7 md:py-9">
 
         <div className="mx-auto max-w-7xl px-6">
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
 
             {brandData.map(
               (brand) => (
                 <article
                   key={brand.brand}
-                  className="group overflow-hidden rounded-[26px] border border-black/5 bg-white shadow-[0_16px_48px_rgba(14,27,42,0.07)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_28px_80px_rgba(14,27,42,0.14)]"
+                  className="group overflow-hidden rounded-[20px] border border-black/5 bg-white shadow-[0_12px_36px_rgba(14,27,42,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_54px_rgba(14,27,42,0.11)]"
                 >
 
                   <Link
                     href={`/${currentLocale}/brands/${brand.slug}`}
-                    className="relative block h-[250px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F]"
+                    className="relative block h-[210px] overflow-hidden bg-gradient-to-b from-[#1A2A38] to-[#0E171F] md:h-[220px]"
                   >
 
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_65%)]" />
@@ -302,23 +302,23 @@ export default async function BrandsPage({
                         alt={`${brand.brand} truck tires`}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-contain p-7 transition duration-500 group-hover:scale-[1.06]"
+                        className="object-contain p-6 transition duration-500 group-hover:scale-[1.04]"
                       />
                     )}
 
                   </Link>
 
-                  <div className="p-5">
+                  <div className="p-4.5">
 
                     <p className="text-xs font-black tracking-[0.18em] text-[#14757A]">
                       TRUCK TIRE BRAND
                     </p>
 
-                    <h2 className="mt-1.5 text-[28px] font-black">
+                    <h2 className="mt-1 text-2xl font-black">
                       {brand.brand}
                     </h2>
 
-                    <div className="mt-4 grid grid-cols-3 gap-2">
+                    <div className="mt-3 grid grid-cols-3 gap-2">
 
                       <div className="rounded-xl bg-[#F7F4EE] p-3 text-center">
 
@@ -360,7 +360,7 @@ export default async function BrandsPage({
 
                     <div
                       dir="ltr"
-                      className="mt-4 flex flex-wrap gap-1.5"
+                      className="mt-3 flex flex-wrap gap-1.5"
                     >
 
                       {brand.sizes
@@ -380,7 +380,7 @@ export default async function BrandsPage({
 
                     <Link
                       href={`/${currentLocale}/brands/${brand.slug}`}
-                      className="mt-5 flex min-h-[48px] items-center justify-center rounded-xl bg-[#0E1B2A] px-5 text-center text-sm font-black transition hover:-translate-y-0.5 hover:bg-[#172B40]"
+                      className="mt-4 flex min-h-[44px] items-center justify-center rounded-xl bg-[#0E1B2A] px-4 text-center text-xs font-black transition hover:-translate-y-0.5 hover:bg-[#172B40]"
                       style={{
                         color: "#ffffff",
                         WebkitTextFillColor: "#ffffff",
