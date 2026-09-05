@@ -2236,7 +2236,7 @@ export default function RfqBasket({
 
             <div>
 
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 
                 <div>
 
@@ -2304,10 +2304,10 @@ export default function RfqBasket({
                     ) => (
                       <article
                         key={item.id}
-                        className="group rounded-[18px] border border-black/5 bg-white p-3.5 shadow-[0_8px_28px_rgba(14,27,42,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(14,27,42,0.08)]"
+                        className="group rounded-[18px] border border-black/5 bg-white p-3.5 shadow-[0_8px_28px_rgba(14,27,42,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(14,27,42,0.08)] lg:py-3"
                       >
 
-                        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_150px] lg:items-center">
+                        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_138px] lg:items-center">
 
                           <div className="flex-1">
 
@@ -2347,7 +2347,7 @@ export default function RfqBasket({
 
                             </div>
 
-                            <div className="mt-3 grid gap-x-5 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                            <div className="mt-2.5 grid gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
 
                               <Spec
                                 label={t.loadIndex}
@@ -2383,7 +2383,7 @@ export default function RfqBasket({
 
                           </div>
 
-                          <div className="min-w-[140px]">
+                          <div className="min-w-[132px]">
 
                             <label className="text-xs font-black text-[#6F7782]">
 
@@ -2424,7 +2424,7 @@ export default function RfqBasket({
                                       )
                                     )
                                   }
-                                  className="w-14 border-x border-[#0E1B2A]/10 bg-white px-2 py-2 text-center text-xs font-black outline-none"
+                                  className="w-12 border-x border-[#0E1B2A]/10 bg-white px-1.5 py-2 text-center text-xs font-black outline-none"
                                 />
 
                                 <button
@@ -2472,7 +2472,7 @@ export default function RfqBasket({
 
             <aside>
 
-              <div className="sticky top-24 rounded-[20px] bg-[#0E1B2A] p-4.5 text-white shadow-[0_18px_52px_rgba(14,27,42,0.16)]">
+              <div className="sticky top-24 rounded-[20px] bg-[#0E1B2A] p-4 text-white shadow-[0_18px_52px_rgba(14,27,42,0.16)]">
 
                 <p className="text-sm font-black text-[#F28C28]">
                   {t.summary}
@@ -2628,7 +2628,7 @@ export default function RfqBasket({
 
           </div>
 
-          <div id="buyer-information" className="scroll-mt-24 mt-5 rounded-[22px] border border-black/5 bg-white p-5 shadow-[0_16px_52px_rgba(14,27,42,0.06)] md:p-6">
+          <div id="buyer-information" className="scroll-mt-24 mt-3.5 rounded-[22px] border border-black/5 bg-white p-5 shadow-[0_16px_52px_rgba(14,27,42,0.06)] md:p-6">
 
             <div className="max-w-3xl">
 
