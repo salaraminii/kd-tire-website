@@ -715,7 +715,7 @@ export default async function ProductPatternPage({
       <Header />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#0E1B2A] pb-12 pt-28 text-white">
+      <section className="relative overflow-hidden bg-[#0E1B2A] pb-9 pt-24 text-white">
 
         <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#14757A]/15 blur-[120px]" />
 
@@ -730,7 +730,7 @@ export default async function ProductPatternPage({
             ← {t.back}
           </Link>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-[1.04fr_0.96fr] lg:items-center">
+          <div className="mt-4 grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
 
             {/* INFO */}
             <div>
@@ -741,17 +741,17 @@ export default async function ProductPatternPage({
                 }
               </p>
 
-              <h1 className="mt-2 text-4xl font-black md:text-6xl">
+              <h1 className="mt-1.5 text-4xl font-black md:text-5xl">
                 {
                   pattern.model
                 }
               </h1>
 
-              <p className="mt-4 max-w-xl text-[15px] leading-7 text-white/65 md:text-base">
+              <p className="mt-3 max-w-xl text-[14px] leading-6 text-white/65 md:text-[15px]">
                 {patternSummary}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
 
                 <span className="rounded-full bg-[#F28C28] px-3.5 py-2 text-xs font-black text-[#0E1B2A]">
                   {
@@ -781,7 +781,7 @@ export default async function ProductPatternPage({
               </div>
 
               {/* PRIMARY CTA */}
-              <div className="mt-6">
+              <div className="mt-5">
 
                 <a
                   href="#variants"
@@ -797,7 +797,7 @@ export default async function ProductPatternPage({
             {/* IMAGE */}
             <div className="relative">
 
-              <div className="relative min-h-[400px] overflow-hidden rounded-[28px] border border-white/10 bg-[#F7F4EE] shadow-[0_30px_80px_rgba(0,0,0,0.28)] md:min-h-[440px]">
+              <div className="relative min-h-[360px] overflow-hidden rounded-[26px] border border-white/10 bg-[#F7F4EE] shadow-[0_28px_70px_rgba(0,0,0,0.26)] md:min-h-[395px]">
 
                 <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/70 to-transparent" />
 
@@ -813,7 +813,7 @@ export default async function ProductPatternPage({
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain p-7 md:p-8"
+                  className="object-contain p-6 md:p-7"
                 />
 
               </div>
@@ -827,7 +827,7 @@ export default async function ProductPatternPage({
       </section>
 
       {/* VARIANTS */}
-      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-5 md:py-7">
+      <section id="variants" className="scroll-mt-28 bg-[#F7F4EE] py-3.5 md:py-5">
 
         <div className="mx-auto max-w-7xl px-6">
 

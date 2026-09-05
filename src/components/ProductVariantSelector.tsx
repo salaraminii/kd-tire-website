@@ -427,9 +427,9 @@ export default function ProductVariantSelector({
   return (
     <div>
 
-      <div className="flex flex-wrap items-center gap-2 rounded-[18px] border border-black/5 bg-white px-3.5 py-3 shadow-sm">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-[16px] border border-black/5 bg-white px-3 py-2.5 shadow-sm">
 
-        <span className="me-1 text-[11px] font-black text-[#52606D]">
+        <span className="me-1 text-[10px] font-black text-[#52606D]">
           {visibleVariants.length} {t.available}
         </span>
 
@@ -438,7 +438,7 @@ export default function ProductVariantSelector({
           onClick={() =>
             changeSize("all")
           }
-          className={`rounded-full border px-3.5 py-2 text-[11px] font-black transition ${
+          className={`rounded-full border px-3 py-1.5 text-[10px] font-black transition ${
             sizeFilter === "all"
               ? "border-[#0E1B2A] bg-[#0E1B2A] text-white"
               : "border-[#0E1B2A]/10 bg-[#F7F4EE] text-[#0E1B2A] hover:border-[#F28C28]"
@@ -473,11 +473,11 @@ export default function ProductVariantSelector({
       </div>
 
       {/* DESKTOP */}
-      <div className="mt-3 hidden overflow-hidden rounded-[20px] border border-black/5 bg-white shadow-sm md:block">
+      <div className="mt-2.5 hidden overflow-hidden rounded-[18px] border border-black/5 bg-white shadow-sm md:block">
 
-        <div className="bg-[#0E1B2A] px-5 py-3.5 text-white">
+        <div className="bg-[#0E1B2A] px-4 py-3 text-white">
 
-          <h3 className="text-base font-black">
+          <h3 className="text-sm font-black">
             {t.compare}
           </h3>
 
@@ -680,7 +680,7 @@ export default function ProductVariantSelector({
       </div>
 
       {/* MOBILE */}
-      <div className="mt-3 grid gap-3 md:hidden">
+      <div className="mt-2.5 grid gap-2.5 md:hidden">
 
         {visibleVariants.map(
           (variant) => {
@@ -800,9 +800,9 @@ export default function ProductVariantSelector({
       </div>
 
       {/* ORDER ACTIONS — NO DUPLICATED TECHNICAL SPECS */}
-      <div className="mt-3 overflow-hidden rounded-[20px] bg-[#0E1B2A] text-white shadow-[0_14px_38px_rgba(14,27,42,0.12)]">
+      <div className="mt-2.5 overflow-hidden rounded-[18px] bg-[#0E1B2A] text-white shadow-[0_12px_32px_rgba(14,27,42,0.11)]">
 
-        <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center">
+        <div className="grid gap-3 p-3.5 lg:grid-cols-[minmax(0,1fr)_190px_330px] lg:items-center">
 
           <div className="min-w-0">
 
@@ -810,15 +810,15 @@ export default function ProductVariantSelector({
               {t.selectedVariant}
             </p>
 
-            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            <div className="mt-1 flex flex-wrap items-center gap-1.5">
 
-              <strong className="text-lg font-black">
+              <strong className="text-base font-black">
                 {selected.brand} {selected.model}
               </strong>
 
               <span
                 dir="ltr"
-                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-black"
+                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-black"
               >
                 {selected.size}
               </span>
@@ -842,7 +842,7 @@ export default function ProductVariantSelector({
 
           </div>
 
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 lg:min-w-[210px]">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 lg:min-w-[190px]">
 
             <div>
               <p className="text-xs font-black">
@@ -919,7 +919,7 @@ export default function ProductVariantSelector({
 
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2 lg:min-w-[360px]">
+          <div className="grid gap-2 sm:grid-cols-2 lg:min-w-[330px]">
 
             <RfqAddButton
               locale={locale}
