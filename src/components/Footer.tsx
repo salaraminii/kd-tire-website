@@ -124,7 +124,7 @@ export default async function Footer({
               </Link>
 
               <Link
-                href={`/${currentLocale}/products?axle=STEER`}
+                href={`/${currentLocale}/products?axle=MULTI_POSITION&application=LONG_HAUL_HIGH_SPEED`}
                 className="transition hover:text-[#F28C28]"
               >
                 {t("steer")}
@@ -232,7 +232,7 @@ export default async function Footer({
 
         <div className="mt-14 border-t border-white/10 pt-7">
 
-          <div className="flex flex-col gap-4 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between">
 
             <p>
               © 2026 KD Tire.{" "}
