@@ -187,46 +187,46 @@ export default async function WholesalePage({
     <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
       <Header />
 
-      <section className="bg-[#0E1B2A] pb-24 pt-40 text-white">
+      <section className="bg-[#0E1B2A] pb-12 pt-24 text-white md:pb-14 md:pt-28">
         <div className="mx-auto max-w-7xl px-6">
 
-          <p className="text-sm font-black text-[#F28C28]">
+          <p className="text-[11px] font-black tracking-[0.08em] text-[#F28C28]">
             {t.eyebrow}
           </p>
 
-          <h1 className="mt-4 max-w-5xl text-5xl font-black leading-tight md:text-7xl">
+          <h1 className="mt-2.5 max-w-4xl text-4xl font-black leading-[1.2] md:text-5xl lg:text-[56px]">
             {t.title}
           </h1>
 
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-white/65">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65 md:text-[15px]">
             {t.intro}
           </p>
 
         </div>
       </section>
 
-      <section className="bg-white py-24">
+      <section className="bg-white py-14 md:py-16">
         <div className="mx-auto max-w-7xl px-6">
 
-          <p className="text-sm font-black text-[#14757A]">
+          <p className="text-[11px] font-black tracking-[0.08em] text-[#14757A]">
             KD TIRE
           </p>
 
-          <h2 className="mt-3 text-4xl font-black md:text-5xl">
+          <h2 className="mt-2 text-3xl font-black md:text-4xl">
             {t.processTitle}
           </h2>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {t.steps.map((step, index) => (
               <div
                 key={step}
-                className="rounded-[24px] bg-[#F7F4EE] p-7"
+                className="rounded-[18px] border border-[#0E1B2A]/5 bg-[#F7F4EE] p-5"
               >
-                <p className="text-sm font-black text-[#F28C28]">
+                <p className="text-[10px] font-black tracking-[0.08em] text-[#F28C28]">
                   0{index + 1}
                 </p>
 
-                <p className="mt-4 text-lg font-black leading-8">
+                <p className="mt-2.5 text-[15px] font-black leading-7">
                   {step}
                 </p>
               </div>
@@ -236,7 +236,7 @@ export default async function WholesalePage({
         </div>
       </section>
 
-      <section className="bg-[#12304A] py-24 text-white">
+      <section className="bg-[#12304A] py-14 text-white md:py-16">
         <div className="mx-auto max-w-7xl px-6">
 
           <p className="text-sm font-black text-[#F28C28]">
@@ -247,17 +247,17 @@ export default async function WholesalePage({
             {t.servicesTitle}
           </h2>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {t.services.map((service) => (
               <div
                 key={service}
-                className="rounded-[24px] border border-white/10 bg-white/5 p-7"
+                className="rounded-[18px] border border-white/10 bg-white/5 p-5"
               >
                 <span className="text-[#F28C28]">
                   ✓
                 </span>
 
-                <p className="mt-4 text-lg font-bold leading-8">
+                <p className="mt-2.5 text-[15px] font-bold leading-7">
                   {service}
                 </p>
               </div>
@@ -267,11 +267,11 @@ export default async function WholesalePage({
         </div>
       </section>
 
-      <section className="bg-[#F28C28] py-20">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between">
+      <section className="bg-[#F28C28] py-10 md:py-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 lg:flex-row lg:items-center lg:justify-between">
 
           <h2
-            className="max-w-3xl text-4xl font-black text-[#0E1B2A] md:text-5xl"
+            className="max-w-3xl text-3xl font-black text-[#0E1B2A] md:text-4xl"
             style={{
               color: "#0E1B2A",
               WebkitTextFillColor:
@@ -283,7 +283,7 @@ export default async function WholesalePage({
 
           <Link
             href={`/${currentLocale}/contact`}
-            className="shrink-0 rounded-xl bg-[#0E1B2A] px-8 py-4 text-center font-black text-white"
+            className="shrink-0 rounded-xl bg-[#0E1B2A] px-6 py-3.5 text-center text-sm font-black text-white"
             style={{
               color: "#FFFFFF",
               WebkitTextFillColor:
