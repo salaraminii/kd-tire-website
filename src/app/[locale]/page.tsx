@@ -1,3 +1,4 @@
+import type {Metadata} from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,6 +21,122 @@ const sizes = [
   "12R22.5",
   "13R22.5",
 ];
+
+
+function getSiteUrl() {
+  return (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "http://localhost:3000"
+  ).replace(/\/+$/, "");
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{
+    locale: string;
+  }>;
+}): Promise<Metadata> {
+  const {locale} = await params;
+
+  const currentLocale: TireLocale =
+    locale === "en" || locale === "ar"
+      ? locale
+      : "fa";
+
+  const metadata = {
+    fa: {
+      title:
+        "KD Tire | فروش عمده و تأمین لاستیک کامیون",
+      description:
+        "کاتالوگ و تأمین عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری؛ بررسی برند، سایز، محور، مشخصات فنی و ارسال درخواست قیمت.",
+      locale: "fa_IR",
+    },
+    en: {
+      title:
+        "KD Tire | Wholesale Truck Tire Supplier",
+      description:
+        "Wholesale truck tire catalogue and B2B sourcing for distributors, transport companies and commercial fleets. Compare brands, sizes and technical variants and request a quote.",
+      locale: "en_US",
+    },
+    ar: {
+      title:
+        "KD Tire | توريد إطارات الشاحنات بالجملة",
+      description:
+        "كتالوج وتوريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع مقارنة المقاسات والمواصفات وطلب عرض سعر.",
+      locale: "ar",
+    },
+  } as const;
+
+  const seo =
+    metadata[currentLocale];
+
+  return {
+    title: {
+      absolute: seo.title,
+    },
+
+    description:
+      seo.description,
+
+    alternates: {
+      canonical:
+        `/${currentLocale}`,
+
+      languages: {
+        fa: "/fa",
+        en: "/en",
+        ar: "/ar",
+        "x-default": "/en",
+      },
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: "KD Tire",
+      title: seo.title,
+      description:
+        seo.description,
+      url:
+        `/${currentLocale}`,
+      locale:
+        seo.locale,
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
+      images: [
+        {
+          url:
+            "/images/hero/kd-tire-hero-bright.png",
+          width: 1200,
+          height: 630,
+          alt:
+            "KD Tire wholesale truck tire supply",
+        },
+      ],
+    },
+
+    twitter: {
+      card:
+        "summary_large_image",
+      title:
+        seo.title,
+      description:
+        seo.description,
+      images: [
+        "/images/hero/kd-tire-hero-bright.png",
+      ],
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
 
 export default async function Home({
   params,
@@ -127,28 +244,33 @@ export default async function Home({
   const featuredPatterns = tirePatterns.slice(0, 6);
 
   const siteUrl =
-    globalThis.process?.env?.NEXT_PUBLIC_SITE_URL ||
-    "http://localhost:3000";
+    getSiteUrl();
 
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
     name: "KD Tire",
-    url: `${siteUrl}/${currentLocale}`,
+    alternateName: "KDTIRE",
+    url: siteUrl,
     description: t("heroDescription"),
   };
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
     name: "KD Tire",
-    url: `${siteUrl}/${currentLocale}`,
-    inLanguage:
-      currentLocale === "fa"
-        ? "fa-IR"
-        : currentLocale === "ar"
-          ? "ar"
-          : "en",
+    alternateName: "KDTIRE",
+    url: siteUrl,
+    publisher: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    inLanguage: [
+      "fa-IR",
+      "en",
+      "ar",
+    ],
   };
 
   return (

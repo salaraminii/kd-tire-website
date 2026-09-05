@@ -507,6 +507,9 @@ export default async function ProductPatternPage({
     productGroupID:
       pattern.slug,
 
+    category:
+      "Commercial Truck Tires",
+
     url:
       `${siteUrl}/${currentLocale}/products/${pattern.slug}`,
 
@@ -735,11 +738,12 @@ export default async function ProductPatternPage({
             {/* INFO */}
             <div>
 
-              <p className="text-sm font-black tracking-[0.16em] text-[#F28C28]">
-                {
-                  pattern.brand
-                }
-              </p>
+              <Link
+                href={`/${currentLocale}/brands/${pattern.brand.toLowerCase()}`}
+                className="inline-flex text-sm font-black tracking-[0.16em] text-[#F28C28] transition hover:text-[#FFAB55]"
+              >
+                {pattern.brand}
+              </Link>
 
               <h1 className="mt-1.5 text-4xl font-black md:text-5xl">
                 {

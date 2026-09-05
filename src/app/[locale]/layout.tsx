@@ -67,6 +67,11 @@ export async function generateMetadata({
 
     description: seo.description,
 
+    applicationName: "KD Tire",
+    creator: "KD Tire",
+    publisher: "KD Tire",
+    category: "business",
+
     keywords: [
       "KD Tire",
       "truck tires",
@@ -133,6 +138,14 @@ export async function generateMetadata({
         "max-video-preview": -1,
       },
     },
+
+    verification:
+      process.env.GOOGLE_SITE_VERIFICATION
+        ? {
+            google:
+              process.env.GOOGLE_SITE_VERIFICATION,
+          }
+        : undefined,
   };
 }
 

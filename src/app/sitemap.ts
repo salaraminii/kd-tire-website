@@ -8,8 +8,7 @@ import {
 
 function getSiteUrl() {
   return (
-    process.env
-      .NEXT_PUBLIC_SITE_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
     "http://localhost:3000"
   ).replace(/\/+$/, "");
 }
@@ -23,16 +22,52 @@ export default function sitemap():
     "fa",
     "en",
     "ar",
-  ];
+  ] as const;
 
   const staticPages = [
-    "",
-    "/products",
-    "/brands",
-    "/about",
-    "/contact",
-    "/wholesale",
-    "/container-calculator",
+    {
+      path: "",
+      priority: 1,
+      changeFrequency:
+        "weekly" as const,
+    },
+    {
+      path: "/products",
+      priority: 0.95,
+      changeFrequency:
+        "weekly" as const,
+    },
+    {
+      path: "/brands",
+      priority: 0.9,
+      changeFrequency:
+        "weekly" as const,
+    },
+    {
+      path:
+        "/container-calculator",
+      priority: 0.85,
+      changeFrequency:
+        "monthly" as const,
+    },
+    {
+      path: "/wholesale",
+      priority: 0.9,
+      changeFrequency:
+        "monthly" as const,
+    },
+    {
+      path: "/about",
+      priority: 0.75,
+      changeFrequency:
+        "monthly" as const,
+    },
+    {
+      path: "/contact",
+      priority: 0.75,
+      changeFrequency:
+        "monthly" as const,
+    },
   ];
 
   const brands =
@@ -51,38 +86,18 @@ export default function sitemap():
   for (
     const locale of locales
   ) {
-
     for (
       const page of staticPages
     ) {
       pages.push({
         url:
-          `${siteUrl}/${locale}${page}`,
-
-        lastModified:
-          new Date(),
+          `${siteUrl}/${locale}${page.path}`,
 
         changeFrequency:
-          page === "" ||
-          page === "/products"
-            ? "weekly"
-            : "monthly",
+          page.changeFrequency,
 
         priority:
-          page === ""
-            ? 1
-            : page ===
-                "/products"
-              ? 0.95
-              : page ===
-                  "/brands"
-                ? 0.9
-                : page ===
-                    "/wholesale" ||
-                  page ===
-                    "/container-calculator"
-                  ? 0.9
-                  : 0.8,
+          page.priority,
       });
     }
 
@@ -93,14 +108,11 @@ export default function sitemap():
         url:
           `${siteUrl}/${locale}/brands/${brand}`,
 
-        lastModified:
-          new Date(),
-
         changeFrequency:
           "weekly",
 
         priority:
-          0.9,
+          0.88,
       });
     }
 
@@ -111,9 +123,6 @@ export default function sitemap():
         url:
           `${siteUrl}/${locale}/products/${pattern.slug}`,
 
-        lastModified:
-          new Date(),
-
         changeFrequency:
           "weekly",
 
@@ -121,7 +130,6 @@ export default function sitemap():
           0.9,
       });
     }
-
   }
 
   return pages;

@@ -16,6 +16,13 @@ type Props = {
   params: Promise<{
     locale: string;
   }>;
+
+  searchParams?: Promise<
+    Record<
+      string,
+      string | string[] | undefined
+    >
+  >;
 };
 
 function getLocale(
@@ -109,8 +116,17 @@ const content = {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: Props): Promise<Metadata> {
   const {locale} = await params;
+
+  const query =
+    searchParams
+      ? await searchParams
+      : {};
+
+  const hasFilters =
+    Object.keys(query).length > 0;
 
   const currentLocale =
     getLocale(locale);
@@ -188,8 +204,14 @@ export async function generateMetadata({
       images: ["/images/hero/kd-tire-hero-bright.png"],
     },
     robots: {
-      index: true,
+      index: !hasFilters,
       follow: true,
+      googleBot: {
+        index: !hasFilters,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
   };
 }

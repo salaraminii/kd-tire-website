@@ -49,9 +49,7 @@ export async function generateMetadata({
         : "Calculate required truck tire containers using the required quantity and confirmed loading capacity.";
 
   return {
-    title: {
-      absolute: title,
-    },
+    title,
     description,
 
     alternates: {
@@ -73,41 +71,41 @@ export async function generateMetadata({
       },
     },
 
-
     openGraph: {
       type: "website",
       siteName: "KD Tire",
-      title: title,
-      description: description,
-      url: `/${currentLocale}/container-calculator`,
+      title,
+      description,
+      url:
+        `/${currentLocale}/container-calculator`,
       locale:
         currentLocale === "fa"
           ? "fa_IR"
           : currentLocale === "ar"
             ? "ar"
             : "en_US",
-      alternateLocale:
-        currentLocale === "fa"
-          ? ["en_US", "ar"]
-          : currentLocale === "ar"
-            ? ["fa_IR", "en_US"]
-            : ["fa_IR", "ar"],
       images: [
         {
-          url: "/images/hero/kd-tire-hero-bright.png",
+          url:
+            "/images/hero/kd-tire-hero-bright.png",
           width: 1200,
           height: 630,
-          alt: "KD Tire wholesale truck tire supply",
+          alt:
+            "KD Tire truck tire container calculator",
         },
       ],
     },
 
     twitter: {
-      card: "summary_large_image",
-      title: title,
-      description: description,
-      images: ["/images/hero/kd-tire-hero-bright.png"],
+      card:
+        "summary_large_image",
+      title,
+      description,
+      images: [
+        "/images/hero/kd-tire-hero-bright.png",
+      ],
     },
+
     robots: {
       index: true,
       follow: true,

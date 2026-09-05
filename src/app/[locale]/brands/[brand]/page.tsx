@@ -132,10 +132,8 @@ export async function generateMetadata({
 
   if (!brandName) {
     return {
-      title: {
-        absolute:
-          "Brand Not Found | KD Tire",
-      },
+      title:
+        "Brand Not Found | KD Tire",
 
       robots: {
         index: false,
@@ -158,6 +156,9 @@ export async function generateMetadata({
         ? `إطارات الشاحنات ${brandName} | KD Tire`
         : `${brandName} Truck Tires | KD Tire`;
 
+  const normalizedBrand =
+    brandName.toLowerCase();
+
   return {
     title: {
       absolute: title,
@@ -167,21 +168,56 @@ export async function generateMetadata({
 
     alternates: {
       canonical:
-        `/${currentLocale}/brands/${brand}`,
+        `/${currentLocale}/brands/${normalizedBrand}`,
 
       languages: {
         fa:
-          `/fa/brands/${brand}`,
+          `/fa/brands/${normalizedBrand}`,
 
         en:
-          `/en/brands/${brand}`,
+          `/en/brands/${normalizedBrand}`,
 
         ar:
-          `/ar/brands/${brand}`,
+          `/ar/brands/${normalizedBrand}`,
 
         "x-default":
-          `/en/brands/${brand}`,
+          `/en/brands/${normalizedBrand}`,
       },
+    },
+
+    openGraph: {
+      type: "website",
+      siteName: "KD Tire",
+      title,
+      description,
+      url:
+        `/${currentLocale}/brands/${normalizedBrand}`,
+      locale:
+        currentLocale === "fa"
+          ? "fa_IR"
+          : currentLocale === "ar"
+            ? "ar"
+            : "en_US",
+      images: [
+        {
+          url:
+            "/images/hero/kd-tire-hero-bright.png",
+          width: 1200,
+          height: 630,
+          alt:
+            `${brandName} truck tires at KD Tire`,
+        },
+      ],
+    },
+
+    twitter: {
+      card:
+        "summary_large_image",
+      title,
+      description,
+      images: [
+        "/images/hero/kd-tire-hero-bright.png",
+      ],
     },
 
     robots: {
