@@ -87,7 +87,7 @@ export async function generateMetadata({
             : ["fa_IR", "ar"],
       images: [
         {
-          url: "/images/hero/kd-tire-hero-bright.png",
+          url: "/images/hero/rahvar-merged-hero.png",
           width: 1200,
           height: 630,
           alt: "RAHVAR TIRE wholesale truck tire supply",
@@ -99,7 +99,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: seo.title,
       description: seo.description,
-      images: ["/images/hero/kd-tire-hero-bright.png"],
+      images: ["/images/hero/rahvar-merged-hero.png"],
     },
   };
 }

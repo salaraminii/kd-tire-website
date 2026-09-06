@@ -136,10 +136,10 @@ export async function generateMetadata({
 
   const title =
     currentLocale === "fa"
-      ? "کاتالوگ و فیلتر لاستیک کامیون | RAHVAR TIRE"
+      ? "کاتالوگ لاستیک کامیون و تایر سنگین | RAHVAR TIRE"
       : currentLocale === "ar"
-        ? "كتالوج إطارات الشاحنات | RAHVAR TIRE"
-        : "Wholesale Truck Tire Catalogue | RAHVAR TIRE";
+        ? "كتالوج إطارات الشاحنات والإطارات التجارية | RAHVAR TIRE"
+        : "Wholesale Truck Tire Catalogue & Commercial Tires | RAHVAR TIRE";
 
   return {
     title: {
@@ -189,7 +189,7 @@ export async function generateMetadata({
             : ["fa_IR", "ar"],
       images: [
         {
-          url: "/images/hero/kd-tire-hero-bright.png",
+          url: "/images/hero/rahvar-merged-hero.png",
           width: 1200,
           height: 630,
           alt: "RAHVAR TIRE wholesale truck tire supply",
@@ -201,7 +201,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: title,
       description: t.description,
-      images: ["/images/hero/kd-tire-hero-bright.png"],
+      images: ["/images/hero/rahvar-merged-hero.png"],
     },
     robots: {
       index: !hasFilters,

@@ -87,7 +87,7 @@ export async function generateMetadata({
       images: [
         {
           url:
-            "/images/hero/kd-tire-hero-bright.png",
+            "/images/hero/rahvar-merged-hero.png",
           width: 1200,
           height: 630,
           alt:
@@ -102,7 +102,7 @@ export async function generateMetadata({
       title,
       description,
       images: [
-        "/images/hero/kd-tire-hero-bright.png",
+        "/images/hero/rahvar-merged-hero.png",
       ],
     },
 

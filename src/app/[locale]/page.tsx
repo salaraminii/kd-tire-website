@@ -136,25 +136,25 @@ export async function generateMetadata({
   const metadata = {
     fa: {
       title:
-        `${SITE_CONFIG.brandNameFa} | ${SITE_CONFIG.brandName} | فروش عمده و تأمین لاستیک کامیون`,
+        `${SITE_CONFIG.brandNameFa} | فروش عمده لاستیک کامیون و تایر سنگین`,
       description:
-        "تأمین و فروش عمده لاستیک کامیون برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌های تجاری؛ جستجو بر اساس سایز و مدل، بررسی مشخصات فنی و ارسال درخواست قیمت.",
+        "فروش عمده و تأمین لاستیک کامیون و تایر سنگین برای فروشندگان، شرکت‌های حمل‌ونقل و ناوگان‌ها. بررسی سایز، مدل و مشخصات فنی و دریافت قیمت عمده.",
       locale:
         "fa_IR",
     },
     en: {
       title:
-        `${SITE_CONFIG.brandName} | Wholesale Truck Tire Supplier`,
+        `${SITE_CONFIG.brandName} | Wholesale Truck Tires & Commercial Tire Supply`,
       description:
-        "Wholesale truck tire supply for distributors, transport companies and commercial fleets. Search by size or model, compare technical specifications and request a quote.",
+        "Wholesale truck tires for distributors, transport companies and commercial fleets. Compare sizes, models and technical specifications, then request a wholesale quote.",
       locale:
         "en_US",
     },
     ar: {
       title:
-        `${SITE_CONFIG.brandName} | توريد إطارات الشاحنات بالجملة`,
+        `${SITE_CONFIG.brandName} | إطارات الشاحنات بالجملة وتوريد الإطارات التجارية`,
       description:
-        "توريد وبيع إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية مع البحث بالمقاس أو الموديل ومراجعة المواصفات وطلب السعر.",
+        "بيع وتوريد إطارات الشاحنات بالجملة للموزعين وشركات النقل والأساطيل التجارية. قارن المقاسات والموديلات والمواصفات الفنية واطلب عرض سعر.",
       locale:
         "ar",
     },
@@ -192,6 +192,12 @@ export async function generateMetadata({
         `/${currentLocale}`,
       locale:
         seo.locale,
+      alternateLocale:
+        currentLocale === "fa"
+          ? ["en_US", "ar"]
+          : currentLocale === "ar"
+            ? ["fa_IR", "en_US"]
+            : ["fa_IR", "ar"],
       images: [
         {
           url:
@@ -217,6 +223,13 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }
