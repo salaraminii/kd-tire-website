@@ -151,13 +151,17 @@ export async function generateMetadata({
 
   const t = content[currentLocale];
 
+  const title =
+    currentLocale === "fa"
+      ? "فروش عمده لاستیک کامیون | RAHVAR TIRE"
+      : currentLocale === "ar"
+        ? "بيع إطارات الشاحنات بالجملة | RAHVAR TIRE"
+        : "Wholesale Truck Tire Supply | RAHVAR TIRE";
+
   return {
-    title:
-      currentLocale === "fa"
-        ? "فروش عمده لاستیک کامیون | RAHVAR TIRE"
-        : currentLocale === "ar"
-          ? "بيع إطارات الشاحنات بالجملة | RAHVAR TIRE"
-          : "Wholesale Truck Tire Supply | RAHVAR TIRE",
+    title: {
+      absolute: title,
+    },
 
     description: t.intro,
 
@@ -169,6 +173,18 @@ export async function generateMetadata({
         en: "/en/wholesale",
         ar: "/ar/wholesale",
         "x-default": "/en/wholesale",
+      },
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
       },
     },
   };

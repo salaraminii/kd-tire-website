@@ -357,8 +357,10 @@ export async function generateMetadata({
 
   if (!pattern) {
     return {
-      title:
-        "Product Not Found | RAHVAR TIRE",
+      title: {
+        absolute:
+          "Product Not Found | RAHVAR TIRE",
+      },
 
       robots: {
         index: false,

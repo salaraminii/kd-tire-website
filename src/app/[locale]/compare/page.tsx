@@ -35,8 +35,10 @@ function getLocale(
 
 export const metadata:
   Metadata = {
-  title:
-    "Compare Truck Tires | RAHVAR TIRE",
+  title: {
+    absolute:
+      "Compare Truck Tires | RAHVAR TIRE",
+  },
 
   description:
     "Compare truck tire patterns and technical variants side by side.",

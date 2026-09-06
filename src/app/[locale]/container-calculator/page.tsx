@@ -49,7 +49,9 @@ export async function generateMetadata({
         : "Calculate required truck tire containers using the required quantity and confirmed loading capacity.";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
 
     alternates: {
@@ -109,6 +111,13 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }

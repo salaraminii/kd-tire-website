@@ -102,6 +102,18 @@ export async function generateMetadata({
       description: seo.description,
       images: ["/images/hero/rahvar-merged-hero.png"],
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+
   };
 }
 
