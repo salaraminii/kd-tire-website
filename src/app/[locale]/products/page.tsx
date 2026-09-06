@@ -59,6 +59,21 @@ const content = {
 
     sizes:
       "سایز اصلی",
+
+    seoTitle:
+      "راهنمای انتخاب برای سفارش عمده",
+
+    seoText:
+      "برای انتخاب دقیق‌تر، علاوه بر فیلتر کاتالوگ می‌توانید راهنماهای فنی را بررسی کنید یا مستقیماً وارد فرایند درخواست قیمت عمده شوید.",
+
+    guide:
+      "راهنماهای فنی",
+
+    wholesale:
+      "فروش عمده",
+
+    quote:
+      "درخواست قیمت",
   },
 
   en: {
@@ -85,6 +100,21 @@ const content = {
 
     sizes:
       "Core Sizes",
+
+    seoTitle:
+      "Resources for Wholesale Tire Selection",
+
+    seoText:
+      "Use the catalogue filters together with our technical buying guides, wholesale information and quote workflow to narrow down the right truck tire specification.",
+
+    guide:
+      "Technical Guides",
+
+    wholesale:
+      "Wholesale Supply",
+
+    quote:
+      "Request a Quote",
   },
 
   ar: {
@@ -111,6 +141,21 @@ const content = {
 
     sizes:
       "مقاسات رئيسية",
+
+    seoTitle:
+      "موارد لاختيار الإطارات بالجملة",
+
+    seoText:
+      "استخدم فلاتر الكتالوج مع الأدلة الفنية ومعلومات التوريد بالجملة ومسار طلب السعر للوصول إلى المواصفات المناسبة.",
+
+    guide:
+      "الأدلة الفنية",
+
+    wholesale:
+      "التوريد بالجملة",
+
+    quote:
+      "طلب السعر",
   },
 };
 
@@ -443,6 +488,47 @@ export default async function ProductsPage({
           }
         />
       </Suspense>
+
+      <section className="border-t border-black/5 bg-white py-7 md:py-9">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="rounded-2xl border border-black/6 bg-[#F7F4EE] px-5 py-5 md:flex md:items-center md:justify-between md:gap-8 md:px-6">
+
+            <div className="max-w-2xl">
+              <h2 className="text-xl font-black text-[#0E1B2A] md:text-2xl">
+                {t.seoTitle}
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-[#0E1B2A]/58">
+                {t.seoText}
+              </p>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2.5 md:mt-0 md:justify-end">
+              <Link
+                href={`/${currentLocale}/guides`}
+                className="rounded-lg border border-[#0E1B2A]/12 bg-white px-4 py-2.5 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+              >
+                {t.guide}
+              </Link>
+
+              <Link
+                href={`/${currentLocale}/wholesale`}
+                className="rounded-lg border border-[#0E1B2A]/12 bg-white px-4 py-2.5 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+              >
+                {t.wholesale}
+              </Link>
+
+              <Link
+                href={`/${currentLocale}/quote`}
+                className="rounded-lg bg-[#F28C28] px-4 py-2.5 text-xs font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
+              >
+                {t.quote}
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
 
       <Footer
         locale={
