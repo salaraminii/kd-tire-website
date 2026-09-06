@@ -29,7 +29,7 @@ export function canPerformRestrictedAction(
   return {
     allowed: false,
     reason:
-      "Phase 1 policy blocks all restricted production actions. A human must execute or explicitly enable a later controlled workflow.",
+      "Phase 2 policy blocks all restricted production actions. A human must execute or explicitly enable a later controlled workflow.",
     nextStatus: "waiting_approval",
   };
 }
@@ -58,7 +58,7 @@ export function canStartTask(
   return {
     allowed: true,
     reason:
-      "Task is allowed under the current Phase 1 policy.",
+      "Task is allowed under the current Phase 2 policy.",
     nextStatus: "in_progress",
   };
 }

@@ -54,6 +54,21 @@ export type AgentDefinition = {
   requiresHumanApproval: boolean;
 };
 
+export type AgentAuditEvent = {
+  id: string;
+  at: string;
+  type:
+    | "created"
+    | "approved"
+    | "rejected"
+    | "started"
+    | "completed"
+    | "blocked"
+    | "note";
+  actor: string;
+  message: string;
+};
+
 export type AgentTask = {
   id: string;
   title: string;
@@ -65,6 +80,8 @@ export type AgentTask = {
   target?: string;
   evidence?: string[];
   notes?: string[];
+  result?: unknown;
+  auditLog?: AgentAuditEvent[];
   createdAt: string;
   updatedAt: string;
 };
@@ -73,4 +90,38 @@ export type TaskDecision = {
   allowed: boolean;
   reason: string;
   nextStatus: TaskStatus;
+};
+
+export type SeoFinding = {
+  url: string;
+  severity:
+    | "info"
+    | "warning"
+    | "error";
+  code: string;
+  message: string;
+};
+
+export type SeoPageAudit = {
+  url: string;
+  status: number;
+  title: string | null;
+  description: string | null;
+  canonical: string | null;
+  robots: string | null;
+  hreflangCount: number;
+  h1Count: number;
+  findings: SeoFinding[];
+};
+
+export type SeoAuditResult = {
+  auditedAt: string;
+  siteUrl: string;
+  pagesAudited: number;
+  pages: SeoPageAudit[];
+  summary: {
+    errors: number;
+    warnings: number;
+    info: number;
+  };
 };

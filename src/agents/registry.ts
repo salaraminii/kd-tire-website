@@ -35,7 +35,7 @@ export const AGENT_REGISTRY: Record<
     id: "seo",
     name: "SEO Agent",
     purpose:
-      "Audit technical and on-page SEO, propose internal links and content improvements, and never mass-publish thin pages.",
+      "Run read-only technical/on-page SEO audits, propose improvements, and never modify or mass-publish pages without approval.",
     permissions: [
       "read_public_web",
       "read_project_files",
