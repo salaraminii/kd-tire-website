@@ -1,0 +1,26 @@
+[
+  {
+    "id": "SEO-001",
+    "title": "Review Search Console indexing",
+    "assignedTo": "seo",
+    "risk": "low",
+    "status": "proposed",
+    "output": "Find indexing issues and propose actions only"
+  },
+  {
+    "id": "CAT-001",
+    "title": "Normalize a supplier catalogue",
+    "assignedTo": "product-data",
+    "risk": "high",
+    "status": "waiting_approval",
+    "output": "Structured product draft with evidence per field; no publication"
+  },
+  {
+    "id": "DEV-001",
+    "title": "Implement an approved low-risk UI change",
+    "assignedTo": "developer",
+    "risk": "high",
+    "status": "waiting_approval",
+    "output": "Branch + build + PR; never push main"
+  }
+]

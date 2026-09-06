@@ -1,0 +1,43 @@
+name: Agent QA
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production build
+        run: npm run build
+
+      - name: Guard against stale site brand
+        run: |
+          if grep -R "KD TIRE" src --include='*.ts' --include='*.tsx'; then
+            echo "Stale KD TIRE brand reference found"
+            exit 1
+          fi
+
+      - name: Guard against forbidden direct deployment files
+        run: |
+          if grep -R "deploy_production.*true" src/agents 2>/dev/null; then
+            echo "Production auto-deploy must remain disabled"
+            exit 1
+          fi

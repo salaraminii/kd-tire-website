@@ -1,0 +1,76 @@
+export type AgentId =
+  | "orchestrator"
+  | "seo"
+  | "research"
+  | "product-data"
+  | "validator"
+  | "developer";
+
+export type AgentRisk =
+  | "low"
+  | "medium"
+  | "high"
+  | "critical";
+
+export type TaskStatus =
+  | "proposed"
+  | "waiting_approval"
+  | "approved"
+  | "in_progress"
+  | "qa"
+  | "blocked"
+  | "rejected"
+  | "done";
+
+export type AgentPermission =
+  | "read_public_web"
+  | "read_project_files"
+  | "analyze_catalogue"
+  | "analyze_search_console"
+  | "draft_content"
+  | "draft_code"
+  | "create_branch"
+  | "open_pull_request"
+  | "run_build"
+  | "run_static_qa"
+  | "request_human_approval";
+
+export type RestrictedAction =
+  | "push_main"
+  | "deploy_production"
+  | "publish_product_spec"
+  | "change_price"
+  | "send_customer_quote"
+  | "delete_page"
+  | "publish_unverified_claim";
+
+export type AgentDefinition = {
+  id: AgentId;
+  name: string;
+  purpose: string;
+  permissions: AgentPermission[];
+  prohibited: RestrictedAction[];
+  defaultRisk: AgentRisk;
+  requiresHumanApproval: boolean;
+};
+
+export type AgentTask = {
+  id: string;
+  title: string;
+  description: string;
+  requestedBy: "human" | AgentId;
+  assignedTo: AgentId;
+  risk: AgentRisk;
+  status: TaskStatus;
+  target?: string;
+  evidence?: string[];
+  notes?: string[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type TaskDecision = {
+  allowed: boolean;
+  reason: string;
+  nextStatus: TaskStatus;
+};
