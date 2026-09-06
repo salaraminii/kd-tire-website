@@ -17,6 +17,9 @@ import {
   tirePatterns,
   type TireLocale,
 } from "@/data/tires";
+import {
+  commercialLandingPages,
+} from "@/data/commercialLandingPages";
 
 import {
   getTranslations,
@@ -1015,6 +1018,58 @@ export default async function Home({
 
         </div>
 
+      </section>
+
+      <section className="border-t border-black/5 bg-white py-8 md:py-10">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+
+          <div>
+            <p className="text-[11px] font-black tracking-[0.14em] text-[#14757A]">
+              {currentLocale === "fa"
+                ? "مسیرهای خرید"
+                : currentLocale === "ar"
+                  ? "مسارات الشراء"
+                  : "BUYER PATHS"}
+            </p>
+
+            <h2 className="mt-1 text-2xl font-black text-[#0E1B2A] md:text-3xl">
+              {currentLocale === "fa"
+                ? "از نیاز واقعی به shortlist برسید"
+                : currentLocale === "ar"
+                  ? "من الاحتياج الفعلي إلى قائمة مختصرة"
+                  : "Start with the real buying requirement"}
+            </h2>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {commercialLandingPages.map(
+              (item) => (
+                <Link
+                  key={item.slug}
+                  href={`/${currentLocale}/solutions/${item.slug}`}
+                  className="group rounded-2xl border border-black/7 bg-[#F7F4EE] p-4 transition hover:-translate-y-0.5 hover:border-[#F28C28]/45 hover:bg-white"
+                >
+                  <p className="text-[10px] font-black tracking-[0.12em] text-[#14757A]">
+                    {item.eyebrow[currentLocale]}
+                  </p>
+
+                  <h3 className="mt-2 text-[15px] font-black leading-6 text-[#0E1B2A] transition group-hover:text-[#F28C28]">
+                    {item.title[currentLocale]}
+                  </h3>
+
+                  <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-[#52606D]">
+                    {item.description[currentLocale]}
+                  </p>
+
+                  <span className="mt-3 inline-flex text-xs font-black text-[#0E1B2A]">
+                    →
+                  </span>
+                </Link>
+              )
+            )}
+          </div>
+
+        </div>
       </section>
 
       <Footer

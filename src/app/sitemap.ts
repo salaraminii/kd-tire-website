@@ -11,6 +11,9 @@ import {
 import {
   SITE_CONFIG,
 } from "@/config/site";
+import {
+  commercialLandingPages,
+} from "@/data/commercialLandingPages";
 
 const locales = [
   "fa",
@@ -131,6 +134,30 @@ export default function sitemap():
         alternates:
           localizedAlternates(
             page.path
+          ),
+      });
+    }
+
+    for (
+      const commercialPage of
+        commercialLandingPages
+    ) {
+      const path =
+        `/solutions/${commercialPage.slug}`;
+
+      pages.push({
+        url:
+          pageUrl(
+            locale,
+            path
+          ),
+        changeFrequency:
+          "monthly",
+        priority:
+          0.93,
+        alternates:
+          localizedAlternates(
+            path
           ),
       });
     }
