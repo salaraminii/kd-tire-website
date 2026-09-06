@@ -110,9 +110,9 @@ export default async function Footer({
   return (
     <footer className="bg-[#091725] text-white">
 
-      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 sm:py-10">
+      <div className="mx-auto max-w-7xl px-5 py-7 sm:px-6 sm:py-9">
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-4">
 
           <div>
 
@@ -253,7 +253,7 @@ export default async function Footer({
 
         </div>
 
-        <div className="mt-8 border-t border-white/10 pt-5">
+        <div className="mt-7 border-t border-white/10 pt-4">
 
           <div className="flex flex-col gap-3 text-[11px] text-white/30 sm:flex-row sm:items-center sm:justify-between">
             <p>

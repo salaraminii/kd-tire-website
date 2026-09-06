@@ -495,7 +495,7 @@ export default async function Home({
       {/* Reference-style hero */}
       <section className="bg-[#071421] pt-[66px] text-white sm:pt-[74px]">
 
-        <div className="relative min-h-[470px] overflow-hidden lg:min-h-[520px]">
+        <div className="relative min-h-[445px] overflow-hidden lg:min-h-[495px]">
 
           <Image
             src="/images/hero/kd-tire-hero-bright.png"
@@ -508,36 +508,36 @@ export default async function Home({
 
           <div className="absolute inset-0 bg-[#071421]/38 lg:bg-gradient-to-r lg:from-[#071421]/10 lg:via-[#071421]/50 lg:to-[#071421]/98" />
 
-          <div className="absolute inset-y-0 end-[-90px] hidden w-[40%] lg:block">
-            <div className="relative h-full w-full opacity-95 [mask-image:radial-gradient(ellipse_at_center,black_56%,transparent_82%)]">
+          <div className="absolute inset-y-0 end-[-55px] hidden w-[33%] lg:block">
+            <div className="relative h-full w-full opacity-78 [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_80%)]">
               <Image
                 src="/images/hero/rahvar-hero-tire.jpg"
                 alt="Truck tire"
                 fill
                 priority
-                sizes="40vw"
-                className="object-cover object-center mix-blend-lighten"
+                sizes="33vw"
+                className="object-cover object-center mix-blend-screen"
               />
             </div>
           </div>
 
-          <div className="relative z-10 mx-auto flex min-h-[470px] max-w-7xl items-center px-5 sm:px-6 lg:min-h-[520px]">
+          <div className="relative z-10 mx-auto flex min-h-[445px] max-w-7xl items-center px-5 sm:px-6 lg:min-h-[495px]">
 
-            <div className="mx-auto max-w-[660px] text-center lg:ms-[36%] lg:me-[13%]">
+            <div className="mx-auto max-w-[640px] text-center lg:ms-[34%] lg:me-[16%]">
 
               <p className="text-sm font-black text-white/75">
                 {t("heroEyebrow")}
               </p>
 
-              <h1 className="mt-3 text-[38px] font-black leading-[1.15] sm:text-[50px] lg:text-[58px]">
+              <h1 className="mt-3 text-[36px] font-black leading-[1.14] sm:text-[48px] lg:text-[54px]">
                 {t("heroTitle1")}
                 <br />
                 {t("heroTitle2")}
               </h1>
 
-              <div className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-[#F28C28]" />
+              <div className="mx-auto mt-3.5 h-[2px] w-16 rounded-full bg-[#F28C28]" />
 
-              <p className="mx-auto mt-4 max-w-[610px] text-sm leading-7 text-white/72 sm:text-[15px]">
+              <p className="mx-auto mt-3.5 max-w-[590px] text-[13px] leading-6 text-white/68 sm:text-[14px] sm:leading-7">
                 {t(
                   "heroDescription"
                 )}
@@ -578,7 +578,7 @@ export default async function Home({
                   key={
                     item.number
                   }
-                  className="flex min-h-[82px] items-center gap-3 px-3 py-4 lg:px-5"
+                  className="flex min-h-[72px] items-center gap-3 px-3 py-3.5 lg:px-5"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center text-white/90">
                     {item.icon}
@@ -607,7 +607,7 @@ export default async function Home({
       </section>
 
       {/* Search */}
-      <section className="border-b border-black/5 bg-white py-4">
+      <section className="border-b border-black/5 bg-white py-3.5">
 
         <div className="mx-auto max-w-4xl px-5 sm:px-6">
 
@@ -625,7 +625,7 @@ export default async function Home({
       </section>
 
       {/* Applications */}
-      <section className="bg-[#F7F4EE] py-8 md:py-10">
+      <section className="bg-[#F7F4EE] py-7 md:py-9">
 
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
@@ -646,7 +646,7 @@ export default async function Home({
                   href={
                     category.href
                   }
-                  className="group relative min-h-[150px] overflow-hidden rounded-[10px] shadow-[0_10px_28px_rgba(14,27,42,0.10)]"
+                  className="group relative min-h-[142px] overflow-hidden rounded-[12px] shadow-[0_10px_26px_rgba(14,27,42,0.09)]"
                 >
                   <Image
                     src={
@@ -660,10 +660,10 @@ export default async function Home({
                     className="object-cover transition duration-500 group-hover:scale-[1.04]"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#071421]/90 via-[#071421]/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#071421]/88 via-[#071421]/42 to-transparent" />
 
-                  <div className="absolute inset-0 flex flex-col justify-center p-5 text-white">
-                    <strong className="text-xl font-black">
+                  <div className="absolute inset-0 flex flex-col justify-center p-4.5 text-white">
+                    <strong className="text-lg font-black sm:text-xl">
                       {
                         category.title
                       }
@@ -675,7 +675,7 @@ export default async function Home({
                       }
                     </span>
 
-                    <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/75 text-lg transition group-hover:border-[#F28C28] group-hover:bg-[#F28C28] group-hover:text-[#0E1B2A]">
+                    <span className="mt-3.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/70 text-base transition group-hover:border-[#F28C28] group-hover:bg-[#F28C28] group-hover:text-[#0E1B2A]">
                       →
                     </span>
                   </div>
@@ -692,9 +692,23 @@ export default async function Home({
       {/* Popular sizes + selected products */}
       <section className="bg-white py-8 md:py-10">
 
-        <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-6 lg:grid-cols-[1fr_240px]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <div className="space-y-4">
+          <div className="space-y-6">
+
+            <div className="flex items-end justify-between gap-4">
+              <h2 className="text-xl font-black">
+                {c.popularSizes}
+              </h2>
+
+              <Link
+                data-hover-text="true"
+                href={`/${currentLocale}/products`}
+                className="text-xs font-bold text-[#52606D]"
+              >
+                {c.allSizes} →
+              </Link>
+            </div>
 
             <div className="grid gap-3 md:grid-cols-3">
 
@@ -754,6 +768,20 @@ export default async function Home({
                 )
               )}
 
+            </div>
+
+            <div className="flex items-end justify-between gap-4 pt-1">
+              <h2 className="text-xl font-black">
+                {c.selected}
+              </h2>
+
+              <Link
+                data-hover-text="true"
+                href={`/${currentLocale}/products`}
+                className="text-xs font-bold text-[#52606D]"
+              >
+                {c.allProducts} →
+              </Link>
             </div>
 
             <div className="grid gap-3 md:grid-cols-3">
@@ -858,50 +886,22 @@ export default async function Home({
 
           </div>
 
-          <aside className="flex flex-col justify-center gap-9 border-s border-black/5 ps-0 lg:ps-6">
-
-            <div>
-              <h3 className="text-xl font-black">
-                {c.popularSizes}
-              </h3>
-              <Link
-                data-hover-text="true"
-                href={`/${currentLocale}/products`}
-                className="mt-2 inline-flex text-xs font-bold text-[#52606D]"
-              >
-                ← {c.allSizes}
-              </Link>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-black">
-                {c.selected}
-              </h3>
-              <Link
-                data-hover-text="true"
-                href={`/${currentLocale}/products`}
-                className="mt-2 inline-flex text-xs font-bold text-[#52606D]"
-              >
-                ← {c.allProducts}
-              </Link>
-            </div>
-
-          </aside>
+          
 
         </div>
 
       </section>
 
       {/* Why RAHVAR */}
-      <section className="bg-[#0C2540] py-8 text-white md:py-10">
+      <section className="bg-[#0C2540] py-7 text-white md:py-9">
 
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <h2 className="mb-5 text-xl font-black md:text-2xl">
+          <h2 className="mb-4 text-lg font-black md:text-xl">
             {c.why}
           </h2>
 
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
 
             {advantages.map(
               (item) => (
@@ -909,19 +909,19 @@ export default async function Home({
                   key={
                     item.number
                   }
-                  className="rounded-[10px] border border-white/10 bg-white/[0.05] p-4"
+                  className="rounded-[10px] border border-white/10 bg-white/[0.045] p-3.5"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center text-white">
+                  <div className="flex h-9 w-9 items-center justify-center text-white">
                     {item.icon}
                   </div>
 
-                  <h3 className="mt-3 text-sm font-black sm:text-base">
+                  <h3 className="mt-2.5 text-[13px] font-black sm:text-sm">
                     {
                       item.title
                     }
                   </h3>
 
-                  <p className="mt-1.5 text-[10px] leading-5 text-white/55 sm:text-[11px]">
+                  <p className="mt-1 text-[10px] leading-4.5 text-white/50 sm:text-[11px]">
                     {
                       item.text
                     }
@@ -947,7 +947,7 @@ export default async function Home({
 
           <div className="mx-auto mt-2 h-[2px] w-14 bg-[#F28C28]" />
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
 
             {process[
               currentLocale
@@ -962,19 +962,19 @@ export default async function Home({
                   }
                   className="relative text-center"
                 >
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E8EDF1] text-lg font-black text-[#0C2540] ring-1 ring-[#0C2540]/10">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#0C2540] text-sm font-black text-white shadow-[0_6px_16px_rgba(12,37,64,0.12)] ring-4 ring-white">
                     {
                       index + 1
                     }
                   </div>
 
-                  <h3 className="mt-3 text-[12px] font-black">
+                  <h3 className="mt-2.5 text-[12px] font-black">
                     {
                       step[1]
                     }
                   </h3>
 
-                  <p className="mt-1 text-[10px] leading-5 text-[#6F7782]">
+                  <p className="mt-1 text-[10px] leading-4.5 text-[#6F7782]">
                     {
                       step[2]
                     }
@@ -982,7 +982,7 @@ export default async function Home({
 
                   {index <
                     5 && (
-                    <div className="absolute start-[68%] top-6 hidden w-[64%] border-t border-dashed border-[#0E1B2A]/25 lg:block" />
+                    <div className="absolute start-[68%] top-[22px] hidden w-[64%] border-t-2 border-dashed border-[#0C2540]/22 lg:block" />
                   )}
                 </div>
               )
@@ -995,7 +995,7 @@ export default async function Home({
       </section>
 
       {/* Final CTA */}
-      <section className="relative overflow-hidden bg-[#0A2035] py-7 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#0A2035] via-[#0C2540] to-[#122E49] py-6.5 text-white">
 
         <div className="absolute inset-0 opacity-20 [background:radial-gradient(circle_at_80%_50%,#F28C28_0,transparent_34%)]" />
 

@@ -188,7 +188,7 @@ export default function HomeProductSearch({
       onSubmit={submit}
       className="relative"
     >
-      <div className="flex overflow-hidden rounded-xl border border-[#0E1B2A]/10 bg-white shadow-[0_12px_34px_rgba(14,27,42,0.08)]">
+      <div className="flex overflow-hidden rounded-xl border border-[#0E1B2A]/8 bg-white shadow-[0_10px_28px_rgba(14,27,42,0.07)] transition focus-within:border-[#F28C28]/60 focus-within:shadow-[0_12px_34px_rgba(242,140,40,0.10)]">
 
         <div className="relative min-w-0 flex-1">
 
@@ -208,7 +208,7 @@ export default function HomeProductSearch({
             placeholder={
               t.placeholder
             }
-            className="h-12 w-full bg-transparent pe-4 ps-11 text-left text-[13px] font-bold text-[#0E1B2A] outline-none placeholder:font-normal placeholder:text-[#818B96]"
+            className="h-11 w-full bg-transparent pe-4 ps-10 text-left text-[13px] font-bold text-[#0E1B2A] outline-none placeholder:font-normal placeholder:text-[#818B96]"
           />
 
           {query.trim() &&
@@ -264,7 +264,7 @@ export default function HomeProductSearch({
 
         <button
           type="submit"
-          className="shrink-0 bg-[#F28C28] px-5 text-[13px] font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
+          className="shrink-0 bg-[#F28C28] px-5 text-[13px] font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] hover:font-extrabold"
         >
           {t.button}
         </button>
@@ -280,7 +280,7 @@ function SearchIcon() {
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className="absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#75808C]"
+      className="absolute start-3.5 top-1/2 h-[15px] w-[15px] -translate-y-1/2 text-[#75808C]"
     >
       <circle
         cx="11"

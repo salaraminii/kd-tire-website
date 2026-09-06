@@ -85,3 +85,43 @@ footer a:not([class*="bg-"]):hover {
   color: #f28c28 !important;
   -webkit-text-fill-color: #f28c28 !important;
 }
+
+
+/* Premium hover treatment for text links */
+a[data-hover-text="true"],
+header nav a,
+footer a:not([class*="bg-"]) {
+  position: relative;
+  transition:
+    color 180ms ease,
+    font-weight 180ms ease,
+    opacity 180ms ease;
+}
+
+a[data-hover-text="true"]::after,
+header nav a::after,
+footer a:not([class*="bg-"])::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 1px;
+  background: #f28c28;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+a[data-hover-text="true"]:hover,
+header nav a:hover,
+footer a:not([class*="bg-"]):hover {
+  color: #f28c28 !important;
+  -webkit-text-fill-color: #f28c28 !important;
+  font-weight: 800;
+}
+
+a[data-hover-text="true"]:hover::after,
+header nav a:hover::after,
+footer a:not([class*="bg-"]):hover::after {
+  transform: scaleX(1);
+}

@@ -265,7 +265,7 @@ export default function Header() {
 
           </Link>
 
-          <nav dir={language === "en" ? "ltr" : "rtl"} className="hidden flex-1 items-center justify-center gap-5 text-[13px] font-semibold xl:flex">
+          <nav dir={language === "en" ? "ltr" : "rtl"} className="hidden flex-1 items-center justify-center gap-6 text-[13px] font-semibold xl:flex">
 
             {links.map(
               (link) => {
