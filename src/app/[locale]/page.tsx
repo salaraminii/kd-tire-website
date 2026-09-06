@@ -495,70 +495,75 @@ export default async function Home({
       {/* Reference-style hero */}
       <section className="bg-[#071421] pt-[66px] text-white sm:pt-[74px]">
 
-        <div className="relative min-h-[445px] overflow-hidden lg:min-h-[495px]">
+        <div className="overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_center,#0C2C4A_0%,#071421_58%,#05111D_100%)]">
 
-          <Image
-            src="/images/hero/kd-tire-hero-bright.png"
-            alt={`${SITE_CONFIG.brandName} truck supply`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-left"
-          />
+          <div className="mx-auto max-w-7xl px-5 sm:px-6">
 
-          <div className="absolute inset-0 bg-[#071421]/38 lg:bg-gradient-to-r lg:from-[#071421]/10 lg:via-[#071421]/50 lg:to-[#071421]/98" />
+            <div className="grid min-h-[445px] items-stretch lg:min-h-[500px] lg:grid-cols-[0.9fr_1fr_0.78fr]">
 
-          <div className="absolute inset-y-0 end-[-55px] hidden w-[33%] lg:block">
-            <div className="relative h-full w-full opacity-78 [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_80%)]">
-              <Image
-                src="/images/hero/rahvar-hero-tire.jpg"
-                alt="Truck tire"
-                fill
-                priority
-                sizes="33vw"
-                className="object-cover object-center mix-blend-screen"
-              />
-            </div>
-          </div>
+              <div className="relative hidden overflow-hidden lg:block">
+                <Image
+                  src="/images/hero/kd-tire-hero-bright.png"
+                  alt={`${SITE_CONFIG.brandName} truck supply`}
+                  fill
+                  priority
+                  sizes="40vw"
+                  className="object-cover object-left"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#071421]/0 via-[#071421]/12 to-[#071421]/38" />
+              </div>
 
-          <div className="relative z-10 mx-auto flex min-h-[445px] max-w-7xl items-center px-5 sm:px-6 lg:min-h-[495px]">
+              <div className="relative flex items-center py-10 sm:py-12 lg:py-0">
+                <div className="relative z-10 w-full text-center lg:text-right">
 
-            <div className="mx-auto max-w-[640px] text-center lg:ms-[34%] lg:me-[16%]">
+                  <p className="text-sm font-black text-white/76">
+                    {t("heroEyebrow")}
+                  </p>
 
-              <p className="text-sm font-black text-white/75">
-                {t("heroEyebrow")}
-              </p>
+                  <h1 className="mt-3 text-[37px] font-black leading-[1.1] sm:text-[50px] lg:text-[58px]">
+                    {t("heroTitle1")}
+                    <br />
+                    {t("heroTitle2")}
+                  </h1>
 
-              <h1 className="mt-3 text-[36px] font-black leading-[1.14] sm:text-[48px] lg:text-[54px]">
-                {t("heroTitle1")}
-                <br />
-                {t("heroTitle2")}
-              </h1>
+                  <p className="mt-4 text-[13px] leading-6 text-white/72 sm:text-[14px] sm:leading-7 lg:max-w-[560px] lg:ms-auto">
+                    {t("heroDescription")}
+                  </p>
 
-              <div className="mx-auto mt-3.5 h-[2px] w-16 rounded-full bg-[#F28C28]" />
+                  <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
 
-              <p className="mx-auto mt-3.5 max-w-[590px] text-[13px] leading-6 text-white/68 sm:text-[14px] sm:leading-7">
-                {t(
-                  "heroDescription"
-                )}
-              </p>
+                    <Link
+                      href={`/${currentLocale}/quote`}
+                      className="inline-flex min-h-[50px] items-center justify-center rounded-lg bg-[#F28C28] px-7 text-sm font-black text-[#0E1B2A] shadow-[0_12px_26px_rgba(242,140,40,0.22)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                    >
+                      {c.requestQuote}
+                    </Link>
 
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                    <Link
+                      href={`/${currentLocale}/products`}
+                      className="inline-flex min-h-[50px] items-center justify-center rounded-lg border border-white/60 bg-transparent px-7 text-sm font-black text-white transition hover:border-[#F28C28] hover:text-[#F28C28]"
+                    >
+                      {t("viewProducts")}
+                    </Link>
 
-                <Link
-                  href={`/${currentLocale}/quote`}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#F28C28] px-6 text-sm font-black text-[#0E1B2A] shadow-[0_12px_26px_rgba(242,140,40,0.22)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
-                >
-                  {c.requestQuote}
-                </Link>
+                  </div>
 
-                <Link
-                  href={`/${currentLocale}/products`}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-white/60 bg-[#071421]/15 px-6 text-sm font-black text-white transition hover:border-[#F28C28] hover:text-[#F28C28]"
-                >
-                  {t("viewProducts")}
-                </Link>
+                </div>
+              </div>
 
+              <div className="relative hidden lg:block">
+                <div className="absolute inset-y-0 start-0 w-px bg-white/10" />
+                <div className="relative h-full w-full">
+                  <Image
+                    src="/images/hero/rahvar-hero-tire.jpg"
+                    alt="Truck tire"
+                    fill
+                    priority
+                    sizes="26vw"
+                    className="object-cover object-right"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#071421]/8" />
+                </div>
               </div>
 
             </div>
