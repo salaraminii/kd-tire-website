@@ -57,3 +57,31 @@ button {
   width: 100%;
   overflow-x: hidden;
 }
+
+/* RAHVAR premium linked-text hover */
+a[data-hover-text="true"] {
+  transition:
+    color 180ms ease,
+    font-weight 180ms ease,
+    opacity 180ms ease;
+}
+
+a[data-hover-text="true"]:hover {
+  color: #f28c28 !important;
+  -webkit-text-fill-color: #f28c28 !important;
+  font-weight: 800;
+}
+
+/* Navigation/footer text links should always feel interactive. */
+header nav a,
+footer a:not([class*="bg-"]) {
+  transition:
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+header nav a:hover,
+footer a:not([class*="bg-"]):hover {
+  color: #f28c28 !important;
+  -webkit-text-fill-color: #f28c28 !important;
+}

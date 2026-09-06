@@ -203,7 +203,7 @@ export default function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0B1622]/95 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-md">
 
-        <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between px-4 sm:h-[74px] sm:px-6">
+        <div dir="ltr" className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-5 px-4 sm:h-[74px] sm:px-6">
 
           <Link
             href={`/${language}`}
@@ -217,12 +217,12 @@ export default function Header() {
               width={42}
               height={42}
               priority
-              className="h-9 w-9 rounded-lg object-cover sm:h-10 sm:w-10"
+              className="h-8 w-8 rounded-md object-cover sm:h-9 sm:w-9"
             />
 
             <div className="leading-none">
 
-              <div className="whitespace-nowrap text-[16px] font-black tracking-[-0.02em] sm:text-[20px]">
+              <div className="whitespace-nowrap text-[15px] font-black tracking-[-0.02em] sm:text-[18px]">
 
                 <span
                   style={{
@@ -265,7 +265,7 @@ export default function Header() {
 
           </Link>
 
-          <nav className="hidden items-center gap-4 text-sm font-semibold xl:flex">
+          <nav dir={language === "en" ? "ltr" : "rtl"} className="hidden flex-1 items-center justify-center gap-5 text-[13px] font-semibold xl:flex">
 
             {links.map(
               (link) => {
@@ -282,6 +282,7 @@ export default function Header() {
                     href={
                       link.href
                     }
+                    data-hover-text="true"
                     className={`transition ${
                       active
                         ? "text-[#F28C28]"

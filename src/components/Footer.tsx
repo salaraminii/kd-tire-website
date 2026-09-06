@@ -45,6 +45,14 @@ export default async function Footer({
         "درخواست قیمت",
       rights:
         "تمامی حقوق محفوظ است.",
+      contactInfo:
+        "اطلاعات تماس",
+      quick:
+        "دسترسی سریع",
+      saman:
+        "سامان",
+      salar:
+        "سالار",
     },
 
     en: {
@@ -60,6 +68,14 @@ export default async function Footer({
         "Quote Request",
       rights:
         "All rights reserved.",
+      contactInfo:
+        "Contact Information",
+      quick:
+        "Quick Links",
+      saman:
+        "Saman",
+      salar:
+        "Salar",
     },
 
     ar: {
@@ -75,6 +91,14 @@ export default async function Footer({
         "طلب السعر",
       rights:
         "جميع الحقوق محفوظة.",
+      contactInfo:
+        "معلومات الاتصال",
+      quick:
+        "روابط سريعة",
+      saman:
+        "سامان",
+      salar:
+        "سالار",
     },
   };
 
@@ -84,11 +108,11 @@ export default async function Footer({
     ];
 
   return (
-    <footer className="bg-[#0B1622] text-white">
+    <footer className="bg-[#091725] text-white">
 
-      <div className="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 sm:py-10">
 
-        <div className="grid gap-9 sm:gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
 
           <div>
 
@@ -97,198 +121,141 @@ export default async function Footer({
               className="inline-flex items-center gap-2.5"
               aria-label={SITE_CONFIG.brandName}
             >
-
               <Image
                 src="/images/brand/rahvar-tire-mark.png"
                 alt=""
-                width={44}
-                height={44}
-                className="h-11 w-11 rounded-xl object-cover"
+                width={42}
+                height={42}
+                className="h-10 w-10 rounded-lg object-cover"
               />
 
               <div>
-
-                <div className="text-xl font-black tracking-tight">
-
-                  <span
-                    style={{
-                      color: "#ffffff",
-                      WebkitTextFillColor:
-                        "#ffffff",
-                    }}
-                  >
+                <div className="text-lg font-black tracking-tight">
+                  <span className="text-white">
                     RAHVAR
                   </span>
-
-                  <span
-                    className="ms-1"
-                    style={{
-                      color: "#F28C28",
-                      WebkitTextFillColor:
-                        "#F28C28",
-                    }}
-                  >
+                  <span className="ms-1 text-[#F28C28]">
                     TIRE
                   </span>
-
                 </div>
 
                 {currentLocale === "fa" && (
-                  <p className="mt-1 text-[11px] font-bold text-white/45">
+                  <p className="mt-1 text-[10px] font-bold text-white/40">
                     {SITE_CONFIG.brandNameFa}
                   </p>
                 )}
-
               </div>
-
             </Link>
 
-            <p className="mt-3.5 max-w-xs text-sm leading-6 text-white/50">
+            <p className="mt-4 max-w-xs text-[12px] leading-6 text-white/48">
               {t("footerText")}
             </p>
 
-            <Link
-              href={`/${currentLocale}/quote`}
-              className="mt-4 inline-flex rounded-xl bg-[#F28C28] px-4 py-2.5 text-xs font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
-            >
-              {l.quote}
-            </Link>
-
           </div>
 
           <div>
+            <h3 className="text-sm font-black">
+              {l.quick}
+            </h3>
 
-            <h3 className="font-black">
+            <div className="mt-4 flex flex-col gap-2.5 text-[12px] text-white/55">
+              <Link data-hover-text="true" href={`/${currentLocale}`}>
+                {t("home")}
+              </Link>
+              <Link data-hover-text="true" href={`/${currentLocale}/products`}>
+                {l.catalogue}
+              </Link>
+              <Link data-hover-text="true" href={`/${currentLocale}/brands`}>
+                {l.brands}
+              </Link>
+              <Link data-hover-text="true" href={`/${currentLocale}/wholesale`}>
+                {t("wholesale")}
+              </Link>
+              <Link data-hover-text="true" href={`/${currentLocale}/about`}>
+                {t("about")}
+              </Link>
+              <Link data-hover-text="true" href={`/${currentLocale}/contact`}>
+                {t("contact")}
+              </Link>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-black">
               {t("products")}
             </h3>
 
-            <div className="mt-3.5 flex flex-col gap-2.5 text-sm text-white/55">
-
-              <Link
-                href={`/${currentLocale}/products`}
-                className="transition hover:text-[#F28C28]"
-              >
-                {l.catalogue}
-              </Link>
-
-              <Link
-                href={`/${currentLocale}/products?axle=MULTI_POSITION&application=LONG_HAUL_HIGH_SPEED`}
-                className="transition hover:text-[#F28C28]"
-              >
+            <div className="mt-4 flex flex-col gap-2.5 text-[12px] text-white/55">
+              <Link data-hover-text="true" href={`/${currentLocale}/products?axle=MULTI_POSITION&application=LONG_HAUL_HIGH_SPEED`}>
                 {t("steer")}
               </Link>
-
-              <Link
-                href={`/${currentLocale}/products?axle=DRIVE`}
-                className="transition hover:text-[#F28C28]"
-              >
+              <Link data-hover-text="true" href={`/${currentLocale}/products?axle=DRIVE`}>
                 {t("drive")}
               </Link>
-
-              <Link
-                href={`/${currentLocale}/products?axle=TRAILER`}
-                className="transition hover:text-[#F28C28]"
-              >
+              <Link data-hover-text="true" href={`/${currentLocale}/products?axle=TRAILER`}>
                 {t("trailer")}
               </Link>
-
-            </div>
-
-          </div>
-
-          <div>
-
-            <h3 className="font-black">
-              {t("company")}
-            </h3>
-
-            <div className="mt-5 flex flex-col gap-3 text-white/55">
-
-              <Link
-                href={`/${currentLocale}/brands`}
-                className="transition hover:text-[#F28C28]"
-              >
-                {l.brands}
-              </Link>
-
-              <Link
-                href={`/${currentLocale}/guides`}
-                className="transition hover:text-[#F28C28]"
-              >
-                {l.guides}
-              </Link>
-
-              <Link
-                href={`/${currentLocale}/container-calculator`}
-                className="transition hover:text-[#F28C28]"
-              >
+              <Link data-hover-text="true" href={`/${currentLocale}/container-calculator`}>
                 {l.calculator}
               </Link>
-
-              <Link
-                href={`/${currentLocale}/wholesale`}
-                className="transition hover:text-[#F28C28]"
-              >
-                {t("wholesale")}
+              <Link data-hover-text="true" href={`/${currentLocale}/guides`}>
+                {l.guides}
               </Link>
-
-              <Link
-                href={`/${currentLocale}/about`}
-                className="transition hover:text-[#F28C28]"
-              >
-                {t("about")}
-              </Link>
-
-              <Link
-                href={`/${currentLocale}/contact`}
-                className="transition hover:text-[#F28C28]"
-              >
-                {t("contact")}
-              </Link>
-
             </div>
-
           </div>
 
           <div>
-
-            <h3 className="font-black">
-              {t("language")}
+            <h3 className="text-sm font-black">
+              {l.contactInfo}
             </h3>
 
-            <div className="mt-5 flex flex-col gap-3 text-white/55">
+            <div
+              dir="ltr"
+              className="mt-4 space-y-2.5 text-left text-[12px] text-white/60"
+            >
+              <p>
+                <strong className="text-white">
+                  {l.saman}:
+                </strong>{" "}
+                +98 939 562 7566
+              </p>
 
-              <Link
-                href="/fa"
-                className="transition hover:text-[#F28C28]"
+              <p>
+                <strong className="text-white">
+                  WhatsApp:
+                </strong>{" "}
+                +98 914 382 4092
+              </p>
+
+              <p>
+                <strong className="text-white">
+                  {l.salar}:
+                </strong>{" "}
+                +98 914 824 0491
+              </p>
+
+              <p>
+                <strong className="text-white">
+                  WhatsApp:
+                </strong>{" "}
+                +46 70 747 8562
+              </p>
+
+              <a
+                data-hover-text="true"
+                href="mailto:salaramini1993@gmail.com"
+                className="inline-block"
               >
-                فارسی
-              </Link>
-
-              <Link
-                href="/en"
-                className="transition hover:text-[#F28C28]"
-              >
-                English
-              </Link>
-
-              <Link
-                href="/ar"
-                className="transition hover:text-[#F28C28]"
-              >
-                العربية
-              </Link>
-
+                salaramini1993@gmail.com
+              </a>
             </div>
-
           </div>
 
         </div>
 
-        <div className="mt-8 border-t border-white/10 pt-5 sm:mt-10 sm:pt-5">
+        <div className="mt-8 border-t border-white/10 pt-5">
 
-          <div className="flex flex-col gap-4 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between">
-
+          <div className="flex flex-col gap-3 text-[11px] text-white/30 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © 2026 {SITE_CONFIG.brandName}.{" "}
               {l.rights}
@@ -297,7 +264,6 @@ export default async function Footer({
             <p>
               {SITE_CONFIG.businessType}
             </p>
-
           </div>
 
         </div>
