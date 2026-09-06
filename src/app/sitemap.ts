@@ -8,20 +8,45 @@ import {
 import {
   tireGuides,
 } from "@/data/guides";
-import {SITE_CONFIG} from "@/config/site";
+import {
+  SITE_CONFIG,
+} from "@/config/site";
 
+const locales = [
+  "fa",
+  "en",
+  "ar",
+] as const;
+
+type Locale =
+  (typeof locales)[number];
+
+function localizedAlternates(
+  path: string
+) {
+  return {
+    languages: {
+      fa:
+        `${SITE_CONFIG.siteUrl}/fa${path}`,
+      en:
+        `${SITE_CONFIG.siteUrl}/en${path}`,
+      ar:
+        `${SITE_CONFIG.siteUrl}/ar${path}`,
+      "x-default":
+        `${SITE_CONFIG.siteUrl}/en${path}`,
+    },
+  };
+}
+
+function pageUrl(
+  locale: Locale,
+  path: string
+) {
+  return `${SITE_CONFIG.siteUrl}/${locale}${path}`;
+}
 
 export default function sitemap():
   MetadataRoute.Sitemap {
-  const siteUrl =
-    SITE_CONFIG.siteUrl;
-
-  const locales = [
-    "fa",
-    "en",
-    "ar",
-  ] as const;
-
   const staticPages = [
     {
       path: "",
@@ -36,23 +61,10 @@ export default function sitemap():
         "weekly" as const,
     },
     {
-      path: "/brands",
-      priority: 0.9,
-      changeFrequency:
-        "weekly" as const,
-    },
-    {
       path: "/guides",
-      priority: 0.9,
+      priority: 0.92,
       changeFrequency:
         "weekly" as const,
-    },
-    {
-      path:
-        "/container-calculator",
-      priority: 0.85,
-      changeFrequency:
-        "monthly" as const,
     },
     {
       path: "/wholesale",
@@ -61,14 +73,27 @@ export default function sitemap():
         "monthly" as const,
     },
     {
+      path: "/brands",
+      priority: 0.86,
+      changeFrequency:
+        "weekly" as const,
+    },
+    {
+      path:
+        "/container-calculator",
+      priority: 0.82,
+      changeFrequency:
+        "monthly" as const,
+    },
+    {
       path: "/about",
-      priority: 0.75,
+      priority: 0.7,
       changeFrequency:
         "monthly" as const,
     },
     {
       path: "/contact",
-      priority: 0.75,
+      priority: 0.7,
       changeFrequency:
         "monthly" as const,
     },
@@ -95,58 +120,87 @@ export default function sitemap():
     ) {
       pages.push({
         url:
-          `${siteUrl}/${locale}${page.path}`,
-
+          pageUrl(
+            locale,
+            page.path
+          ),
         changeFrequency:
           page.changeFrequency,
-
         priority:
           page.priority,
+        alternates:
+          localizedAlternates(
+            page.path
+          ),
       });
     }
 
     for (
       const guide of tireGuides
     ) {
+      const path =
+        `/guides/${guide.slug}`;
+
       pages.push({
         url:
-          `${siteUrl}/${locale}/guides/${guide.slug}`,
-
+          pageUrl(
+            locale,
+            path
+          ),
         changeFrequency:
           "monthly",
-
         priority:
-          0.85,
+          0.88,
+        alternates:
+          localizedAlternates(
+            path
+          ),
       });
     }
 
     for (
       const brand of brands
     ) {
+      const path =
+        `/brands/${brand}`;
+
       pages.push({
         url:
-          `${siteUrl}/${locale}/brands/${brand}`,
-
+          pageUrl(
+            locale,
+            path
+          ),
         changeFrequency:
           "weekly",
-
         priority:
-          0.88,
+          0.84,
+        alternates:
+          localizedAlternates(
+            path
+          ),
       });
     }
 
     for (
       const pattern of tirePatterns
     ) {
+      const path =
+        `/products/${pattern.slug}`;
+
       pages.push({
         url:
-          `${siteUrl}/${locale}/products/${pattern.slug}`,
-
+          pageUrl(
+            locale,
+            path
+          ),
         changeFrequency:
           "weekly",
-
         priority:
           0.9,
+        alternates:
+          localizedAlternates(
+            path
+          ),
       });
     }
   }

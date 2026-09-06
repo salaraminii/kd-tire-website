@@ -37,6 +37,21 @@ const copy = {
       "محتوای کاربردی برای مقایسه سایزها، موقعیت محور، مشخصات فنی، نوع سرویس و برنامه‌ریزی سفارش عمده.",
     read:
       "مطالعه راهنما",
+
+    buyerTitle:
+      "بعد از مطالعه، محصول مناسب را پیدا کنید",
+
+    buyerText:
+      "از راهنماهای فنی برای محدود کردن انتخاب استفاده کنید و سپس کاتالوگ محصولات، شرایط فروش عمده یا درخواست قیمت را بررسی کنید.",
+
+    products:
+      "مشاهده محصولات",
+
+    wholesale:
+      "فروش عمده",
+
+    quote:
+      "درخواست قیمت",
   },
 
   en: {
@@ -48,6 +63,21 @@ const copy = {
       "Practical resources for comparing sizes, axle positions, technical specifications, service applications and wholesale order planning.",
     read:
       "Read Guide",
+
+    buyerTitle:
+      "Turn the research into a tire shortlist",
+
+    buyerText:
+      "Use the technical guides to narrow the specification, then review the catalogue, wholesale supply information or request a quote.",
+
+    products:
+      "Browse Products",
+
+    wholesale:
+      "Wholesale Supply",
+
+    quote:
+      "Request a Quote",
   },
 
   ar: {
@@ -59,6 +89,21 @@ const copy = {
       "محتوى عملي لمقارنة المقاسات ومواضع المحاور والمواصفات الفنية والاستخدامات وتخطيط الطلبات بالجملة.",
     read:
       "قراءة الدليل",
+
+    buyerTitle:
+      "حوّل البحث إلى قائمة إطارات مناسبة",
+
+    buyerText:
+      "استخدم الأدلة الفنية لتحديد المواصفات ثم راجع الكتالوج ومعلومات التوريد بالجملة أو اطلب عرض سعر.",
+
+    products:
+      "عرض المنتجات",
+
+    wholesale:
+      "التوريد بالجملة",
+
+    quote:
+      "طلب السعر",
   },
 } as const;
 
@@ -119,6 +164,13 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }
@@ -134,8 +186,42 @@ export default async function GuidesPage({
   const t =
     copy[currentLocale];
 
+  const guidesListSchema = {
+    "@context":
+      "https://schema.org",
+    "@type":
+      "ItemList",
+    name:
+      t.title,
+    itemListElement:
+      tireGuides.map(
+        (guide, index) => ({
+          "@type":
+            "ListItem",
+          position:
+            index + 1,
+          name:
+            guide.title[
+              currentLocale
+            ],
+          url:
+            `${SITE_CONFIG.siteUrl}/${currentLocale}/guides/${guide.slug}`,
+        })
+      ),
+  };
+
   return (
     <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html:
+            JSON.stringify(
+              guidesListSchema
+            ),
+        }}
+      />
 
       <Header />
 
@@ -212,6 +298,49 @@ export default async function GuidesPage({
 
         </div>
 
+      </section>
+
+      <section className="border-t border-black/5 bg-white py-8 md:py-10">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="rounded-[20px] bg-[#0E1B2A] px-5 py-6 text-white md:flex md:items-center md:justify-between md:gap-8 md:px-7">
+
+            <div className="max-w-2xl">
+              <h2 className="text-xl font-black md:text-2xl">
+                {t.buyerTitle}
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-white/58">
+                {t.buyerText}
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2.5 md:mt-0 md:justify-end">
+              <Link
+                href={`/${currentLocale}/products`}
+                className="rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-black text-white transition hover:border-[#F28C28] hover:text-[#F28C28]"
+              >
+                {t.products}
+              </Link>
+
+              <Link
+                href={`/${currentLocale}/wholesale`}
+                className="rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-black text-white transition hover:border-[#F28C28] hover:text-[#F28C28]"
+              >
+                {t.wholesale}
+              </Link>
+
+              <Link
+                href={`/${currentLocale}/quote`}
+                className="rounded-lg bg-[#F28C28] px-4 py-2.5 text-xs font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
+              >
+                {t.quote}
+              </Link>
+            </div>
+
+          </div>
+
+        </div>
       </section>
 
       <Footer

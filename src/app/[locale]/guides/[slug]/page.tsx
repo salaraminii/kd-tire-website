@@ -42,6 +42,21 @@ const ui = {
       "کاتالوگ محصولات",
     note:
       "برای تصمیم خرید، مشخصات Variant و کاتالوگ رسمی تولیدکننده را مبنا قرار دهید.",
+
+    home:
+      "خانه",
+
+    guides:
+      "راهنماها",
+
+    moreGuides:
+      "راهنماهای مرتبط",
+
+    moreGuidesText:
+      "برای تکمیل بررسی فنی، راهنماهای مرتبط زیر را نیز ببینید.",
+
+    quote:
+      "درخواست قیمت عمده",
   },
 
   en: {
@@ -53,6 +68,21 @@ const ui = {
       "Product Catalogue",
     note:
       "For purchasing decisions, use the exact variant specification and the manufacturer’s official catalogue as the source of truth.",
+
+    home:
+      "Home",
+
+    guides:
+      "Guides",
+
+    moreGuides:
+      "Related Guides",
+
+    moreGuidesText:
+      "Continue the technical research with these related truck tire guides.",
+
+    quote:
+      "Request Wholesale Quote",
   },
 
   ar: {
@@ -64,6 +94,21 @@ const ui = {
       "كتالوج المنتجات",
     note:
       "عند اتخاذ قرار الشراء، اعتمد مواصفات الخيار الفني الدقيق والكتالوج الرسمي للشركة المصنعة.",
+
+    home:
+      "الرئيسية",
+
+    guides:
+      "الأدلة",
+
+    moreGuides:
+      "أدلة ذات صلة",
+
+    moreGuidesText:
+      "أكمل البحث الفني من خلال هذه الأدلة المرتبطة بإطارات الشاحنات.",
+
+    quote:
+      "طلب سعر الجملة",
   },
 } as const;
 
@@ -161,6 +206,13 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
   };
 }
@@ -185,6 +237,15 @@ export default async function GuidePage({
 
   const t =
     ui[currentLocale];
+
+  const relatedGuides =
+    tireGuides
+      .filter(
+        (candidate) =>
+          candidate.slug !==
+          guide.slug
+      )
+      .slice(0, 3);
 
   const canonicalUrl =
     `${SITE_CONFIG.siteUrl}/${currentLocale}/guides/${guide.slug}`;
@@ -293,12 +354,32 @@ export default async function GuidePage({
 
           <div className="mx-auto max-w-4xl px-6">
 
-            <Link
-              href={`/${currentLocale}/guides`}
-              className="text-xs font-black text-white/55 transition hover:text-[#F28C28]"
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs font-black text-white/50"
             >
-              ← {t.back}
-            </Link>
+              <Link
+                href={`/${currentLocale}`}
+                className="transition hover:text-[#F28C28]"
+              >
+                {t.home}
+              </Link>
+
+              <span className="text-white/25">/</span>
+
+              <Link
+                href={`/${currentLocale}/guides`}
+                className="transition hover:text-[#F28C28]"
+              >
+                {t.guides}
+              </Link>
+
+              <span className="text-white/25">/</span>
+
+              <span className="text-white/75">
+                {guide.title[currentLocale]}
+              </span>
+            </nav>
 
             <p className="mt-6 text-[10px] font-black tracking-[0.12em] text-[#F28C28]">
               {
@@ -457,11 +538,52 @@ export default async function GuidePage({
                     : "Wholesale Buying Support"}
               </Link>
 
+              <Link
+                href={`/${currentLocale}/quote`}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#F28C28]/60 bg-[#F28C28]/10 px-5 text-xs font-black text-[#F28C28]"
+              >
+                {t.quote}
+              </Link>
+
             </div>
 
           </aside>
 
         </div>
+
+        <section className="border-t border-black/5 bg-white py-8 md:py-10">
+          <div className="mx-auto max-w-4xl px-6">
+
+            <h2 className="text-2xl font-black text-[#0E1B2A]">
+              {t.moreGuides}
+            </h2>
+
+            <p className="mt-2 text-sm leading-6 text-[#52606D]">
+              {t.moreGuidesText}
+            </p>
+
+            <div className="mt-5 grid gap-3 md:grid-cols-3">
+              {relatedGuides.map(
+                (related) => (
+                  <Link
+                    key={related.slug}
+                    href={`/${currentLocale}/guides/${related.slug}`}
+                    className="group rounded-2xl border border-black/7 bg-[#F7F4EE] p-4 transition hover:border-[#F28C28]/45 hover:bg-white"
+                  >
+                    <p className="text-[10px] font-black tracking-[0.1em] text-[#14757A]">
+                      {related.eyebrow[currentLocale]}
+                    </p>
+
+                    <h3 className="mt-2 text-[15px] font-black leading-6 text-[#0E1B2A] transition group-hover:text-[#F28C28]">
+                      {related.title[currentLocale]}
+                    </h3>
+                  </Link>
+                )
+              )}
+            </div>
+
+          </div>
+        </section>
 
       </article>
 
