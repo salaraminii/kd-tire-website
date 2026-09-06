@@ -110,10 +110,11 @@ export default async function Footer({
   return (
     <footer className="bg-[#091725] text-white">
 
-      <div className="mx-auto max-w-7xl px-5 py-7 sm:px-6 sm:py-9">
+      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-6 sm:py-7">
 
-        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-7 lg:grid-cols-[1.15fr_0.8fr_0.8fr_1.1fr]">
 
+          {/* Brand */}
           <div>
 
             <Link
@@ -124,13 +125,13 @@ export default async function Footer({
               <Image
                 src="/images/brand/rahvar-tire-mark.png"
                 alt=""
-                width={42}
-                height={42}
-                className="h-10 w-10 rounded-lg object-cover"
+                width={40}
+                height={40}
+                className="h-9 w-9 rounded-lg object-cover"
               />
 
               <div>
-                <div className="text-lg font-black tracking-tight">
+                <div className="text-[17px] font-black tracking-tight">
                   <span className="text-white">
                     RAHVAR
                   </span>
@@ -140,25 +141,26 @@ export default async function Footer({
                 </div>
 
                 {currentLocale === "fa" && (
-                  <p className="mt-1 text-[10px] font-bold text-white/40">
+                  <p className="mt-0.5 text-[9px] font-bold text-white/38">
                     {SITE_CONFIG.brandNameFa}
                   </p>
                 )}
               </div>
             </Link>
 
-            <p className="mt-4 max-w-xs text-[12px] leading-6 text-white/48">
+            <p className="mt-3 max-w-[300px] text-[11px] leading-5 text-white/45">
               {t("footerText")}
             </p>
 
           </div>
 
+          {/* Quick links */}
           <div>
-            <h3 className="text-sm font-black">
+            <h3 className="text-[12px] font-black text-white">
               {l.quick}
             </h3>
 
-            <div className="mt-4 flex flex-col gap-2.5 text-[12px] text-white/55">
+            <div className="mt-3 flex flex-col gap-2 text-[11px] text-white/52">
               <Link data-hover-text="true" href={`/${currentLocale}`}>
                 {t("home")}
               </Link>
@@ -180,82 +182,127 @@ export default async function Footer({
             </div>
           </div>
 
+          {/* Products */}
           <div>
-            <h3 className="text-sm font-black">
+            <h3 className="text-[12px] font-black text-white">
               {t("products")}
             </h3>
 
-            <div className="mt-4 flex flex-col gap-2.5 text-[12px] text-white/55">
-              <Link data-hover-text="true" href={`/${currentLocale}/products?axle=MULTI_POSITION&application=LONG_HAUL_HIGH_SPEED`}>
+            <div className="mt-3 flex flex-col gap-2 text-[11px] text-white/52">
+              <Link
+                data-hover-text="true"
+                href={`/${currentLocale}/products?axle=MULTI_POSITION&application=LONG_HAUL_HIGH_SPEED`}
+              >
                 {t("steer")}
               </Link>
-              <Link data-hover-text="true" href={`/${currentLocale}/products?axle=DRIVE`}>
+              <Link
+                data-hover-text="true"
+                href={`/${currentLocale}/products?axle=DRIVE`}
+              >
                 {t("drive")}
               </Link>
-              <Link data-hover-text="true" href={`/${currentLocale}/products?axle=TRAILER`}>
+              <Link
+                data-hover-text="true"
+                href={`/${currentLocale}/products?axle=TRAILER`}
+              >
                 {t("trailer")}
               </Link>
-              <Link data-hover-text="true" href={`/${currentLocale}/container-calculator`}>
+              <Link
+                data-hover-text="true"
+                href={`/${currentLocale}/container-calculator`}
+              >
                 {l.calculator}
               </Link>
-              <Link data-hover-text="true" href={`/${currentLocale}/guides`}>
+              <Link
+                data-hover-text="true"
+                href={`/${currentLocale}/guides`}
+              >
                 {l.guides}
               </Link>
             </div>
           </div>
 
+          {/* Contact */}
           <div>
-            <h3 className="text-sm font-black">
+            <h3 className="text-[12px] font-black text-white">
               {l.contactInfo}
             </h3>
 
-            <div
-              dir="ltr"
-              className="mt-4 space-y-2.5 text-left text-[12px] text-white/60"
-            >
-              <p>
-                <strong className="text-white">
-                  {l.saman}:
-                </strong>{" "}
-                +98 939 562 7566
-              </p>
+            <div className="mt-3 space-y-2.5 text-[11px] text-white/55">
 
-              <p>
-                <strong className="text-white">
-                  WhatsApp:
-                </strong>{" "}
-                +98 914 382 4092
-              </p>
+              <div className="grid grid-cols-[54px_minmax(0,1fr)] items-center gap-2">
+                <span className="font-black text-white">
+                  {l.saman}
+                </span>
+                <a
+                  data-hover-text="true"
+                  href="tel:+989395627566"
+                  dir="ltr"
+                  className="justify-self-start"
+                >
+                  +98 939 562 7566
+                </a>
+              </div>
 
-              <p>
-                <strong className="text-white">
-                  {l.salar}:
-                </strong>{" "}
-                +98 914 824 0491
-              </p>
+              <div className="grid grid-cols-[54px_minmax(0,1fr)] items-center gap-2">
+                <span className="font-black text-white">
+                  WhatsApp
+                </span>
+                <a
+                  data-hover-text="true"
+                  href="https://wa.me/989143824092"
+                  dir="ltr"
+                  className="justify-self-start"
+                >
+                  +98 914 382 4092
+                </a>
+              </div>
 
-              <p>
-                <strong className="text-white">
-                  WhatsApp:
-                </strong>{" "}
-                +46 70 747 8562
-              </p>
+              <div className="grid grid-cols-[54px_minmax(0,1fr)] items-center gap-2 pt-1">
+                <span className="font-black text-white">
+                  {l.salar}
+                </span>
+                <a
+                  data-hover-text="true"
+                  href="tel:+989148240491"
+                  dir="ltr"
+                  className="justify-self-start"
+                >
+                  +98 914 824 0491
+                </a>
+              </div>
+
+              <div className="grid grid-cols-[54px_minmax(0,1fr)] items-center gap-2">
+                <span className="font-black text-white">
+                  WhatsApp
+                </span>
+                <a
+                  data-hover-text="true"
+                  href="https://wa.me/46707478562"
+                  dir="ltr"
+                  className="justify-self-start"
+                >
+                  +46 70 747 8562
+                </a>
+              </div>
 
               <a
                 data-hover-text="true"
                 href="mailto:salaramini1993@gmail.com"
-                className="inline-block"
+                dir="ltr"
+                className="inline-flex pt-1 text-[10px] text-white/45"
               >
                 salaramini1993@gmail.com
               </a>
+
             </div>
           </div>
 
         </div>
 
-        <div className="mt-7 border-t border-white/10 pt-4">
+        <div className="mt-6 border-t border-white/8 pt-4">
 
-          <div className="flex flex-col gap-3 text-[11px] text-white/30 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 text-[10px] text-white/28 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © 2026 {SITE_CONFIG.brandName}.{" "}
               {l.rights}

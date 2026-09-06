@@ -607,9 +607,9 @@ export default async function Home({
       </section>
 
       {/* Search */}
-      <section className="border-b border-black/5 bg-white py-3.5">
+      <section className="border-b border-black/5 bg-white py-3">
 
-        <div className="mx-auto max-w-4xl px-5 sm:px-6">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6">
 
           <HomeProductSearch
             locale={

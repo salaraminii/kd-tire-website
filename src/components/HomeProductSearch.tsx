@@ -188,7 +188,7 @@ export default function HomeProductSearch({
       onSubmit={submit}
       className="relative"
     >
-      <div className="flex overflow-hidden rounded-xl border border-[#0E1B2A]/8 bg-white shadow-[0_10px_28px_rgba(14,27,42,0.07)] transition focus-within:border-[#F28C28]/60 focus-within:shadow-[0_12px_34px_rgba(242,140,40,0.10)]">
+      <div className="flex overflow-hidden rounded-[10px] border border-[#0E1B2A]/8 bg-white shadow-[0_7px_20px_rgba(14,27,42,0.06)] transition focus-within:border-[#F28C28]/55 focus-within:shadow-[0_9px_24px_rgba(242,140,40,0.08)]">
 
         <div className="relative min-w-0 flex-1">
 
@@ -208,13 +208,13 @@ export default function HomeProductSearch({
             placeholder={
               t.placeholder
             }
-            className="h-11 w-full bg-transparent pe-4 ps-10 text-left text-[13px] font-bold text-[#0E1B2A] outline-none placeholder:font-normal placeholder:text-[#818B96]"
+            className="h-10 w-full bg-transparent pe-3.5 ps-9 text-left text-[12px] font-bold text-[#0E1B2A] outline-none placeholder:font-normal placeholder:text-[#818B96]"
           />
 
           {query.trim() &&
             suggestions.length >
               0 && (
-              <div className="absolute inset-x-0 top-[52px] z-50 overflow-hidden rounded-xl border border-black/5 bg-white shadow-[0_18px_50px_rgba(14,27,42,0.18)]">
+              <div className="absolute inset-x-0 top-[44px] z-50 overflow-hidden rounded-xl border border-black/5 bg-white shadow-[0_16px_44px_rgba(14,27,42,0.16)]">
 
                 {suggestions.map(
                   (
@@ -264,7 +264,7 @@ export default function HomeProductSearch({
 
         <button
           type="submit"
-          className="shrink-0 bg-[#F28C28] px-5 text-[13px] font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] hover:font-extrabold"
+          className="shrink-0 bg-[#F28C28] px-4.5 text-[12px] font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] hover:font-extrabold"
         >
           {t.button}
         </button>
@@ -280,7 +280,7 @@ function SearchIcon() {
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className="absolute start-3.5 top-1/2 h-[15px] w-[15px] -translate-y-1/2 text-[#75808C]"
+      className="absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#75808C]"
     >
       <circle
         cx="11"
