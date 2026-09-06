@@ -871,23 +871,23 @@ export default async function CommercialLandingPage({
       <section className="border-y border-black/5 bg-white py-7 md:py-8">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
 
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl font-black md:text-2xl">
                 {t.matched}
               </h2>
 
-              <p className="mt-1.5 text-[13px] leading-6 text-[#52606D]">
-                {t.matchedText}
-              </p>
+              <Link
+                href={`/${currentLocale}/products`}
+                className="inline-flex w-fit rounded-lg border border-[#0E1B2A]/10 bg-[#F7F4EE] px-3.5 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+              >
+                {t.catalogue}
+              </Link>
             </div>
 
-            <Link
-              href={`/${currentLocale}/products`}
-              className="inline-flex w-fit rounded-lg border border-[#0E1B2A]/10 bg-[#F7F4EE] px-3.5 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
-            >
-              {t.catalogue}
-            </Link>
+            <p className="mt-1.5 max-w-3xl text-[13px] leading-6 text-[#52606D]">
+              {t.matchedText}
+            </p>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -1130,7 +1130,7 @@ export default async function CommercialLandingPage({
       <article>
 
         {/* Short intro */}
-        <section className="border-b border-black/5 bg-white py-5 md:py-6">
+        <section className="border-b border-black/5 bg-white py-4 md:py-5">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
               <p className="max-w-4xl text-[13px] leading-7 text-[#334155] md:text-sm">
@@ -1143,11 +1143,11 @@ export default async function CommercialLandingPage({
         </section>
 
         {/* Trust / order-readiness signals */}
-        <section className="border-b border-black/5 bg-[#F7F4EE] py-5 md:py-6">
+        <section className="border-b border-black/5 bg-[#F7F4EE] py-4 md:py-5">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
 
             <div className="mb-3">
-              <h2 className="text-lg font-black text-[#0E1B2A] md:text-xl">
+              <h2 className="text-[17px] font-black text-[#0E1B2A] md:text-lg">
                 {t.trustTitle}
               </h2>
             </div>
@@ -1157,7 +1157,7 @@ export default async function CommercialLandingPage({
                 (item) => (
                   <div
                     key={item.title}
-                    className="rounded-xl border border-black/6 bg-white px-3.5 py-3.5 shadow-[0_5px_16px_rgba(14,27,42,0.03)]"
+                    className="rounded-xl border border-black/6 bg-white px-3.5 py-3 shadow-[0_5px_16px_rgba(14,27,42,0.03)]"
                   >
                     <div className="flex items-start gap-2.5">
                       <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#14757A]/10 text-[10px] font-black text-[#14757A]">
@@ -1169,7 +1169,7 @@ export default async function CommercialLandingPage({
                           {item.title}
                         </h3>
 
-                        <p className="mt-1 text-[11px] leading-5 text-[#52606D]">
+                        <p className="mt-1 text-[11px] leading-[1.65] text-[#52606D]">
                           {item.text}
                         </p>
                       </div>
@@ -1218,11 +1218,11 @@ export default async function CommercialLandingPage({
         )}
 
         {/* Buyer FAQ */}
-        <section className="border-t border-black/5 bg-white py-7 md:py-8">
+        <section className="border-t border-black/5 bg-white py-6 md:py-7">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
 
             <div className="max-w-2xl">
-              <h2 className="text-xl font-black text-[#0E1B2A] md:text-2xl">
+              <h2 className="text-lg font-black text-[#0E1B2A] md:text-xl">
                 {t.faqTitle}
               </h2>
 
