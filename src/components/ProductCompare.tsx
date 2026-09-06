@@ -339,7 +339,7 @@ export default function ProductCompare({
           <div className="max-w-3xl">
 
             <p className="text-xs font-black uppercase tracking-[0.16em] text-[#14757A]">
-              KD TIRE
+              RAHVAR TIRE
             </p>
 
             <h1 className="mt-1.5 text-[30px] font-black leading-tight md:text-[36px]">

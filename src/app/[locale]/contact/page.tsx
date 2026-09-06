@@ -3,6 +3,7 @@ import type {Metadata} from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import InquiryForm from "@/components/InquiryForm";
+import {SITE_CONFIG} from "@/config/site";
 
 import type {TireLocale} from "@/data/tires";
 
@@ -122,7 +123,7 @@ export default async function ContactPage({
         <div className="relative z-10 mx-auto max-w-7xl px-6">
 
           <p className="text-[11px] font-black tracking-[0.14em] text-[#F28C28]">
-            KD TIRE
+            {SITE_CONFIG.brandName}
           </p>
 
           <h1 className="mt-2 max-w-4xl text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
@@ -140,6 +141,88 @@ export default async function ContactPage({
                 ? "أرسل تفاصيل طلبك للحصول على سعر الجملة والمواصفات الفنية والحد الأدنى للطلب وشروط التوريد."
                 : "Send your product details to receive wholesale pricing, technical specifications, MOQ and supply terms."}
           </p>
+
+        </div>
+      </section>
+
+      <section className="border-b border-black/5 bg-white py-6 md:py-7">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="grid gap-3 md:grid-cols-2">
+
+            <div className="rounded-2xl border border-black/7 bg-[#F7F4EE] p-4">
+              <p className="text-[10px] font-black tracking-[0.12em] text-[#14757A]">
+                {currentLocale === "fa"
+                  ? "ارتباط تجاری"
+                  : currentLocale === "ar"
+                    ? "تواصل تجاري"
+                    : "BUSINESS CONTACT"}
+              </p>
+
+              <h2 className="mt-1.5 text-lg font-black text-[#0E1B2A]">
+                Saman
+              </h2>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a
+                  href="tel:+989395627566"
+                  dir="ltr"
+                  className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+                >
+                  +98 939 562 7566
+                </a>
+
+                <a
+                  href="https://wa.me/989143824092"
+                  dir="ltr"
+                  className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+                >
+                  WhatsApp +98 914 382 4092
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-black/7 bg-[#F7F4EE] p-4">
+              <p className="text-[10px] font-black tracking-[0.12em] text-[#14757A]">
+                {currentLocale === "fa"
+                  ? "ارتباط تجاری"
+                  : currentLocale === "ar"
+                    ? "تواصل تجاري"
+                    : "BUSINESS CONTACT"}
+              </p>
+
+              <h2 className="mt-1.5 text-lg font-black text-[#0E1B2A]">
+                Salar
+              </h2>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a
+                  href="tel:+989148240491"
+                  dir="ltr"
+                  className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+                >
+                  +98 914 824 0491
+                </a>
+
+                <a
+                  href="https://wa.me/46707478562"
+                  dir="ltr"
+                  className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+                >
+                  WhatsApp +46 70 747 8562
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            dir="ltr"
+            className="mt-3 inline-flex text-xs font-bold text-[#52606D] transition hover:text-[#F28C28]"
+          >
+            {SITE_CONFIG.email}
+          </a>
 
         </div>
       </section>

@@ -1499,7 +1499,7 @@ export default function RfqBasket({
           </div>
 
           <p className="mt-8 text-sm font-black text-[#14757A]">
-            KD TIRE
+            RAHVAR TIRE
           </p>
 
           <h1 className="mt-3 text-4xl font-black md:text-6xl">
@@ -2652,7 +2652,7 @@ export default function RfqBasket({
                 <div>
 
                   <p className="text-[10px] font-black tracking-[0.14em] text-[#14757A]">
-                    KD TIRE
+                    RAHVAR TIRE
                   </p>
 
                   <h2 className="mt-1.5 text-2xl font-black md:text-3xl">

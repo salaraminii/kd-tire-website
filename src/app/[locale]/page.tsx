@@ -436,27 +436,6 @@ export default async function Home({
   const siteUrl =
     getSiteUrl();
 
-  const organizationSchema = {
-    "@context":
-      "https://schema.org",
-    "@type":
-      "Organization",
-    "@id":
-      `${siteUrl}/#organization`,
-    name:
-      SITE_CONFIG.brandName,
-    alternateName: [
-      SITE_CONFIG.brandNameFa,
-      "RAHVAR TIRE",
-    ],
-    url:
-      siteUrl,
-    description:
-      t(
-        "heroDescription"
-      ),
-  };
-
   const websiteSchema = {
     "@context":
       "https://schema.org",
@@ -485,16 +464,6 @@ export default async function Home({
 
   return (
     <main className="min-h-screen bg-[#F7F4EE] text-[#0E1B2A]">
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              organizationSchema
-            ),
-        }}
-      />
 
       <script
         type="application/ld+json"

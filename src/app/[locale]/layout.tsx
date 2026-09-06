@@ -113,7 +113,7 @@ export async function generateMetadata({
             : ["fa_IR", "ar"],
       images: [
         {
-          url: `${siteUrl}/images/hero/truck-hero.jpg`,
+          url: `${siteUrl}/images/hero/rahvar-merged-hero.png`,
           width: 1200,
           height: 630,
           alt: `${SITE_CONFIG.brandName} wholesale truck tire supply`,
@@ -125,7 +125,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: seo.title,
       description: seo.description,
-      images: [`${siteUrl}/images/hero/truck-hero.jpg`],
+      images: [`${siteUrl}/images/hero/rahvar-merged-hero.png`],
     },
 
     robots: {
@@ -172,8 +172,75 @@ export default async function LocaleLayout({
     document.documentElement.dir = ${JSON.stringify(direction)};
   `;
 
+  const siteUrl =
+    getSiteUrl();
+
+  const organizationSchema = {
+    "@context":
+      "https://schema.org",
+    "@type":
+      "Organization",
+    "@id":
+      `${siteUrl}/#organization`,
+    name:
+      SITE_CONFIG.brandName,
+    alternateName: [
+      SITE_CONFIG.brandNameFa,
+      "RAHVAR TIRE",
+    ],
+    url:
+      siteUrl,
+    logo:
+      `${siteUrl}/images/brand/rahvar-tire-logo.png`,
+    image:
+      `${siteUrl}/images/hero/rahvar-merged-hero.png`,
+    email:
+      SITE_CONFIG.email,
+    contactPoint: [
+      {
+        "@type":
+          "ContactPoint",
+        contactType:
+          "sales",
+        telephone:
+          SITE_CONFIG.contacts.saman.phone,
+        email:
+          SITE_CONFIG.email,
+        availableLanguage: [
+          "fa",
+          "en",
+          "ar",
+        ],
+      },
+      {
+        "@type":
+          "ContactPoint",
+        contactType:
+          "sales",
+        telephone:
+          SITE_CONFIG.contacts.salar.phone,
+        email:
+          SITE_CONFIG.email,
+        availableLanguage: [
+          "fa",
+          "en",
+        ],
+      },
+    ],
+  };
+
   return (
     <NextIntlClientProvider messages={messages}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html:
+            JSON.stringify(
+              organizationSchema
+            ),
+        }}
+      />
+
       <script
         dangerouslySetInnerHTML={{
           __html: documentLanguageScript,

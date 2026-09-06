@@ -50,6 +50,16 @@ const content = {
     ],
 
     cta: "شروع همکاری",
+
+    credibilityTitle:
+      "قبل از نهایی‌شدن سفارش چه چیزی بررسی می‌شود؟",
+
+    credibilityItems: [
+      "سایز، Pattern و Variant موردنظر",
+      "مشخصات فنی ثبت‌شده و مدارک مرتبط",
+      "تعداد، MOQ و شرایط تجاری",
+      "برنامه حمل و اطلاعات مقصد",
+    ],
   },
 
   en: {
@@ -79,6 +89,16 @@ const content = {
     ],
 
     cta: "Start Cooperation",
+
+    credibilityTitle:
+      "What is reviewed before an order is finalized?",
+
+    credibilityItems: [
+      "Requested size, pattern and variant",
+      "Recorded technical specifications and supporting documents",
+      "Quantity, MOQ and commercial terms",
+      "Shipping plan and destination information",
+    ],
   },
 
   ar: {
@@ -108,6 +128,16 @@ const content = {
     ],
 
     cta: "ابدأ التعاون",
+
+    credibilityTitle:
+      "ما الذي تتم مراجعته قبل تأكيد الطلب؟",
+
+    credibilityItems: [
+      "المقاس والنقشة والخيار المطلوب",
+      "المواصفات الفنية المسجلة والوثائق المرتبطة",
+      "الكمية والحد الأدنى والشروط التجارية",
+      "خطة الشحن ومعلومات الوجهة",
+    ],
   },
 };
 
@@ -218,7 +248,7 @@ export default async function AboutPage({
 
             <div className="rounded-[18px] border border-white/10 bg-white/5 p-4">
               <p className="text-xs font-black tracking-[0.18em] text-[#F28C28]">
-                KD TIRE
+                RAHVAR TIRE
               </p>
 
               <div className="mt-4 space-y-3 text-sm leading-7 text-white/75">
@@ -275,7 +305,7 @@ export default async function AboutPage({
         <div className="mx-auto max-w-7xl px-6">
 
           <p className="text-sm font-black text-[#F28C28]">
-            KD TIRE
+            RAHVAR TIRE
           </p>
             {currentLocale === "fa" && (
               <p className="mt-2 text-xs font-bold text-white/55">
@@ -310,6 +340,37 @@ export default async function AboutPage({
           >
             {t.cta}
           </Link>
+
+        </div>
+      </section>
+
+      <section className="border-t border-black/5 bg-white py-7 md:py-8">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="rounded-2xl border border-black/6 bg-[#F7F4EE] p-5 md:p-6">
+            <h2 className="text-xl font-black text-[#0E1B2A] md:text-2xl">
+              {t.credibilityTitle}
+            </h2>
+
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {t.credibilityItems.map(
+                (item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-xl bg-white px-3.5 py-3 text-[12px] font-bold leading-5 text-[#334155]"
+                  >
+                    <span className="mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#14757A]/10 text-[10px] font-black text-[#14757A]">
+                      ✓
+                    </span>
+
+                    <span>
+                      {item}
+                    </span>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
 
         </div>
       </section>

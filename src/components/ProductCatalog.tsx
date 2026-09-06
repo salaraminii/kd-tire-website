@@ -1404,7 +1404,7 @@ export default function ProductCatalog({
 
               <div>
                 <p className="text-xs font-black tracking-[0.16em] text-[#14757A]">
-                  KD TIRE
+                  RAHVAR TIRE
                 </p>
                 <h2 className="mt-1 text-xl font-black">
                   {t.filters}
@@ -1653,7 +1653,7 @@ function FilterPanel({
 
           <div className="min-w-0">
             <p className="text-[9px] font-black uppercase tracking-[0.14em] text-[#14757A]">
-              KD TIRE
+              RAHVAR TIRE
             </p>
 
             <h3 className="mt-0.5 truncate text-sm font-black leading-tight">

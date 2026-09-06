@@ -209,7 +209,7 @@ export default async function WholesalePage({
         <div className="mx-auto max-w-7xl px-6">
 
           <p className="text-[11px] font-black tracking-[0.08em] text-[#14757A]">
-            KD TIRE
+            RAHVAR TIRE
           </p>
 
           <h2 className="mt-2 text-3xl font-black md:text-4xl">

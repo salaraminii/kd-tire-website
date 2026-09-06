@@ -33,6 +33,26 @@ export const SITE_CONFIG = {
   businessType:
     "B2B Truck Tire Supply",
 
+  email:
+    "salaramini1993@gmail.com",
+
+  contacts: {
+    saman: {
+      name: "Saman",
+      phone:
+        "+98 939 562 7566",
+      whatsapp:
+        "+98 914 382 4092",
+    },
+    salar: {
+      name: "Salar",
+      phone:
+        "+98 914 824 0491",
+      whatsapp:
+        "+46 70 747 8562",
+    },
+  },
+
   defaultLocale:
     "fa" as SiteLocale,
 
