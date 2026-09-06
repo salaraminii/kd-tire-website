@@ -195,7 +195,7 @@ export async function generateMetadata({
       images: [
         {
           url:
-            "/images/hero/kd-tire-hero-bright.png",
+            "/images/hero/rahvar-merged-hero.png",
           width: 1200,
           height: 630,
           alt:
@@ -211,7 +211,7 @@ export async function generateMetadata({
       description:
         seo.description,
       images: [
-        "/images/hero/kd-tire-hero-bright.png",
+        "/images/hero/rahvar-merged-hero.png",
       ],
     },
     robots: {
@@ -492,78 +492,61 @@ export default async function Home({
 
       <Header />
 
-      {/* Reference-style hero */}
+      {/* Final merged hero — truck left, tire right */}
       <section className="bg-[#071421] pt-[66px] text-white sm:pt-[74px]">
 
-        <div className="overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_center,#0C2C4A_0%,#071421_58%,#05111D_100%)]">
+        <div className="relative min-h-[455px] overflow-hidden lg:min-h-[500px]">
 
-          <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <Image
+            src="/images/hero/rahvar-merged-hero.png"
+            alt={`${SITE_CONFIG.brandName} wholesale truck tire supply`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
 
-            <div className="grid min-h-[445px] items-stretch lg:min-h-[500px] lg:grid-cols-[0.9fr_1fr_0.78fr]">
+          {/* Keep both truck and tire visible while giving the center copy enough contrast. */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071421]/12 via-[#071421]/44 to-[#071421]/12" />
+          <div className="absolute inset-y-0 left-[32%] right-[32%] hidden bg-[#071421]/14 blur-2xl lg:block" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#071421]/40 to-transparent" />
 
-              <div className="relative hidden overflow-hidden lg:block">
-                <Image
-                  src="/images/hero/kd-tire-hero-bright.png"
-                  alt={`${SITE_CONFIG.brandName} truck supply`}
-                  fill
-                  priority
-                  sizes="40vw"
-                  className="object-cover object-left"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#071421]/0 via-[#071421]/12 to-[#071421]/38" />
-              </div>
+          <div className="relative z-10 mx-auto flex min-h-[455px] max-w-7xl items-center justify-center px-5 sm:px-6 lg:min-h-[500px]">
 
-              <div className="relative flex items-center py-10 sm:py-12 lg:py-0">
-                <div className="relative z-10 w-full text-center lg:text-right">
+            <div className="max-w-[650px] text-center">
 
-                  <p className="text-sm font-black text-white/76">
-                    {t("heroEyebrow")}
-                  </p>
+              <p className="text-sm font-black text-white/82">
+                {t("heroEyebrow")}
+              </p>
 
-                  <h1 className="mt-3 text-[37px] font-black leading-[1.1] sm:text-[50px] lg:text-[58px]">
-                    {t("heroTitle1")}
-                    <br />
-                    {t("heroTitle2")}
-                  </h1>
+              <h1 className="mt-3 text-[38px] font-black leading-[1.1] text-white sm:text-[50px] lg:text-[58px]">
+                {t("heroTitle1")}
+                <br />
+                {t("heroTitle2")}
+              </h1>
 
-                  <p className="mt-4 text-[13px] leading-6 text-white/72 sm:text-[14px] sm:leading-7 lg:max-w-[560px] lg:ms-auto">
-                    {t("heroDescription")}
-                  </p>
+              <div className="mx-auto mt-3.5 h-[2px] w-16 rounded-full bg-[#F28C28]" />
 
-                  <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <p className="mx-auto mt-4 max-w-[600px] text-[13px] leading-6 text-white/76 sm:text-[14px] sm:leading-7">
+                {t("heroDescription")}
+              </p>
 
-                    <Link
-                      href={`/${currentLocale}/quote`}
-                      className="inline-flex min-h-[50px] items-center justify-center rounded-lg bg-[#F28C28] px-7 text-sm font-black text-[#0E1B2A] shadow-[0_12px_26px_rgba(242,140,40,0.22)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
-                    >
-                      {c.requestQuote}
-                    </Link>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
 
-                    <Link
-                      href={`/${currentLocale}/products`}
-                      className="inline-flex min-h-[50px] items-center justify-center rounded-lg border border-white/60 bg-transparent px-7 text-sm font-black text-white transition hover:border-[#F28C28] hover:text-[#F28C28]"
-                    >
-                      {t("viewProducts")}
-                    </Link>
+                <Link
+                  href={`/${currentLocale}/quote`}
+                  className="inline-flex min-h-[50px] items-center justify-center rounded-lg bg-[#F28C28] px-7 text-sm font-black text-[#0E1B2A] shadow-[0_12px_28px_rgba(242,140,40,0.22)] transition hover:-translate-y-0.5 hover:bg-[#FF9B35]"
+                >
+                  {c.requestQuote}
+                </Link>
 
-                  </div>
+                <Link
+                  href={`/${currentLocale}/products`}
+                  className="inline-flex min-h-[50px] items-center justify-center rounded-lg border border-white/65 bg-[#071421]/20 px-7 text-sm font-black text-white backdrop-blur-[2px] transition hover:border-[#F28C28] hover:text-[#F28C28]"
+                >
+                  {t("viewProducts")}
+                </Link>
 
-                </div>
-              </div>
-
-              <div className="relative hidden lg:block">
-                <div className="absolute inset-y-0 start-0 w-px bg-white/10" />
-                <div className="relative h-full w-full">
-                  <Image
-                    src="/images/hero/rahvar-hero-tire.jpg"
-                    alt="Truck tire"
-                    fill
-                    priority
-                    sizes="26vw"
-                    className="object-cover object-right"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#071421]/8" />
-                </div>
               </div>
 
             </div>
@@ -580,9 +563,7 @@ export default async function Home({
             {advantages.map(
               (item) => (
                 <div
-                  key={
-                    item.number
-                  }
+                  key={item.number}
                   className="flex min-h-[72px] items-center gap-3 px-3 py-3.5 lg:px-5"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center text-white/90">
@@ -591,14 +572,11 @@ export default async function Home({
 
                   <div>
                     <p className="text-[12px] font-black text-white sm:text-sm">
-                      {
-                        item.title
-                      }
+                      {item.title}
                     </p>
+
                     <p className="mt-1 line-clamp-1 text-[10px] leading-4 text-white/48 sm:text-[11px]">
-                      {
-                        item.text
-                      }
+                      {item.text}
                     </p>
                   </div>
                 </div>
