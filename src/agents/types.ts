@@ -166,3 +166,15 @@ export type ResearchResult = {
   targets: number;
   findings: ResearchFinding[];
 };
+
+
+export type DeveloperPrResult = {
+  repository: string;
+  branch: string;
+  baseBranch: string;
+  pullRequestNumber: number;
+  pullRequestUrl: string;
+  changedFiles: string[];
+  mode: "approved-task-pr-scaffold";
+  note: string;
+};

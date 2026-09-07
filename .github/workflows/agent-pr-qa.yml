@@ -1,0 +1,42 @@
+name: Agent PR QA
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and Type Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://kd-tire-website.vercel.app
+          RESEND_API_KEY: dummy_build_value
+          INQUIRY_EMAIL: build@example.com
+          RESEND_FROM_EMAIL: build@example.com
+          AGENT_ADMIN_TOKEN: dummy_build_value
+          GITHUB_AGENT_TOKEN: dummy_build_value
+          GITHUB_REPO_OWNER: salaramini1993
+          GITHUB_REPO_NAME: kd-tire-website
+          GOOGLE_SERVICE_ACCOUNT_EMAIL: build@example.iam.gserviceaccount.com
+          GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY: "-----BEGIN PRIVATE KEY-----\ndummy\n-----END PRIVATE KEY-----"
+          GSC_PROPERTY_URL: https://kd-tire-website.vercel.app/
