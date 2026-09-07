@@ -178,3 +178,28 @@ export type DeveloperPrResult = {
   mode: "approved-task-pr-scaffold";
   note: string;
 };
+
+
+export type SafePatchOperation = {
+  path: string;
+  find: string;
+  replace: string;
+};
+
+export type SafePatchPlan = {
+  summary: string;
+  operations: SafePatchOperation[];
+};
+
+export type DeveloperPatchResult = {
+  repository: string;
+  branch: string;
+  baseBranch: string;
+  pullRequestNumber: number;
+  pullRequestUrl: string;
+  changedFiles: string[];
+  additionsEstimate: number;
+  deletionsEstimate: number;
+  mode: "constrained-source-patch";
+  note: string;
+};

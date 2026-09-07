@@ -32,7 +32,7 @@ export default function AgentAdminPage() {
           </h1>
 
           <p className="mt-2 max-w-3xl text-xs leading-6 text-white/60">
-            Phase 5 adds a controlled Developer Agent that can create a GitHub branch and pull request only after human approval. It cannot merge, deploy, change prices, publish product specifications, or bypass QA.
+            Phase 6 adds constrained source-code patches for approved low/medium tasks. Only allowlisted files and exact-match replacements are permitted; protected files are blocked, CI is mandatory, and merge/deploy remain human-controlled.
           </p>
         </header>
 
