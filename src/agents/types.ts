@@ -86,6 +86,10 @@ export type AgentTask = {
   updatedAt: string;
   remoteId?: number;
   archived?: boolean;
+  plannerProposal?: AiPatchProposal;
+  patchApprovalStatus?: PatchApprovalStatus;
+  patchApprovedAt?: string;
+  patchApprovedBy?: string;
 };
 
 export type TaskDecision = {
@@ -203,3 +207,18 @@ export type DeveloperPatchResult = {
   mode: "constrained-source-patch";
   note: string;
 };
+
+
+export type AiPatchProposal = {
+  canPatch: boolean;
+  reasoning: string;
+  riskNotes: string[];
+  model: string;
+  generatedAt: string;
+  plan?: SafePatchPlan;
+};
+
+export type PatchApprovalStatus =
+  | "proposed"
+  | "approved"
+  | "rejected";

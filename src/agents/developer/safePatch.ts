@@ -158,7 +158,7 @@ function validatePath(
   }
 }
 
-function validatePlan(
+export function validateSafePatchPlan(
   plan: SafePatchPlan
 ) {
   if (
@@ -351,7 +351,7 @@ export async function createSafePatchPullRequest(
     );
   }
 
-  validatePlan(plan);
+  validateSafePatchPlan(plan);
 
   const repoResponse =
     await githubFetch("");

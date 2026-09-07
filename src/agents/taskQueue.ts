@@ -149,3 +149,23 @@ export function completeTask(
     result,
   };
 }
+
+
+export function addTaskAuditNote(
+  task: AgentTask,
+  message: string,
+  actor = "system"
+): AgentTask {
+  return {
+    ...task,
+    auditLog: [
+      ...(task.auditLog ?? []),
+      auditEvent(
+        "note",
+        actor,
+        message
+      ),
+    ],
+    updatedAt: now(),
+  };
+}

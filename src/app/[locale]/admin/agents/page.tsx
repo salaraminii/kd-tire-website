@@ -32,7 +32,7 @@ export default function AgentAdminPage() {
           </h1>
 
           <p className="mt-2 max-w-3xl text-xs leading-6 text-white/60">
-            Phase 6 adds constrained source-code patches for approved low/medium tasks. Only allowlisted files and exact-match replacements are permitted; protected files are blocked, CI is mandatory, and merge/deploy remain human-controlled.
+            Phase 7 adds an AI Patch Planner for approved low/medium tasks. AI may propose exact source edits, but a second human approval is mandatory before the Phase 6 safety engine can create a branch and PR. Merge and production deployment remain human-controlled.
           </p>
         </header>
 

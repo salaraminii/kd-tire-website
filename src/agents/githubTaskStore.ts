@@ -321,3 +321,36 @@ export async function archiveSharedTask(
     archived: true,
   });
 }
+
+
+export async function getSharedTask(
+  issueNumber: number
+) {
+  if (
+    !Number.isInteger(issueNumber) ||
+    issueNumber < 1
+  ) {
+    throw new Error(
+      "Invalid GitHub task issue number."
+    );
+  }
+
+  const response =
+    await githubFetch(
+      `/issues/${issueNumber}`
+    );
+
+  const issue =
+    await response.json() as GitHubIssue;
+
+  const task =
+    parseTask(issue);
+
+  if (!task) {
+    throw new Error(
+      `GitHub issue #${issueNumber} is not a valid RAHVAR Agent task.`
+    );
+  }
+
+  return task;
+}
