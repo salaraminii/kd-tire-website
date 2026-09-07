@@ -18,9 +18,6 @@ import {
   updateTaskStatus,
 } from "@/agents/taskQueue";
 
-const STORAGE_KEY =
-  "rahvar-agent-task-queue-v2";
-
 const TOKEN_KEY =
   "rahvar-agent-admin-token";
 
@@ -28,44 +25,6 @@ function uid() {
   return `task-${Date.now()}-${Math.random()
     .toString(36)
     .slice(2, 8)}`;
-}
-
-function readTasks() {
-  if (
-    typeof window ===
-    "undefined"
-  ) {
-    return [];
-  }
-
-  try {
-    const raw =
-      window.localStorage.getItem(
-        STORAGE_KEY
-      );
-
-    if (!raw) {
-      return [];
-    }
-
-    const parsed =
-      JSON.parse(raw);
-
-    return Array.isArray(parsed)
-      ? (parsed as AgentTask[])
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveTasks(
-  tasks: AgentTask[]
-) {
-  window.localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(tasks)
-  );
 }
 
 export default function AgentAdminPanel() {
@@ -89,6 +48,11 @@ export default function AgentAdminPanel() {
   );
 
   const [
+    busy,
+    setBusy,
+  ] = useState(false);
+
+  const [
     busyTaskId,
     setBusyTaskId,
   ] = useState<
@@ -103,8 +67,6 @@ export default function AgentAdminPanel() {
   >(null);
 
   useEffect(() => {
-    setTasks(readTasks());
-
     const savedToken =
       window.sessionStorage.getItem(
         TOKEN_KEY
@@ -118,13 +80,12 @@ export default function AgentAdminPanel() {
   }, []);
 
   useEffect(() => {
-    if (
-      typeof window !==
-      "undefined"
-    ) {
-      saveTasks(tasks);
+    if (token) {
+      void loadSharedTasks(
+        token
+      );
     }
-  }, [tasks]);
+  }, [token]);
 
   const counts =
     useMemo(
@@ -175,80 +136,307 @@ export default function AgentAdminPanel() {
     }
   }
 
-  function addSeoAuditTask() {
-    const task =
-      createTask({
-        id: uid(),
-        title:
-          "Read-only SEO audit",
-        description:
-          "Audit sitemap-discovered pages for status, title, description, canonical, hreflang and H1. Do not modify the site.",
-        requestedBy:
-          "human",
-        assignedTo:
-          "seo",
-        risk:
-          "low",
-        target:
-          siteUrl,
-      });
+  function authHeaders(
+    currentToken =
+      token
+  ) {
+    return {
+      "content-type":
+        "application/json",
+      authorization:
+        `Bearer ${currentToken.trim()}`,
+    };
+  }
+
+  async function loadSharedTasks(
+    currentToken =
+      token
+  ) {
+    if (!currentToken.trim()) {
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const response =
+        await fetch(
+          "/api/agents/tasks",
+          {
+            headers:
+              authHeaders(
+                currentToken
+              ),
+            cache:
+              "no-store",
+          }
+        );
+
+      const payload =
+        await response.json();
+
+      if (
+        !response.ok ||
+        !payload.ok
+      ) {
+        throw new Error(
+          payload.error ??
+            "Could not load shared queue."
+        );
+      }
+
+      setTasks(
+        payload.tasks as AgentTask[]
+      );
+
+      setMessage(
+        "Shared GitHub queue loaded."
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not load shared queue."
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function testConnection() {
+    if (!token.trim()) {
+      setMessage(
+        "Enter the admin token first."
+      );
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const response =
+        await fetch(
+          "/api/agents/tasks?test=1",
+          {
+            headers:
+              authHeaders(),
+            cache:
+              "no-store",
+          }
+        );
+
+      const payload =
+        await response.json();
+
+      if (
+        !response.ok ||
+        !payload.ok
+      ) {
+        throw new Error(
+          payload.error ??
+            "GitHub connection test failed."
+        );
+      }
+
+      setMessage(
+        `Connected to ${payload.connection.repository}.`
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Connection test failed."
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function createRemoteTask(
+    task: AgentTask
+  ) {
+    const response =
+      await fetch(
+        "/api/agents/tasks",
+        {
+          method: "POST",
+          headers:
+            authHeaders(),
+          body:
+            JSON.stringify({
+              task,
+            }),
+        }
+      );
+
+    const payload =
+      await response.json();
+
+    if (
+      !response.ok ||
+      !payload.ok
+    ) {
+      throw new Error(
+        payload.error ??
+          "Could not create shared task."
+      );
+    }
+
+    const created =
+      payload.task as AgentTask;
 
     setTasks(
       (current) => [
-        task,
+        created,
         ...current,
       ]
     );
 
-    setMessage(
-      "SEO audit task created. Low-risk read-only tasks can be run directly."
-    );
+    return created;
   }
 
-  function addProposalTask() {
-    const task =
-      updateTaskStatus(
+  async function updateRemoteTask(
+    task: AgentTask
+  ) {
+    const response =
+      await fetch(
+        "/api/agents/tasks",
+        {
+          method: "PATCH",
+          headers:
+            authHeaders(),
+          body:
+            JSON.stringify({
+              task,
+            }),
+        }
+      );
+
+    const payload =
+      await response.json();
+
+    if (
+      !response.ok ||
+      !payload.ok
+    ) {
+      throw new Error(
+        payload.error ??
+          "Could not update shared task."
+      );
+    }
+
+    const updated =
+      payload.task as AgentTask;
+
+    setTasks(
+      (current) =>
+        current.map(
+          (item) =>
+            item.id ===
+            updated.id
+              ? updated
+              : item
+        )
+    );
+
+    return updated;
+  }
+
+  async function addSeoAuditTask() {
+    if (!token.trim()) {
+      setMessage(
+        "Enter the admin token first."
+      );
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const task =
         createTask({
           id: uid(),
           title:
-            "SEO improvement proposal",
+            "Read-only SEO audit",
           description:
-            "Review the latest read-only audit and propose improvements. Any site change requires approval and a later developer workflow.",
+            "Audit sitemap-discovered pages for status, title, description, canonical, hreflang and H1. Do not modify the site.",
           requestedBy:
             "human",
           assignedTo:
             "seo",
           risk:
-            "medium",
+            "low",
           target:
             siteUrl,
-        }),
-        "waiting_approval",
-        "Medium-risk proposal requires human approval.",
-        "orchestrator"
+        });
+
+      await createRemoteTask(
+        task
       );
 
-    setTasks(
-      (current) => [
-        task,
-        ...current,
-      ]
-    );
+      setMessage(
+        "Shared SEO audit task created."
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not create task."
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
-  function updateTask(
-    updated: AgentTask
-  ) {
-    setTasks(
-      (current) =>
-        current.map(
-          (task) =>
-            task.id ===
-            updated.id
-              ? updated
-              : task
-        )
-    );
+  async function addProposalTask() {
+    if (!token.trim()) {
+      setMessage(
+        "Enter the admin token first."
+      );
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const task =
+        updateTaskStatus(
+          createTask({
+            id: uid(),
+            title:
+              "SEO improvement proposal",
+            description:
+              "Review the latest read-only audit and propose improvements. Any site change requires approval and a later developer workflow.",
+            requestedBy:
+              "human",
+            assignedTo:
+              "seo",
+            risk:
+              "medium",
+            target:
+              siteUrl,
+          }),
+          "waiting_approval",
+          "Medium-risk proposal requires human approval.",
+          "orchestrator"
+        );
+
+      await createRemoteTask(
+        task
+      );
+
+      setMessage(
+        "Shared proposal task created."
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not create proposal."
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function runSeoAuditTask(
@@ -256,17 +444,7 @@ export default function AgentAdminPanel() {
   ) {
     if (!token.trim()) {
       setMessage(
-        "Enter the AGENT_ADMIN_TOKEN first."
-      );
-      return;
-    }
-
-    if (
-      task.assignedTo !==
-      "seo"
-    ) {
-      setMessage(
-        "Phase 2 only executes the read-only SEO agent."
+        "Enter the admin token first."
       );
       return;
     }
@@ -274,30 +452,28 @@ export default function AgentAdminPanel() {
     setBusyTaskId(
       task.id
     );
-    setMessage(null);
-
-    const running =
-      updateTaskStatus(
-        task,
-        "in_progress",
-        "Read-only SEO audit started.",
-        "seo"
-      );
-
-    updateTask(running);
 
     try {
+      const running =
+        updateTaskStatus(
+          task,
+          "in_progress",
+          "Read-only SEO audit started.",
+          "seo"
+        );
+
+      const persistedRunning =
+        await updateRemoteTask(
+          running
+        );
+
       const response =
         await fetch(
           "/api/agents/seo-audit",
           {
             method: "POST",
-            headers: {
-              "content-type":
-                "application/json",
-              authorization:
-                `Bearer ${token.trim()}`,
-            },
+            headers:
+              authHeaders(),
             body:
               JSON.stringify({
                 siteUrl:
@@ -323,20 +499,22 @@ export default function AgentAdminPanel() {
 
       const completed =
         completeTask(
-          running,
+          persistedRunning,
           payload.result as SeoAuditResult,
           "seo"
         );
 
-      updateTask(completed);
+      await updateRemoteTask(
+        completed
+      );
 
       setMessage(
-        "Read-only SEO audit completed."
+        "SEO audit completed and saved to the shared queue."
       );
     } catch (error) {
       const blocked =
         updateTaskStatus(
-          running,
+          task,
           "blocked",
           error instanceof Error
             ? error.message
@@ -344,7 +522,13 @@ export default function AgentAdminPanel() {
           "seo"
         );
 
-      updateTask(blocked);
+      try {
+        await updateRemoteTask(
+          blocked
+        );
+      } catch {
+        // Keep original error message.
+      }
 
       setMessage(
         error instanceof Error
@@ -358,17 +542,85 @@ export default function AgentAdminPanel() {
     }
   }
 
-  function removeTask(
-    taskId: string
+  async function decideTask(
+    task: AgentTask,
+    decision:
+      | "approve"
+      | "reject"
   ) {
-    setTasks(
-      (current) =>
-        current.filter(
-          (task) =>
-            task.id !==
-            taskId
-        )
-    );
+    try {
+      const updated =
+        decision ===
+        "approve"
+          ? approveTask(task)
+          : rejectTask(
+              task,
+              "Rejected by admin."
+            );
+
+      await updateRemoteTask(
+        updated
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not save decision."
+      );
+    }
+  }
+
+  async function removeTask(
+    task: AgentTask
+  ) {
+    if (!task.remoteId) {
+      return;
+    }
+
+    try {
+      const response =
+        await fetch(
+          "/api/agents/tasks",
+          {
+            method: "PATCH",
+            headers:
+              authHeaders(),
+            body:
+              JSON.stringify({
+                task,
+                archive: true,
+              }),
+          }
+        );
+
+      const payload =
+        await response.json();
+
+      if (
+        !response.ok ||
+        !payload.ok
+      ) {
+        throw new Error(
+          payload.error ??
+            "Could not archive task."
+        );
+      }
+
+      setTasks(
+        (current) =>
+          current.filter(
+            (item) =>
+              item.id !==
+              task.id
+          )
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not archive task."
+      );
+    }
   }
 
   return (
@@ -383,16 +635,12 @@ export default function AgentAdminPanel() {
             </span>
 
             <input
-              value={
-                siteUrl
-              }
+              value={siteUrl}
               onChange={(
                 event
               ) =>
                 setSiteUrl(
-                  event
-                    .target
-                    .value
+                  event.target.value
                 )
               }
               className="mt-2 h-11 w-full rounded-xl border border-black/10 bg-[#F7F4EE] px-3 text-sm font-bold outline-none focus:border-[#F28C28]"
@@ -411,9 +659,7 @@ export default function AgentAdminPanel() {
                 event
               ) =>
                 persistToken(
-                  event
-                    .target
-                    .value
+                  event.target.value
                 )
               }
               placeholder="AGENT_ADMIN_TOKEN"
@@ -428,20 +674,44 @@ export default function AgentAdminPanel() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={
-                addSeoAuditTask
+              disabled={busy}
+              onClick={() =>
+                void testConnection()
               }
-              className="h-11 rounded-xl bg-[#14757A] px-4 text-xs font-black text-white transition hover:opacity-90"
+              className="h-11 rounded-xl border border-black/10 bg-white px-3 text-xs font-black text-[#0E1B2A] disabled:opacity-50"
+            >
+              Test GitHub
+            </button>
+
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() =>
+                void loadSharedTasks()
+              }
+              className="h-11 rounded-xl border border-black/10 bg-white px-3 text-xs font-black text-[#0E1B2A] disabled:opacity-50"
+            >
+              Refresh
+            </button>
+
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() =>
+                void addSeoAuditTask()
+              }
+              className="h-11 rounded-xl bg-[#14757A] px-4 text-xs font-black text-white transition hover:opacity-90 disabled:opacity-50"
             >
               New SEO Audit
             </button>
 
             <button
               type="button"
-              onClick={
-                addProposalTask
+              disabled={busy}
+              onClick={() =>
+                void addProposalTask()
               }
-              className="h-11 rounded-xl bg-[#F28C28] px-4 text-xs font-black text-[#0E1B2A] transition hover:bg-[#FF9B35]"
+              className="h-11 rounded-xl bg-[#F28C28] px-4 text-xs font-black text-[#0E1B2A] transition hover:bg-[#FF9B35] disabled:opacity-50"
             >
               New Proposal
             </button>
@@ -458,27 +728,12 @@ export default function AgentAdminPanel() {
 
       <section className="grid gap-3 sm:grid-cols-4">
         {[
-          [
-            "Tasks",
-            counts.total,
-          ],
-          [
-            "Waiting approval",
-            counts.waiting,
-          ],
-          [
-            "Approved",
-            counts.approved,
-          ],
-          [
-            "Done",
-            counts.done,
-          ],
+          ["Tasks", counts.total],
+          ["Waiting approval", counts.waiting],
+          ["Approved", counts.approved],
+          ["Done", counts.done],
         ].map(
-          ([
-            label,
-            value,
-          ]) => (
+          ([label, value]) => (
             <div
               key={label}
               className="rounded-2xl border border-black/7 bg-white p-4"
@@ -495,14 +750,13 @@ export default function AgentAdminPanel() {
       </section>
 
       <section className="space-y-3">
-        {tasks.length ===
-          0 && (
+        {tasks.length === 0 && (
           <div className="rounded-2xl border border-dashed border-black/12 bg-white p-8 text-center">
             <p className="text-sm font-black text-[#0E1B2A]">
-              No tasks yet.
+              No shared tasks yet.
             </p>
             <p className="mt-1 text-xs text-[#52606D]">
-              Create a read-only SEO audit to test Phase 2.
+              Test GitHub, then create a read-only SEO audit.
             </p>
           </div>
         )}
@@ -534,6 +788,12 @@ export default function AgentAdminPanel() {
                       <span className="rounded-full bg-[#14757A]/10 px-2.5 py-1 text-[10px] font-black uppercase text-[#14757A]">
                         {task.status}
                       </span>
+
+                      {task.remoteId && (
+                        <span className="text-[10px] font-black text-[#94A3B8]">
+                          GitHub #{task.remoteId}
+                        </span>
+                      )}
                     </div>
 
                     <h2 className="mt-3 text-lg font-black text-[#0E1B2A]">
@@ -555,16 +815,14 @@ export default function AgentAdminPanel() {
                   </div>
 
                   <div className="flex shrink-0 flex-wrap gap-2">
-                    {task.status ===
-                      "waiting_approval" && (
+                    {task.status === "waiting_approval" && (
                       <>
                         <button
                           type="button"
                           onClick={() =>
-                            updateTask(
-                              approveTask(
-                                task
-                              )
+                            void decideTask(
+                              task,
+                              "approve"
                             )
                           }
                           className="rounded-lg bg-[#14757A] px-3 py-2 text-[11px] font-black text-white"
@@ -575,11 +833,9 @@ export default function AgentAdminPanel() {
                         <button
                           type="button"
                           onClick={() =>
-                            updateTask(
-                              rejectTask(
-                                task,
-                                "Rejected by admin."
-                              )
+                            void decideTask(
+                              task,
+                              "reject"
                             )
                           }
                           className="rounded-lg border border-black/10 px-3 py-2 text-[11px] font-black text-[#0E1B2A]"
@@ -589,10 +845,8 @@ export default function AgentAdminPanel() {
                       </>
                     )}
 
-                    {task.assignedTo ===
-                      "seo" &&
-                      task.risk ===
-                        "low" &&
+                    {task.assignedTo === "seo" &&
+                      task.risk === "low" &&
                       [
                         "proposed",
                         "approved",
@@ -603,18 +857,16 @@ export default function AgentAdminPanel() {
                         <button
                           type="button"
                           disabled={
-                            busyTaskId ===
-                            task.id
+                            busyTaskId === task.id
                           }
                           onClick={() =>
-                            runSeoAuditTask(
+                            void runSeoAuditTask(
                               task
                             )
                           }
                           className="rounded-lg bg-[#F28C28] px-3 py-2 text-[11px] font-black text-[#0E1B2A] disabled:opacity-50"
                         >
-                          {busyTaskId ===
-                          task.id
+                          {busyTaskId === task.id
                             ? "Running..."
                             : "Run Audit"}
                         </button>
@@ -623,13 +875,13 @@ export default function AgentAdminPanel() {
                     <button
                       type="button"
                       onClick={() =>
-                        removeTask(
-                          task.id
+                        void removeTask(
+                          task
                         )
                       }
                       className="rounded-lg border border-black/10 px-3 py-2 text-[11px] font-black text-[#52606D]"
                     >
-                      Remove
+                      Archive
                     </button>
                   </div>
                 </div>
@@ -678,9 +930,7 @@ export default function AgentAdminPanel() {
                       {result.pages.map(
                         (page) => (
                           <details
-                            key={
-                              page.url
-                            }
+                            key={page.url}
                             className="rounded-xl border border-black/6 bg-[#F7F4EE] px-3 py-2.5"
                           >
                             <summary className="cursor-pointer text-[11px] font-black text-[#0E1B2A]">
@@ -718,8 +968,7 @@ export default function AgentAdminPanel() {
                 )}
 
                 {task.auditLog &&
-                  task.auditLog.length >
-                    0 && (
+                  task.auditLog.length > 0 && (
                     <details className="mt-4 border-t border-black/6 pt-3">
                       <summary className="cursor-pointer text-[11px] font-black text-[#52606D]">
                         Audit log ({task.auditLog.length})

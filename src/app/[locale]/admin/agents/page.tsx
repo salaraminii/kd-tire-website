@@ -32,7 +32,7 @@ export default function AgentAdminPage() {
           </h1>
 
           <p className="mt-2 max-w-3xl text-xs leading-6 text-white/60">
-            Phase 2 is intentionally limited: the queue persists in this browser, the first executable agent is read-only SEO audit, and no agent can publish, deploy, change prices, or modify product specifications.
+            Phase 3 uses GitHub Issues as the shared durable task queue. The first executable agent remains read-only SEO audit, and no agent can publish, deploy, change prices, or modify product specifications.
           </p>
         </header>
 

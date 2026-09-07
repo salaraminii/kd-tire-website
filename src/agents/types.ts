@@ -84,6 +84,8 @@ export type AgentTask = {
   auditLog?: AgentAuditEvent[];
   createdAt: string;
   updatedAt: string;
+  remoteId?: number;
+  archived?: boolean;
 };
 
 export type TaskDecision = {
