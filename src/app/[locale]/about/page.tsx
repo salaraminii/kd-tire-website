@@ -88,7 +88,7 @@ const content = {
       "Support throughout sourcing and logistics",
     ],
 
-    cta: "Start Cooperation",
+    cta: "Start a Partnership",
 
     credibilityTitle:
       "What is reviewed before an order is finalized?",
