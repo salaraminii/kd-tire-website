@@ -127,3 +127,42 @@ export type SeoAuditResult = {
     info: number;
   };
 };
+
+export type GscRow = {
+  query: string;
+  page: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+};
+
+export type GscPerformanceResult = {
+  property: string;
+  startDate: string;
+  endDate: string;
+  fetchedAt: string;
+  rows: GscRow[];
+  summary: {
+    clicks: number;
+    impressions: number;
+    ctr: number;
+    averagePosition: number;
+  };
+};
+
+export type ResearchFinding = {
+  url: string;
+  status: number;
+  title: string | null;
+  description: string | null;
+  h1: string | null;
+  wordCount: number;
+  notes: string[];
+};
+
+export type ResearchResult = {
+  researchedAt: string;
+  targets: number;
+  findings: ResearchFinding[];
+};
