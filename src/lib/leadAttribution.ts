@@ -1,3 +1,5 @@
+import {getStoredConsent} from "@/lib/consent";
+
 export type LeadAttribution = {
   source: string;
   medium: string;
@@ -118,7 +120,9 @@ function sendAnalyticsEvent(
 ) {
   if (
     typeof window ===
-    "undefined"
+      "undefined" ||
+    getStoredConsent() !==
+      "accepted"
   ) {
     return;
   }

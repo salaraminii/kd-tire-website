@@ -1,6 +1,7 @@
 import "./globals.css";
 import {Manrope, Vazirmatn} from "next/font/google";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import CookieConsent from "@/components/CookieConsent";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body>
         {children}
         <GoogleAnalytics />
+        <CookieConsent />
       </body>
     </html>
   );

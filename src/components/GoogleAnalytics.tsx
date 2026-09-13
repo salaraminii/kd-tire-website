@@ -4,10 +4,17 @@ import Script from "next/script";
 import {
   useEffect,
   useRef,
+  useState,
 } from "react";
 import {
   usePathname,
 } from "next/navigation";
+
+import {
+  getStoredConsent,
+  setDefaultGoogleConsent,
+  updateGoogleConsent,
+} from "@/lib/consent";
 
 type AnalyticsWindow =
   typeof window & {
@@ -43,9 +50,55 @@ export default function GoogleAnalytics() {
   const initialized =
     useRef(false);
 
+  const [
+    consentGranted,
+    setConsentGranted,
+  ] = useState(false);
+
+  useEffect(() => {
+    setDefaultGoogleConsent();
+
+    const choice =
+      getStoredConsent();
+
+    if (
+      choice ===
+      "accepted"
+    ) {
+      updateGoogleConsent(
+        "accepted"
+      );
+      setConsentGranted(
+        true
+      );
+    }
+
+    function onGranted() {
+      updateGoogleConsent(
+        "accepted"
+      );
+      setConsentGranted(
+        true
+      );
+    }
+
+    window.addEventListener(
+      "rahvar-consent-granted",
+      onGranted
+    );
+
+    return () => {
+      window.removeEventListener(
+        "rahvar-consent-granted",
+        onGranted
+      );
+    };
+  }, []);
+
   useEffect(() => {
     if (
       !measurementId ||
+      !consentGranted ||
       typeof window ===
         "undefined"
     ) {
@@ -69,7 +122,9 @@ export default function GoogleAnalytics() {
         );
       };
 
-    if (!initialized.current) {
+    if (
+      !initialized.current
+    ) {
       analyticsWindow.gtag(
         "js",
         new Date()
@@ -105,19 +160,21 @@ export default function GoogleAnalytics() {
   }, [
     measurementId,
     pathname,
+    consentGranted,
   ]);
 
-  if (!measurementId) {
+  if (
+    !measurementId ||
+    !consentGranted
+  ) {
     return null;
   }
 
   return (
-    <>
-      <Script
-        id="rahvar-ga4-library"
-        src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
-        strategy="afterInteractive"
-      />
-    </>
+    <Script
+      id="rahvar-ga4-library"
+      src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+      strategy="afterInteractive"
+    />
   );
 }
