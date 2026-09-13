@@ -1339,6 +1339,12 @@ export default function RfqBasket({
       type:
         "multi_product_rfq",
 
+      website:
+        formData
+          .get("website")
+          ?.toString() ||
+        "",
+
       company:
         formData
           .get("company")
@@ -2731,6 +2737,21 @@ export default function RfqBasket({
               onSubmit={handleSubmit}
               className="p-5 md:p-7"
             >
+            <div
+              aria-hidden="true"
+              className="absolute -left-[10000px] h-px w-px overflow-hidden"
+            >
+              <label>
+                Website
+                <input
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </label>
+            </div>
+
 
               <div className="grid gap-4 md:grid-cols-2">
 

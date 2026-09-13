@@ -508,6 +508,11 @@ export default function InquiryForm({
       new FormData(form);
 
     const payload = {
+      website:
+        formData
+          .get("website")
+          ?.toString() || "",
+
       company:
         formData
           .get("company")
@@ -727,6 +732,20 @@ export default function InquiryForm({
             }
             className="grid gap-4 md:grid-cols-2"
           >
+            <div
+              aria-hidden="true"
+              className="absolute -left-[10000px] h-px w-px overflow-hidden"
+            >
+              <label>
+                Website
+                <input
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </label>
+            </div>
 
             <label className="text-sm font-bold">
               {t.company}

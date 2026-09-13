@@ -1,5 +1,14 @@
 import {NextResponse} from "next/server";
 import {Resend} from "resend";
+import {
+  MAX_RFQ_ITEMS,
+  InquirySecurityError,
+  assertAllowedBrowserOrigin,
+  assertFiniteNumberRange,
+  assertStringMax,
+  checkInquiryRateLimit,
+  parseBoundedJson,
+} from "@/lib/inquirySecurity";
 
 export const runtime = "nodejs";
 
@@ -50,6 +59,7 @@ type LeadAttribution = {
 
 type InquiryBody = {
   type?: string;
+  website?: string;
 
   company?: string;
   name?: string;
@@ -76,6 +86,136 @@ type InquiryBody = {
   containerPlan?: ContainerPlan | null;
   quantityValidation?: QuantityValidation | null;
 };
+
+function validateInquiryBody(body: InquiryBody) {
+  const allowedTypes = new Set([
+    "",
+    "multi_product_rfq",
+  ]);
+
+  const type = typeof body.type === "string" ? body.type.trim() : "";
+
+  if (!allowedTypes.has(type)) {
+    throw new InquirySecurityError(
+      400,
+      "Unsupported inquiry type."
+    );
+  }
+
+  const textFields: Array<[unknown, number, string]> = [
+    [body.website, 120, "Website"],
+    [body.company, 160, "Company"],
+    [body.name, 120, "Name"],
+    [body.email, 254, "Email"],
+    [body.phone, 80, "Phone"],
+    [body.destination, 160, "Destination"],
+    [body.brand, 100, "Brand"],
+    [body.model, 120, "Model"],
+    [body.size, 80, "Size"],
+    [body.pr, 40, "PR"],
+    [body.loadIndex, 80, "Load Index"],
+    [body.speedRating, 80, "Speed Rating"],
+    [body.rim, 80, "Rim"],
+    [body.treadDepth, 80, "Tread depth"],
+    [body.productRef, 160, "Product reference"],
+    [body.quantity, 80, "Quantity"],
+    [body.message, 5000, "Message"],
+    [body.locale, 10, "Locale"],
+  ];
+
+  for (const [value, max, label] of textFields) {
+    assertStringMax(value, max, label);
+  }
+
+  if (
+    body.locale &&
+    !["fa", "en", "ar"].includes(body.locale)
+  ) {
+    throw new InquirySecurityError(
+      400,
+      "Unsupported locale."
+    );
+  }
+
+  if (body.items !== undefined) {
+    if (!Array.isArray(body.items)) {
+      throw new InquirySecurityError(
+        400,
+        "RFQ items must be an array."
+      );
+    }
+
+    if (body.items.length > MAX_RFQ_ITEMS) {
+      throw new InquirySecurityError(
+        400,
+        `A maximum of ${MAX_RFQ_ITEMS} RFQ items is allowed.`
+      );
+    }
+
+    body.items.forEach((item, index) => {
+      assertStringMax(item.id, 160, `Item ${index + 1} ID`);
+      assertStringMax(item.brand, 100, `Item ${index + 1} brand`);
+      assertStringMax(item.model, 120, `Item ${index + 1} model`);
+      assertStringMax(item.size, 80, `Item ${index + 1} size`);
+      assertStringMax(item.pr, 40, `Item ${index + 1} PR`);
+      assertStringMax(item.loadIndex, 80, `Item ${index + 1} load index`);
+      assertStringMax(item.speedRating, 80, `Item ${index + 1} speed rating`);
+      assertStringMax(item.rim, 80, `Item ${index + 1} rim`);
+      assertStringMax(item.productRef, 160, `Item ${index + 1} product reference`);
+
+      assertFiniteNumberRange(
+        item.treadDepthMm,
+        0,
+        1000,
+        `Item ${index + 1} tread depth`
+      );
+
+      assertFiniteNumberRange(
+        item.quantity,
+        1,
+        1000000,
+        `Item ${index + 1} quantity`
+      );
+    });
+  }
+
+  const plan = body.containerPlan;
+
+  if (plan) {
+    assertStringMax(plan.containerType, 80, "Container type");
+    assertStringMax(plan.size, 80, "Container size");
+
+    const numericPlanFields: Array<
+      [unknown, number, number, string]
+    > = [
+      [plan.quantity, 0, 10000000, "Container quantity"],
+      [plan.capacity, 0, 1000000, "Container capacity"],
+      [plan.containers, 0, 100000, "Container count"],
+      [plan.fullContainers, 0, 100000, "Full container count"],
+      [plan.lastContainerQty, 0, 1000000, "Last container quantity"],
+      [plan.freeCapacity, 0, 1000000, "Free capacity"],
+      [plan.utilization, 0, 1000, "Utilization"],
+    ];
+
+    for (const [value, min, max, label] of numericPlanFields) {
+      assertFiniteNumberRange(value, min, max, label);
+    }
+  }
+
+  const attribution = body.attribution;
+
+  if (attribution) {
+    assertStringMax(attribution.source, 200, "UTM source");
+    assertStringMax(attribution.medium, 200, "UTM medium");
+    assertStringMax(attribution.campaign, 300, "UTM campaign");
+    assertStringMax(attribution.term, 300, "UTM term");
+    assertStringMax(attribution.content, 300, "UTM content");
+    assertStringMax(attribution.gclid, 300, "Google click ID");
+    assertStringMax(attribution.referrer, 2048, "Referrer");
+    assertStringMax(attribution.landingPage, 2048, "Landing page");
+    assertStringMax(attribution.currentPage, 2048, "Current page");
+  }
+}
 
 function clean(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
@@ -270,6 +410,26 @@ function metricCard(
 
 export async function POST(request: Request) {
   try {
+    assertAllowedBrowserOrigin(request);
+
+    const rate = checkInquiryRateLimit(request);
+
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Too many inquiry attempts. Please try again shortly.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rate.retryAfterSeconds),
+            "Cache-Control": "no-store",
+          },
+        }
+      );
+    }
+
     const apiKey = process.env.RESEND_API_KEY;
     const inquiryEmail = process.env.INQUIRY_EMAIL;
     const fromEmail =
@@ -285,7 +445,36 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = (await request.json()) as InquiryBody;
+    const parsedBody = await parseBoundedJson(request);
+
+    if (
+      !parsedBody ||
+      typeof parsedBody !== "object" ||
+      Array.isArray(parsedBody)
+    ) {
+      throw new InquirySecurityError(
+        400,
+        "Inquiry payload must be a JSON object."
+      );
+    }
+
+    const body = parsedBody as InquiryBody;
+
+    validateInquiryBody(body);
+
+    // Honeypot: bots often fill visually hidden fields.
+    // Return a normal success response so they do not learn the filter.
+    if (clean(body.website)) {
+      return NextResponse.json(
+        {success: true},
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "no-store",
+          },
+        }
+      );
+    }
 
     const type = clean(body.type);
     const company = clean(body.company);
@@ -1217,15 +1406,34 @@ export async function POST(request: Request) {
       id: data?.id,
     });
   } catch (error) {
-    console.error("Inquiry API error:", error);
+    if (error instanceof InquirySecurityError) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: error.message,
+        },
+        {
+          status: error.status,
+          headers: {
+            "Cache-Control": "no-store",
+          },
+        }
+      );
+    }
+
+    console.error("Inquiry API error", error);
 
     return NextResponse.json(
       {
         success: false,
-        message:
-          error instanceof Error ? error.message : "Unknown server error",
+        message: "Unable to process the inquiry right now.",
       },
-      {status: 500}
+      {
+        status: 500,
+        headers: {
+          "Cache-Control": "no-store",
+        },
+      }
     );
   }
 }
