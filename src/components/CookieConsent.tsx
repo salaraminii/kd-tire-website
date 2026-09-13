@@ -121,14 +121,17 @@ export default function CookieConsent() {
     setVisible(false);
 
     if (
-      choice ===
-      "accepted" &&
       typeof window !==
-        "undefined"
+      "undefined"
     ) {
       window.dispatchEvent(
-        new Event(
-          "rahvar-consent-granted"
+        new CustomEvent(
+          "rahvar-consent-changed",
+          {
+            detail: {
+              choice,
+            },
+          }
         )
       );
     }

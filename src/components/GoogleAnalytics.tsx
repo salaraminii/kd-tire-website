@@ -12,7 +12,6 @@ import {
 
 import {
   getStoredConsent,
-  setDefaultGoogleConsent,
   updateGoogleConsent,
 } from "@/lib/consent";
 
@@ -23,6 +22,13 @@ type AnalyticsWindow =
       ...args: unknown[]
     ) => void;
   };
+
+type ConsentChangedEvent =
+  CustomEvent<{
+    choice:
+      | "accepted"
+      | "rejected";
+  }>;
 
 function pageLocation() {
   if (
@@ -39,6 +45,31 @@ function pageLocation() {
   );
 }
 
+function sendPageView() {
+  if (
+    typeof window ===
+    "undefined"
+  ) {
+    return;
+  }
+
+  const analyticsWindow =
+    window as AnalyticsWindow;
+
+  analyticsWindow.gtag?.(
+    "event",
+    "page_view",
+    {
+      page_title:
+        document.title,
+      page_location:
+        pageLocation(),
+      page_path:
+        `${window.location.pathname}${window.location.search}`,
+    }
+  );
+}
+
 export default function GoogleAnalytics() {
   const measurementId =
     process.env
@@ -51,54 +82,13 @@ export default function GoogleAnalytics() {
     useRef(false);
 
   const [
-    consentGranted,
-    setConsentGranted,
+    analyticsAllowed,
+    setAnalyticsAllowed,
   ] = useState(false);
-
-  useEffect(() => {
-    setDefaultGoogleConsent();
-
-    const choice =
-      getStoredConsent();
-
-    if (
-      choice ===
-      "accepted"
-    ) {
-      updateGoogleConsent(
-        "accepted"
-      );
-      setConsentGranted(
-        true
-      );
-    }
-
-    function onGranted() {
-      updateGoogleConsent(
-        "accepted"
-      );
-      setConsentGranted(
-        true
-      );
-    }
-
-    window.addEventListener(
-      "rahvar-consent-granted",
-      onGranted
-    );
-
-    return () => {
-      window.removeEventListener(
-        "rahvar-consent-granted",
-        onGranted
-      );
-    };
-  }, []);
 
   useEffect(() => {
     if (
       !measurementId ||
-      !consentGranted ||
       typeof window ===
         "undefined"
     ) {
@@ -121,6 +111,19 @@ export default function GoogleAnalytics() {
           args
         );
       };
+
+    const stored =
+      getStoredConsent();
+
+    if (stored) {
+      updateGoogleConsent(
+        stored
+      );
+    }
+
+    setAnalyticsAllowed(
+      stored === "accepted"
+    );
 
     if (
       !initialized.current
@@ -145,28 +148,71 @@ export default function GoogleAnalytics() {
         true;
     }
 
-    analyticsWindow.gtag(
-      "event",
-      "page_view",
-      {
-        page_title:
-          document.title,
-        page_location:
-          pageLocation(),
-        page_path:
-          `${window.location.pathname}${window.location.search}`,
+    function onConsentChanged(
+      event: Event
+    ) {
+      const customEvent =
+        event as ConsentChangedEvent;
+
+      const choice =
+        customEvent.detail
+          ?.choice;
+
+      if (
+        choice !== "accepted" &&
+        choice !== "rejected"
+      ) {
+        return;
       }
+
+      updateGoogleConsent(
+        choice
+      );
+
+      const granted =
+        choice === "accepted";
+
+      setAnalyticsAllowed(
+        granted
+      );
+
+      if (granted) {
+        sendPageView();
+      }
+    }
+
+    window.addEventListener(
+      "rahvar-consent-changed",
+      onConsentChanged
     );
+
+    return () => {
+      window.removeEventListener(
+        "rahvar-consent-changed",
+        onConsentChanged
+      );
+    };
+  }, [
+    measurementId,
+  ]);
+
+  useEffect(() => {
+    if (
+      !measurementId ||
+      !analyticsAllowed ||
+      !initialized.current
+    ) {
+      return;
+    }
+
+    sendPageView();
   }, [
     measurementId,
     pathname,
-    consentGranted,
+    analyticsAllowed,
   ]);
 
-  if (
-    !measurementId ||
-    !consentGranted
-  ) {
+  if (!measurementId) {
     return null;
   }
 
