@@ -4,6 +4,7 @@ import {Suspense} from "react";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CrawlPriorityLinks from "@/components/CrawlPriorityLinks";
 import ProductCatalog from "@/components/ProductCatalog";
 
 import {
@@ -529,6 +530,11 @@ export default async function ProductsPage({
           </div>
         </div>
       </section>
+
+      <CrawlPriorityLinks
+        locale={currentLocale}
+        context="products"
+      />
 
       <Footer
         locale={

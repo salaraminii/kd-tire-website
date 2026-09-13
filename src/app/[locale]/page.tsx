@@ -7,6 +7,7 @@ import Link from "next/link";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CrawlPriorityLinks from "@/components/CrawlPriorityLinks";
 import HomeProductSearch from "@/components/HomeProductSearch";
 
 import {
@@ -487,7 +488,6 @@ export default async function Home({
             alt={`${SITE_CONFIG.brandName} wholesale truck tire supply`}
             fill
             priority
-            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -1041,6 +1041,11 @@ export default async function Home({
 
         </div>
       </section>
+
+      <CrawlPriorityLinks
+        locale={currentLocale}
+        context="home"
+      />
 
       <Footer
         locale={
