@@ -101,36 +101,153 @@ export function getLeadAttribution(): LeadAttribution {
   };
 }
 
+type AnalyticsWindow =
+  typeof window & {
+    dataLayer?: unknown[];
+    gtag?: (
+      ...args: unknown[]
+    ) => void;
+  };
+
+function sendAnalyticsEvent(
+  name: string,
+  params: Record<
+    string,
+    string | number | boolean
+  >
+) {
+  if (
+    typeof window ===
+    "undefined"
+  ) {
+    return;
+  }
+
+  const analyticsWindow =
+    window as AnalyticsWindow;
+
+  if (
+    analyticsWindow.gtag
+  ) {
+    analyticsWindow.gtag(
+      "event",
+      name,
+      params
+    );
+
+    return;
+  }
+
+  analyticsWindow.dataLayer =
+    analyticsWindow.dataLayer ||
+    [];
+
+  analyticsWindow.dataLayer.push({
+    event: name,
+    ...params,
+  });
+}
+
+function currentAnalyticsContext() {
+  const attribution =
+    getLeadAttribution();
+
+  return {
+    page_path:
+      typeof window !==
+      "undefined"
+        ? `${window.location.pathname}${window.location.search}`
+        : "",
+    lead_source:
+      attribution.source,
+    lead_medium:
+      attribution.medium,
+    lead_campaign:
+      attribution.campaign,
+  };
+}
+
 export function trackLeadConversion(details?: {
   type?: string;
   locale?: string;
   product?: string;
 }) {
-  if (typeof window === "undefined") {
+  if (
+    typeof window ===
+    "undefined"
+  ) {
     return;
   }
 
-  const analyticsWindow = window as typeof window & {
-    dataLayer?: Array<Record<string, unknown>>;
-    gtag?: (...args: unknown[]) => void;
+  const leadType =
+    details?.type ||
+    "inquiry";
+
+  const context =
+    currentAnalyticsContext();
+
+  const params = {
+    lead_type:
+      leadType,
+    locale:
+      details?.locale || "",
+    product:
+      details?.product || "",
+    ...context,
   };
 
-  const eventData = {
-    event: "generate_lead",
-    lead_type: details?.type || "inquiry",
-    locale: details?.locale || "",
-    product: details?.product || "",
-  };
-
-  analyticsWindow.dataLayer?.push(eventData);
-
-  analyticsWindow.gtag?.(
-    "event",
+  // GA4 recommended lead event.
+  sendAnalyticsEvent(
     "generate_lead",
+    params
+  );
+
+  // More specific operational events for reporting.
+  sendAnalyticsEvent(
+    leadType ===
+      "multi_product_rfq"
+      ? "rfq_submit"
+      : "contact_submit",
+    params
+  );
+
+  if (
+    window.location.pathname.includes(
+      "/wholesale"
+    )
+  ) {
+    sendAnalyticsEvent(
+      "wholesale_lead",
+      params
+    );
+  }
+}
+
+export function trackContactIntent(details: {
+  method:
+    | "phone"
+    | "whatsapp"
+    | "email";
+  contact?: string;
+  locale?: string;
+}) {
+  if (
+    typeof window ===
+    "undefined"
+  ) {
+    return;
+  }
+
+  sendAnalyticsEvent(
+    "contact_click",
     {
-      lead_type: eventData.lead_type,
-      locale: eventData.locale,
-      product: eventData.product,
+      method:
+        details.method,
+      contact:
+        details.contact || "",
+      locale:
+        details.locale || "",
+      ...currentAnalyticsContext(),
     }
   );
 }

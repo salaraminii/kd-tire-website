@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import {trackContactIntent} from "@/lib/leadAttribution";
 
 type Props = {
   locale: "fa" | "en" | "ar";
@@ -143,6 +144,7 @@ export default function FloatingContact({
             <div className="space-y-2.5 p-3">
 
               <ContactPerson
+                locale={locale}
                 name={t.saman}
                 phoneLabel={t.phone}
                 whatsappLabel={t.whatsapp}
@@ -157,6 +159,7 @@ export default function FloatingContact({
               />
 
               <ContactPerson
+                locale={locale}
                 name={t.salar}
                 phoneLabel={t.phone}
                 whatsappLabel={t.whatsapp}
@@ -177,6 +180,13 @@ export default function FloatingContact({
 
                 <a
                   href={`mailto:${contacts.email}`}
+                  onClick={() =>
+                    trackContactIntent({
+                      method: "email",
+                      contact: "general",
+                      locale,
+                    })
+                  }
                   aria-label={`${t.email}: ${contacts.email}`}
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F28C28]/12 text-[#F28C28] transition hover:bg-[#F28C28] hover:text-[#0E1B2A]"
                 >
@@ -228,12 +238,14 @@ export default function FloatingContact({
 }
 
 function ContactPerson({
+  locale,
   name,
   phoneLabel,
   whatsappLabel,
   phoneHref,
   whatsappHref,
 }: {
+  locale: "fa" | "en" | "ar";
   name: string;
   phoneLabel: string;
   whatsappLabel: string;
@@ -251,6 +263,13 @@ function ContactPerson({
 
         <a
           href={`tel:${phoneHref}`}
+          onClick={() =>
+            trackContactIntent({
+              method: "phone",
+              contact: name,
+              locale,
+            })
+          }
           aria-label={phoneLabel}
           title={phoneLabel}
           className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] text-white transition hover:bg-white/[0.12]"
@@ -260,6 +279,13 @@ function ContactPerson({
 
         <a
           href={`https://wa.me/${whatsappHref}`}
+          onClick={() =>
+            trackContactIntent({
+              method: "whatsapp",
+              contact: name,
+              locale,
+            })
+          }
           target="_blank"
           rel="noreferrer"
           aria-label={whatsappLabel}
