@@ -11,6 +11,11 @@ import {
 } from "next/navigation";
 
 import type {TireLocale} from "@/data/tires";
+import {
+  captureLeadAttribution,
+  getLeadAttribution,
+  trackLeadConversion,
+} from "@/lib/leadAttribution";
 
 type Props = {
   locale: TireLocale;
@@ -363,6 +368,10 @@ export default function InquiryForm({
     useState("");
 
   useEffect(() => {
+    captureLeadAttribution();
+  }, []);
+
+  useEffect(() => {
     setBrand(
       searchParams.get(
         "brand"
@@ -539,6 +548,9 @@ export default function InquiryForm({
           .get("message")
           ?.toString() || "",
 
+      attribution:
+        getLeadAttribution(),
+
       locale,
     };
 
@@ -577,6 +589,14 @@ export default function InquiryForm({
       setStatus(
         "success"
       );
+
+      trackLeadConversion({
+        type: "single_product_inquiry",
+        locale,
+        product: [brand, model, size]
+          .filter(Boolean)
+          .join(" "),
+      });
 
       form.reset();
 

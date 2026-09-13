@@ -19,6 +19,11 @@ import {
 } from "@/lib/rfqBasket";
 
 import type {TireLocale} from "@/data/tires";
+import {
+  captureLeadAttribution,
+  getLeadAttribution,
+  trackLeadConversion,
+} from "@/lib/leadAttribution";
 
 type Props = {
   locale: TireLocale;
@@ -716,6 +721,8 @@ export default function RfqBasket({
     );
 
   useEffect(() => {
+    captureLeadAttribution();
+
     const refreshBasket =
       () => {
         setItems(
@@ -1370,6 +1377,9 @@ export default function RfqBasket({
 
       locale,
 
+      attribution:
+        getLeadAttribution(),
+
       items,
 
       containerPlan,
@@ -1432,6 +1442,12 @@ export default function RfqBasket({
       setStatus(
         "success"
       );
+
+      trackLeadConversion({
+        type: "multi_product_rfq",
+        locale,
+        product: `${items.length} RFQ items`,
+      });
 
       clearRfqBasket();
 

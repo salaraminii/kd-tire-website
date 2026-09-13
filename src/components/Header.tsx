@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  useEffect,
   useState,
 } from "react";
 
@@ -13,6 +14,7 @@ import {
 
 import RfqHeaderButton from "@/components/RfqHeaderButton";
 import {SITE_CONFIG} from "@/config/site";
+import {captureLeadAttribution} from "@/lib/leadAttribution";
 
 const locales = [
   "fa",
@@ -71,6 +73,10 @@ export default function Header() {
   ] =
     useState(false);
 
+  useEffect(() => {
+    captureLeadAttribution();
+  }, []);
+
   const currentLocale =
     pathname.split("/")[1] ||
     "fa";
@@ -109,6 +115,13 @@ export default function Header() {
 
   function closeMenu() {
     setMenuOpen(false);
+  }
+
+  function rememberLocale(locale: string) {
+    document.cookie =
+      `NEXT_LOCALE=${locale}; path=/; max-age=31536000; samesite=lax`;
+
+    closeMenu();
   }
 
   const language =
@@ -216,7 +229,6 @@ export default function Header() {
               alt=""
               width={42}
               height={42}
-              priority
               className="h-8 w-8 rounded-md object-cover sm:h-9 sm:w-9"
             />
 
@@ -329,7 +341,7 @@ export default function Header() {
                     href={getLocaleHref(
                       locale
                     )}
-                    onClick={closeMenu}
+                    onClick={() => rememberLocale(locale)}
                     className={`rounded-full px-3 py-1.5 text-[11px] font-black transition ${
                       language ===
                       locale
@@ -520,7 +532,7 @@ export default function Header() {
                     href={getLocaleHref(
                       locale
                     )}
-                    onClick={closeMenu}
+                    onClick={() => rememberLocale(locale)}
                     className={`rounded-xl px-5 py-3 text-sm font-black ${
                       language ===
                       locale

@@ -36,6 +36,18 @@ type QuantityValidation = {
   mismatch?: boolean;
 };
 
+type LeadAttribution = {
+  source?: string;
+  medium?: string;
+  campaign?: string;
+  term?: string;
+  content?: string;
+  gclid?: string;
+  referrer?: string;
+  landingPage?: string;
+  currentPage?: string;
+};
+
 type InquiryBody = {
   type?: string;
 
@@ -58,6 +70,7 @@ type InquiryBody = {
 
   message?: string;
   locale?: string;
+  attribution?: LeadAttribution;
 
   items?: RfqItem[];
   containerPlan?: ContainerPlan | null;
@@ -75,6 +88,55 @@ function escapeHtml(value: string) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+function safeAttribution(value: unknown) {
+  const raw =
+    value && typeof value === "object"
+      ? (value as LeadAttribution)
+      : {};
+
+  return {
+    source: escapeHtml(clean(raw.source)),
+    medium: escapeHtml(clean(raw.medium)),
+    campaign: escapeHtml(clean(raw.campaign)),
+    term: escapeHtml(clean(raw.term)),
+    content: escapeHtml(clean(raw.content)),
+    gclid: escapeHtml(clean(raw.gclid)),
+    referrer: escapeHtml(clean(raw.referrer)),
+    landingPage: escapeHtml(clean(raw.landingPage)),
+    currentPage: escapeHtml(clean(raw.currentPage)),
+  };
+}
+
+function attributionHtml(
+  attribution: ReturnType<typeof safeAttribution>
+) {
+  const hasAttribution = Object.values(attribution).some(Boolean);
+
+  if (!hasAttribution) {
+    return "";
+  }
+
+  const row = (label: string, value: string) =>
+    value
+      ? `<tr><td style="padding:6px 0;width:160px"><strong>${label}</strong></td><td style="padding:6px 0;word-break:break-word">${value}</td></tr>`
+      : "";
+
+  return `
+    <hr style="border:0;border-top:1px solid #eee;margin:28px 0">
+    <h2>Lead Attribution</h2>
+    <table style="width:100%;border-collapse:collapse">
+      ${row("UTM Source", attribution.source)}
+      ${row("UTM Medium", attribution.medium)}
+      ${row("UTM Campaign", attribution.campaign)}
+      ${row("UTM Term", attribution.term)}
+      ${row("UTM Content", attribution.content)}
+      ${row("Google Click ID", attribution.gclid)}
+      ${row("Referrer", attribution.referrer)}
+      ${row("Landing Page", attribution.landingPage)}
+      ${row("Submit Page", attribution.currentPage)}
+    </table>`;
 }
 
 function safeNumber(value: unknown) {
@@ -211,7 +273,7 @@ export async function POST(request: Request) {
     const apiKey = process.env.RESEND_API_KEY;
     const inquiryEmail = process.env.INQUIRY_EMAIL;
     const fromEmail =
-      process.env.RESEND_FROM_EMAIL || "KD Tire <onboarding@resend.dev>";
+      process.env.RESEND_FROM_EMAIL || "RAHVAR TIRE <onboarding@resend.dev>";
 
     if (!apiKey || !inquiryEmail) {
       return NextResponse.json(
@@ -233,6 +295,7 @@ export async function POST(request: Request) {
     const destination = clean(body.destination);
     const message = clean(body.message);
     const locale = clean(body.locale);
+    const attribution = safeAttribution(body.attribution);
 
     if (!name || !email) {
       return NextResponse.json(
@@ -604,7 +667,7 @@ export async function POST(request: Request) {
 <h2 style="margin-bottom:6px">Container Planning</h2>
 
 <p style="color:#6F7782;margin-top:0;line-height:1.6">
-  Calculation values supplied by the KD Tire Container Calculator.
+  Calculation values supplied by the RAHVAR TIRE Container Calculator.
   Loading capacity was entered by the customer and should be verified before quotation.
 </p>
 
@@ -766,7 +829,7 @@ export async function POST(request: Request) {
         from: fromEmail,
         to: [inquiryEmail],
         replyTo: email,
-        subject: `KD Tire Wholesale RFQ${
+        subject: `RAHVAR TIRE Wholesale RFQ${
           subjectDetails ? ` - ${subjectDetails}` : ""
         }`,
         html: `
@@ -809,7 +872,7 @@ export async function POST(request: Request) {
         <tr>
           <td>
             <div style="font-size:30px;font-weight:900;letter-spacing:-0.5px">
-              KD <span style="color:#F28C28">TIRE</span>
+              RAHVAR <span style="color:#F28C28">TIRE</span>
             </div>
 
             <div style="margin-top:7px;color:#FFFFFFA6;font-size:14px">
@@ -947,10 +1010,12 @@ export async function POST(request: Request) {
         </div>
       </div>
 
+      ${attributionHtml(attribution)}
+
     </div>
 
     <div class="email-footer" style="background:#0E1B2A;border-radius:0 0 22px 22px;padding:20px 34px;color:#FFFFFF80;font-size:12px;text-align:center">
-      KD Tire B2B Wholesale Inquiry System
+      RAHVAR TIRE B2B Wholesale Inquiry System
     </div>
 
   </div>
@@ -1015,14 +1080,14 @@ export async function POST(request: Request) {
       from: fromEmail,
       to: [inquiryEmail],
       replyTo: email,
-      subject: `KD Tire Inquiry - ${productTitle || "General Inquiry"}`,
+      subject: `RAHVAR TIRE Inquiry - ${productTitle || "General Inquiry"}`,
       html: `
 <div style="background:#F7F4EE;padding:30px;font-family:Arial,sans-serif;color:#0E1B2A">
   <div style="max-width:760px;margin:auto">
 
     <div style="background:#0E1B2A;padding:28px;border-radius:18px 18px 0 0;color:white">
       <h1 style="margin:0">
-        KD <span style="color:#F28C28">TIRE</span>
+        RAHVAR <span style="color:#F28C28">TIRE</span>
       </h1>
 
       <p style="margin:8px 0 0;color:#ffffff99">
@@ -1126,6 +1191,8 @@ export async function POST(request: Request) {
       <div style="background:#F7F4EE;padding:18px;border-radius:12px;white-space:pre-wrap">
         ${safe.message || "No additional message."}
       </div>
+
+      ${attributionHtml(attribution)}
 
     </div>
 

@@ -177,19 +177,19 @@ export default async function ContactPage({
 
               <div className="mt-3 flex flex-wrap gap-2">
                 <a
-                  href="tel:+989395627566"
+                  href={`tel:${SITE_CONFIG.contacts.saman.phone.replace(/\s/g, "")}`}
                   dir="ltr"
                   className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
                 >
-                  +98 939 562 7566
+                  {SITE_CONFIG.contacts.saman.phone}
                 </a>
 
                 <a
-                  href="https://wa.me/989143824092"
+                  href={`https://wa.me/${SITE_CONFIG.contacts.saman.whatsapp.replace(/[^0-9]/g, "")}`}
                   dir="ltr"
                   className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
                 >
-                  WhatsApp +98 914 382 4092
+                  WhatsApp {SITE_CONFIG.contacts.saman.whatsapp}
                 </a>
               </div>
             </div>
@@ -209,19 +209,19 @@ export default async function ContactPage({
 
               <div className="mt-3 flex flex-wrap gap-2">
                 <a
-                  href="tel:+989148240491"
+                  href={`tel:${SITE_CONFIG.contacts.salar.phone.replace(/\s/g, "")}`}
                   dir="ltr"
                   className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
                 >
-                  +98 914 824 0491
+                  {SITE_CONFIG.contacts.salar.phone}
                 </a>
 
                 <a
-                  href="https://wa.me/46707478562"
+                  href={`https://wa.me/${SITE_CONFIG.contacts.salar.whatsapp.replace(/[^0-9]/g, "")}`}
                   dir="ltr"
                   className="rounded-lg border border-black/8 bg-white px-3 py-2 text-xs font-black text-[#0E1B2A] transition hover:border-[#F28C28] hover:text-[#F28C28]"
                 >
-                  WhatsApp +46 70 747 8562
+                  WhatsApp {SITE_CONFIG.contacts.salar.whatsapp}
                 </a>
               </div>
             </div>

@@ -487,6 +487,7 @@ export default async function Home({
             alt={`${SITE_CONFIG.brandName} wholesale truck tire supply`}
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center"
           />
