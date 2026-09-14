@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   useEffect,
   useState,
@@ -10,9 +11,9 @@ import {
 
 import {
   applyStoredConsent,
-  getStoredConsent,
   setStoredConsent,
   updateGoogleConsent,
+  type ConsentChoice,
 } from "@/lib/consent";
 
 type Locale =
@@ -32,6 +33,8 @@ const copy = {
       "رد کردن",
     settings:
       "تنظیمات حریم خصوصی",
+    privacy:
+      "اطلاعات حریم خصوصی",
     note:
       "می‌توانید انتخاب خود را هر زمان تغییر دهید.",
   },
@@ -46,6 +49,8 @@ const copy = {
       "Reject",
     settings:
       "Privacy settings",
+    privacy:
+      "Privacy information",
     note:
       "You can change your choice at any time.",
   },
@@ -60,6 +65,8 @@ const copy = {
       "رفض",
     settings:
       "إعدادات الخصوصية",
+    privacy:
+      "معلومات الخصوصية",
     note:
       "يمكنك تغيير اختيارك في أي وقت.",
   },
@@ -96,13 +103,31 @@ export default function CookieConsent() {
     setVisible,
   ] = useState(false);
 
+  const [
+    storedChoice,
+    setStoredChoice,
+  ] = useState<
+    ConsentChoice | null
+  >(null);
+
+  const [
+    hydrated,
+    setHydrated,
+  ] = useState(false);
+
   useEffect(() => {
     const stored =
       applyStoredConsent();
 
+    setStoredChoice(
+      stored
+    );
+
     setVisible(
       !stored
     );
+
+    setHydrated(true);
   }, []);
 
   function choose(
@@ -115,6 +140,10 @@ export default function CookieConsent() {
     );
 
     updateGoogleConsent(
+      choice
+    );
+
+    setStoredChoice(
       choice
     );
 
@@ -145,6 +174,10 @@ export default function CookieConsent() {
     locale === "fa" ||
     locale === "ar";
 
+  if (!hydrated) {
+    return null;
+  }
+
   return (
     <>
       {visible && (
@@ -171,9 +204,18 @@ export default function CookieConsent() {
                 {t.text}
               </p>
 
-              <p className="mt-1 text-[10px] leading-5 text-white/45">
-                {t.note}
-              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] leading-5">
+                <span className="text-white/45">
+                  {t.note}
+                </span>
+
+                <Link
+                  href={`/${locale}/privacy`}
+                  className="font-black text-[#F28C28] underline decoration-[#F28C28]/40 underline-offset-4 transition hover:decoration-[#F28C28]"
+                >
+                  {t.privacy}
+                </Link>
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -206,11 +248,11 @@ export default function CookieConsent() {
       )}
 
       {!visible &&
-        getStoredConsent() && (
+        storedChoice && (
         <button
           type="button"
           onClick={reopen}
-          className="fixed bottom-3 left-3 z-[90] rounded-full border border-black/10 bg-white/95 px-3 py-2 text-[10px] font-black text-[#0E1B2A] shadow-lg backdrop-blur md:bottom-4 md:left-4"
+          className="fixed bottom-[76px] left-5 z-[90] rounded-full border border-black/10 bg-white/95 px-3 py-2 text-[10px] font-black text-[#0E1B2A] shadow-lg backdrop-blur sm:bottom-[92px] sm:left-7"
         >
           {t.settings}
         </button>

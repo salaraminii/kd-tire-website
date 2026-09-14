@@ -53,6 +53,8 @@ export default async function Footer({
         "سامان",
       salar:
         "سالار",
+      privacy:
+        "حریم خصوصی",
     },
 
     en: {
@@ -76,6 +78,8 @@ export default async function Footer({
         "Saman",
       salar:
         "Salar",
+      privacy:
+        "Privacy",
     },
 
     ar: {
@@ -99,6 +103,8 @@ export default async function Footer({
         "سامان",
       salar:
         "سالار",
+      privacy:
+        "الخصوصية",
     },
   };
 
@@ -179,6 +185,9 @@ export default async function Footer({
               <Link data-hover-text="true" href={`/${currentLocale}/contact`}>
                 {t("contact")}
               </Link>
+              <Link data-hover-text="true" href={`/${currentLocale}/privacy`}>
+                {l.privacy}
+              </Link>
             </div>
           </div>
 
@@ -236,11 +245,11 @@ export default async function Footer({
                 </span>
                 <a
                   data-hover-text="true"
-                  href="tel:+989395627566"
+                  href={`tel:${SITE_CONFIG.contacts.saman.phone.replace(/\s+/g, "")}`}
                   dir="ltr"
                   className="justify-self-start"
                 >
-                  +98 939 562 7566
+                  {SITE_CONFIG.contacts.saman.phone}
                 </a>
               </div>
 
@@ -250,11 +259,11 @@ export default async function Footer({
                 </span>
                 <a
                   data-hover-text="true"
-                  href="https://wa.me/989143824092"
+                  href={`https://wa.me/${SITE_CONFIG.contacts.saman.whatsapp.replace(/[^0-9]/g, "")}`}
                   dir="ltr"
                   className="justify-self-start"
                 >
-                  +98 914 382 4092
+                  {SITE_CONFIG.contacts.saman.whatsapp}
                 </a>
               </div>
 
@@ -264,11 +273,11 @@ export default async function Footer({
                 </span>
                 <a
                   data-hover-text="true"
-                  href="tel:+989148240491"
+                  href={`tel:${SITE_CONFIG.contacts.salar.phone.replace(/\s+/g, "")}`}
                   dir="ltr"
                   className="justify-self-start"
                 >
-                  +98 914 824 0491
+                  {SITE_CONFIG.contacts.salar.phone}
                 </a>
               </div>
 
@@ -278,21 +287,21 @@ export default async function Footer({
                 </span>
                 <a
                   data-hover-text="true"
-                  href="https://wa.me/46707478562"
+                  href={`https://wa.me/${SITE_CONFIG.contacts.salar.whatsapp.replace(/[^0-9]/g, "")}`}
                   dir="ltr"
                   className="justify-self-start"
                 >
-                  +46 70 747 8562
+                  {SITE_CONFIG.contacts.salar.whatsapp}
                 </a>
               </div>
 
               <a
                 data-hover-text="true"
-                href="mailto:salaramini1993@gmail.com"
+                href={`mailto:${SITE_CONFIG.email}`}
                 dir="ltr"
                 className="inline-flex pt-1 text-[10px] text-white/45"
               >
-                salaramini1993@gmail.com
+                {SITE_CONFIG.email}
               </a>
 
             </div>

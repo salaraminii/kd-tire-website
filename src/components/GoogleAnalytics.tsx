@@ -176,9 +176,9 @@ export default function GoogleAnalytics() {
         granted
       );
 
-      if (granted) {
-        sendPageView();
-      }
+      // Do not send a page view here.
+      // analyticsAllowed changes below and the page-view effect
+      // sends exactly one page_view for the current route.
     }
 
     window.addEventListener(

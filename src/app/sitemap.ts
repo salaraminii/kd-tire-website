@@ -100,6 +100,12 @@ export default function sitemap():
       changeFrequency:
         "monthly" as const,
     },
+    {
+      path: "/privacy",
+      priority: 0.45,
+      changeFrequency:
+        "yearly" as const,
+    },
   ];
 
   const brands =
